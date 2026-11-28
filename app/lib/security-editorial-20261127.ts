@@ -10,22 +10,22 @@ const sources = [
 ];
 
 export const MYCOLORADO_NEWS_DRAFT: SecurityArticleDraft = {
-  status: 'draft', preparedAt: '2026-11-27', sourcesCheckedAt: '2026-11-27', kind: 'news',
+  status: 'draft', preparedAt: '2026-11-27', sourcesCheckedAt: '2026-11-28', kind: 'news',
   slug: 'mycolorado-uploaded-document-incident-update', href: newsPath,
-  title: 'Colorado reports access to myColorado users’ documents',
+  title: 'myColorado notices now expected to begin November 30',
   label: 'Signal / U.S. incident update',
-  description: 'What Colorado’s November 25 update confirms, with practical questions for teams storing private uploads.',
-  summary: 'Colorado’s November 25 update says unauthorized access primarily involved uploaded PDFs and photographs in myColorado’s myCards and Documents section, including passports, vehicle registrations and insurance cards. The state says payment information was not involved. It is still matching accessed files to individual users.',
+  description: 'What Colorado’s November 28 update confirms about document access, notifications and restoration.',
+  summary: 'Colorado now expects individual myColorado incident notices to begin November 30. Its November 28 update estimates roughly 100,000 users’ data was involved. Access primarily affected uploaded PDFs and photographs, including passports, vehicle registrations and insurance cards. The state says payment information was not involved. The app remains offline.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'dates', title: 'Detection, the scope update and planned notices are different dates',
-      paragraphs: ['The state says unusual activity was detected late on November 18. Its November 25 update estimates that roughly 100,000 users’ data was involved and anticipates individual notices beginning November 27. That is a preliminary estimate and a planned start, not confirmation that notices have been delivered.', 'The official page still reports the app unavailable without a confirmed restoration timeline. Affected users should consult the state’s current update and individual notices for information about their own files.'],
+      id: 'dates', title: 'Keep detection, notification and restoration dates separate',
+      paragraphs: ['The state detected unusual activity late on November 18. November 30 is an expected notification start, not confirmation of delivery. The affected-person count remains an estimate while staff match documents to users; notices will identify each person’s files.', 'The state says outside penetration testing is part of its work before restoring service. It has not announced a restoration date or said those tests passed. Consult the state’s current update and individual notices for information about your own files.'],
       sourceIds: [1],
     },
     {
       id: 'scope', title: 'The public update leaves the technical cause open',
-      paragraphs: ['The update does not establish the technical entry method or a final affected-person count. It does not diagnose a particular file-permission flaw. The review below is OfRoot’s general engineering guidance, rather than a finding about the state’s implementation.'],
+      paragraphs: ['The update does not disclose the technical entry method or establish a particular file-permission flaw. OfRoot’s review below is general engineering guidance, separate from the state’s incident findings.'],
       sourceIds: [1],
     },
     {
@@ -34,12 +34,12 @@ export const MYCOLORADO_NEWS_DRAFT: SecurityArticleDraft = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'Dated state update checked November 27. OfRoot’s file-access review is separate engineering analysis.',
+  sourceNote: 'State update checked November 28. Notification plans may change; OfRoot’s file-access review is separate analysis.',
   sources,
 };
 
 export const DOCUMENT_ACCESS_GUIDE_DRAFT: SecurityArticleDraft = {
-  status: 'draft', preparedAt: '2026-11-27', sourcesCheckedAt: '2026-11-27', kind: 'guide',
+  status: 'draft', preparedAt: '2026-11-27', sourcesCheckedAt: '2026-11-28', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
   title: 'Check private document access on every download',
   label: 'Application security / Practical guide',

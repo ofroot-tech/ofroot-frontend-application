@@ -168,6 +168,8 @@ it.each([
   expect(schema.citation).toHaveLength(4);
   expect(html).toContain('Draft for review');
   expect(html).toContain('<time dateTime="2026-11-27">November 27, 2026</time>');
+  expect(article.sourcesCheckedAt).toBe('2026-11-28');
+  expect(html).toContain('Sources checked <time dateTime="2026-11-28">November 28, 2026</time>');
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toEqual({ index: false, follow: false });
