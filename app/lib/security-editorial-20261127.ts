@@ -1,4 +1,4 @@
-import type { SecurityArticleDraft } from './application-security-content';
+import type { SecurityArticleContent } from './application-security-content';
 
 const newsPath = '/news/mycolorado-uploaded-document-incident-update';
 const guidePath = '/blog/check-document-access-on-every-download';
@@ -9,8 +9,8 @@ const sources = [
   { label: 'AWS: Download and upload objects with presigned URLs', href: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html' },
 ];
 
-export const MYCOLORADO_NEWS_DRAFT: SecurityArticleDraft = {
-  status: 'draft', preparedAt: '2026-11-27', sourcesCheckedAt: '2026-11-28', kind: 'news',
+export const MYCOLORADO_NEWS: SecurityArticleContent = {
+  publishedAt: '2026-11-28', sourcesCheckedAt: '2026-11-28', kind: 'news',
   slug: 'mycolorado-uploaded-document-incident-update', href: newsPath,
   title: 'myColorado notices now expected to begin November 30',
   label: 'Signal / U.S. incident update',
@@ -38,8 +38,8 @@ export const MYCOLORADO_NEWS_DRAFT: SecurityArticleDraft = {
   sources,
 };
 
-export const DOCUMENT_ACCESS_GUIDE_DRAFT: SecurityArticleDraft = {
-  status: 'draft', preparedAt: '2026-11-27', sourcesCheckedAt: '2026-11-28', kind: 'guide',
+export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
+  publishedAt: '2026-11-28', sourcesCheckedAt: '2026-11-28', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
   title: 'Check private document access on every download',
   label: 'Application security / Practical guide',

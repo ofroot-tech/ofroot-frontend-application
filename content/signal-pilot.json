@@ -187,6 +187,13 @@
       "sourcePath": "/blog/close-setup-routes-after-installation",
       "summary": "Map the routes that can initialize an application, write its configuration or create its first administrator. After setup is complete, verify that unauthorized requests cannot reopen those paths. Use an isolated copy and synthetic data, check expected failures as well as normal operation, and confirm the protection survives deployment.",
       "publishedAt": "2026-11-27"
+    },
+    {
+      "slug": "check-document-access-on-every-download",
+      "title": "Check private document access on every download",
+      "sourcePath": "/blog/check-document-access-on-every-download",
+      "summary": "Choose one private-document workflow and map every way its files can be retrieved. Use synthetic documents and test accounts to check the owner, another user and another tenant. Review direct storage links and sharing lifetimes separately from application sessions, then record both allowed and denied results.",
+      "publishedAt": "2026-11-28"
     }
   ]
 }
