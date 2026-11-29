@@ -18,23 +18,28 @@ export const OPTIMIZELY_NEWS: SecurityArticleContent = {
   summarySourceIds: [1],
   sections: [
     {
-      id: 'confirmed', title: 'What the vendor confirms',
-      paragraphs: ['According to the vendor, injected code ran in visitors’ browsers on affected pages. It says the vulnerable path was closed and injected code removed on November 16. The correction revises investigation indicators and clarifies a blocking action.'],
+      id: 'confirmed', title: 'What Optimizely says happened',
+      paragraphs: [
+        'Optimizely’s report says a signup-flow flaw enabled user impersonation and malicious JavaScript changes in some Web Experimentation projects on November 16, 2026. Injected code then ran in visitors’ browsers on affected pages. The vendor says it closed the vulnerable path and removed the code that day.',
+        'The original report is dated November 17; the November 18 correction revises investigation indicators and clarifies a blocking action. It does not confirm data exfiltration or identify U.S.-specific victims. Using Web Experimentation alone does not establish exposure; customers need their vendor-specific notices.',
+      ],
       sourceIds: [1],
     },
     {
-      id: 'scope', title: 'What remains uncertain',
-      paragraphs: ['The report does not confirm data exfiltration or identify U.S.-specific victims. A customer’s exposure must be checked with Optimizely; using its software alone does not prove compromise.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'engineering-reading', title: 'OfRoot’s reading: include browser-delivered code in the review',
-      paragraphs: ['A repository is only part of a web application’s working code. Review which outside services can add scripts to sensitive pages, who can change their configuration and how your team would notice an unexpected change. These are OfRoot’s suggested checks, not findings about a reader’s application.', 'A Content Security Policy, or CSP, tells browsers which resources and behaviors a page permits. Its protection depends on the policy and the trust it grants. Allowing a supplier’s script does not establish that every future change from that supplier is safe.'],
+      id: 'browser-code', title: 'Why the repository does not show every script',
+      paragraphs: [
+        'A tag manager or experimentation service can change what visitors run without a commit to your application. A useful preventive check starts in the browser: on one sensitive page, identify the loaded scripts and the supplier accounts that can change them.',
+        'A Content Security Policy, or CSP, can restrict permitted resources and behaviors. It cannot establish that a future script from an already permitted supplier is safe. Supplier publishing access and script changes still need scrutiny.',
+      ],
       sourceIds: [2, 3],
     },
     {
-      id: 'next-check', title: 'Start with the page and the evidence you actually have',
-      paragraphs: ['If you use Web Experimentation, check your customer-specific notice and the current corrected report with your security team. Preserve relevant change history and follow your incident-response process when investigating suspected exposure.', 'For a preventive review, choose one sensitive page and use the companion guide to inventory its scripts, review permissions and test a policy without breaking the normal user journey.'],
+      id: 'next-check', title: 'A small check you can use',
+      paragraphs: [
+        'On a test checkout, remove a nonessential widget and confirm the payment journey still works in the provider’s test mode. Evaluate a candidate CSP in report-only mode before enforcement; reports show violations but do not block them. The companion guide illustrates the difference.',
+        'For suspected exposure, follow the vendor’s customer-specific guidance and your incident-response process before routine cleanup removes useful change history.',
+      ],
+      sourceIds: [3],
     },
   ],
   sourceNote: 'Incident facts are the vendor’s account. OfRoot’s review suggestions are separate analysis.',
@@ -44,33 +49,48 @@ export const OPTIMIZELY_NEWS: SecurityArticleContent = {
 export const THIRD_PARTY_SCRIPT_GUIDE: SecurityArticleContent = {
   publishedAt: '2026-11-19', sourcesCheckedAt: '2026-11-19', kind: 'guide',
   slug: 'review-third-party-javascript-on-sensitive-pages', href: guidePath,
-  title: 'Review third-party JavaScript on your sensitive pages',
+  title: 'Test which third-party scripts your sensitive pages allow',
   label: 'Application security / Practical guide',
-  description: 'A focused review of browser scripts, supplier permissions and a safe Content Security Policy rollout.',
-  summary: 'Start with one important user journey. Identify the scripts it loads, who can change them and the controls that limit their behavior. Test changes with synthetic data and keep a rollback ready. A passing repository scan cannot answer all of these browser and supplier questions.',
+  description: 'A fictional checkout shows the difference between observing and blocking an unwanted script without breaking payment.',
+  summary: 'On a test checkout, keep the required payment script, remove an unnecessary widget and check whether an unapproved script can still run. The worked example shows what CSP report-only mode tells you, what enforcement changes and where supplier trust remains.',
   sections: [
     {
-      id: 'context', title: 'Use the incident as context, not a diagnosis',
-      paragraphs: ['Optimizely’s corrected incident report is context for this guide. It is not evidence that your site is affected. The review below is OfRoot’s engineering advice.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'inventory', title: 'List the code your visitors actually receive',
-      paragraphs: ['Choose an authorized test environment and trace one journey, such as checkout or account recovery. Record each script, its purpose and owner, including code introduced by tag managers and embedded services. Check the browser’s loaded resources as well as the repository.', 'Ask whether each script needs to run on that page. Record who can publish supplier-side changes and whether your team can review that history. OWASP’s guidance treats third-party JavaScript as part of the application’s security risk.'],
+      id: 'page-first', title: 'Start with one page that handles sensitive actions',
+      paragraphs: [
+        'Open a test checkout or account-recovery flow and inspect the scripts the browser actually loads. Include tag managers, widgets and scripts injected by other scripts. The repository alone may not show the final list.',
+        'For each script, ask whether the page needs it and who can publish changes to it. Removing an unnecessary script eliminates that dependency from the page. An allowed supplier remains a source of code your visitors trust.',
+      ],
       sourceIds: [2],
     },
     {
-      id: 'policy', title: 'Test a browser policy before enforcing it',
-      paragraphs: ['A Content Security Policy restricts what a page may load or execute. MDN describes a report-only mode that reports policy violations without blocking them. Use it to observe compatibility before deciding what to enforce; report-only mode itself does not prevent execution.', 'Keep any existing enforced policy in place while evaluating a candidate. Test approved scripts and expected rejection cases. Do not treat a broad domain allowlist as proof that code served by an allowed supplier is trustworthy.'],
+      id: 'worked-example', title: 'Worked example: a checkout needs payment code, not every widget',
+      paragraphs: [
+        'This fictional checkout loads a required payment-provider script and a nonessential analytics widget. Use synthetic orders and the payment provider’s test mode. Add a harmless test script from an unapproved origin that only sets a visible test marker.',
+        'The results below illustrate a CSP rollout. Keep any existing enforced policy while trying a candidate report-only policy. Report-only mode observes violations; it does not prevent the test script from running.',
+      ],
+      points: [
+        'Before: the unapproved test script runs and its marker appears.',
+        'Report-only candidate: the test script still runs, but the policy reports the violation. This is observation, not a successful block.',
+        'Change: remove the unnecessary widget and enforce a tested policy that permits required resources and rejects the test script’s origin.',
+        'After: the unapproved script is blocked and no marker appears; the approved payment test flow still completes.',
+      ],
       sourceIds: [3],
     },
     {
-      id: 'evidence', title: 'Keep the test useful and reversible',
-      paragraphs: ['Use synthetic accounts and payment test modes. Confirm the legitimate journey still works, capture only the evidence needed and assign an owner to unresolved findings. Review what policy reports contain before sending them to another service; page addresses can carry private information.', 'Record the tested version, policy, exclusions and rollback. Have a person review the result before changing production. A quiet report can reflect limited test coverage, so write down what you exercised.'],
+      id: 'policy-limits', title: 'A policy has limits even when the test passes',
+      paragraphs: [
+        'A CSP that permits a payment supplier does not prove every script that supplier serves is safe. Review supplier-side publishing permissions and change history as well as browser restrictions. A broad allowlist can leave more code trusted than the page needs.',
+        'Exercise the real user steps before enforcing a candidate: embedded fields, authentication redirects and error states can load different resources. If a required step fails, narrow the compatibility issue rather than disabling the whole policy.',
+      ],
+      sourceIds: [2, 3],
     },
     {
-      id: 'review', title: 'Combine repository checks with application testing',
-      paragraphs: ['OfRoot Repository Check reports selected patterns in staged Git content. It does not inspect a vendor account, monitor a live browser or establish whether an incident occurred.', 'OfRoot can help map these dependencies, fix findings and retest the workflow. Where a penetration test is useful, we arrange the authorized scope with approved security specialists.'],
+      id: 'reports-and-context', title: 'Keep policy reports from becoming a data leak',
+      paragraphs: [
+        'Review report contents before sending them to a third-party collector. Page URLs can contain private identifiers or parameters. Use synthetic data for the rollout and inspect both the blocked script and the working checkout, rather than treating an empty report as proof of safety.',
+        'Optimizely’s corrected Web Experimentation report is context for this guide, not evidence that your site is affected. A staged repository scan also cannot inspect a vendor account or determine what ran in a visitor’s browser.',
+      ],
+      sourceIds: [1, 3],
     },
   ],
   sources,

@@ -7,14 +7,14 @@
       "slug": "turn-inbound-emails-into-crm-tasks",
       "title": "How to turn inbound emails into CRM tasks with an approval step",
       "sourcePath": "/blog/turn-inbound-emails-into-crm-tasks",
-      "summary": "An incoming message creates a draft, and a person decides whether it should become a task. In our local test with synthetic messages, replaying a message or its approval still produced just one task for that message.",
+      "summary": "A quote request should create a draft for review, not an immediate CRM task. Follow one fictional message through duplicate deliveries and repeated approval, then handle the harder case: the CRM saves a task but your workflow never receives its response.",
       "publishedAt": "2026-11-26"
     },
     {
       "slug": "application-security-review-and-penetration-testing",
-      "title": "Application security: from review to penetration test to verified fix",
+      "title": "Security review or penetration test? Start with the question",
       "sourcePath": "/blog/application-security-review-and-penetration-testing",
-      "summary": "Start by agreeing which applications, APIs, accounts and environments are in scope. Review how the software handles access, data and dependencies, then use an authorized penetration test to investigate realistic attack paths. Rank findings by evidence and business impact, assign fixes, and retest the affected behavior. A clean report describes the checks performed and their limits; it cannot guarantee that an application has no vulnerabilities.",
+      "summary": "A useful security assessment answers a specific question and gives engineers a reproducible repair. This guide follows one fictional quote-access failure from review through authorized testing to a checked fix, then explains what to agree before a real engagement.",
       "publishedAt": "2026-11-17"
     },
     {
@@ -162,37 +162,37 @@
     },
     {
       "slug": "review-account-recovery-and-mfa-changes",
-      "title": "Review account recovery as carefully as sign-in",
+      "title": "Test MFA replacement with and without the existing factor",
       "sourcePath": "/blog/review-account-recovery-and-mfa-changes",
-      "summary": "An account’s protection includes the ways someone can get back in or change its security settings. Map those routes, choose authentication that fits the risk, and test the transitions with synthetic accounts. Keep a clear record of expected behavior, observed results and unresolved questions.",
+      "summary": "Use one test account and two browser sessions to check whether a session alone can replace an authentication factor. The legitimate replacement must work with the required proof; the session-only attempt must leave the factor unchanged. Test lost-factor recovery separately.",
       "publishedAt": "2026-11-19"
     },
     {
       "slug": "review-third-party-javascript-on-sensitive-pages",
-      "title": "Review third-party JavaScript on your sensitive pages",
+      "title": "Test which third-party scripts your sensitive pages allow",
       "sourcePath": "/blog/review-third-party-javascript-on-sensitive-pages",
-      "summary": "Start with one important user journey. Identify the scripts it loads, who can change them and the controls that limit their behavior. Test changes with synthetic data and keep a rollback ready. A passing repository scan cannot answer all of these browser and supplier questions.",
+      "summary": "On a test checkout, keep the required payment script, remove an unnecessary widget and check whether an unapproved script can still run. The worked example shows what CSP report-only mode tells you, what enforcement changes and where supplier trust remains.",
       "publishedAt": "2026-11-19"
     },
     {
       "slug": "retire-build-systems-and-revoke-access",
-      "title": "Retire build systems without leaving access behind",
+      "title": "Retire the build runner and the access it leaves behind",
       "sourcePath": "/blog/retire-build-systems-and-revoke-access",
-      "summary": "Retiring a build system includes its credentials, integrations and remaining permissions. Start with one system, identify its owner and dependencies, plan access removal and verify that the supported replacement still works. Keep an evidence trail and an approved rollback path.",
+      "summary": "Turning off an old build server does not revoke its credentials. This worked example keeps a replacement build running while removing the retired identity’s repository and deployment access, then checks both the working path and the denied paths.",
       "publishedAt": "2026-11-23"
     },
     {
       "slug": "close-setup-routes-after-installation",
-      "title": "Close setup routes after installation",
+      "title": "Keep setup closed when the application is already installed",
       "sourcePath": "/blog/close-setup-routes-after-installation",
-      "summary": "Map the routes that can initialize an application, write its configuration or create its first administrator. After setup is complete, verify that unauthorized requests cannot reopen those paths. Use an isolated copy and synthetic data, check expected failures as well as normal operation, and confirm the protection survives deployment.",
+      "summary": "An unavailable database is not permission to create a new administrator. Use an isolated app to test that failure case, then check the direct setup route, its aliases and an ordinary redeployment. Drupal-specific installer checks are separate from the fictional example.",
       "publishedAt": "2026-11-27"
     },
     {
       "slug": "check-document-access-on-every-download",
-      "title": "Check private document access on every download",
+      "title": "Test private file access with two users and one PDF",
       "sourcePath": "/blog/check-document-access-on-every-download",
-      "summary": "Choose one private-document workflow and map every way its files can be retrieved. Use synthetic documents and test accounts to check the owner, another user and another tenant. Review direct storage links and sharing lifetimes separately from application sessions, then record both allowed and denied results.",
+      "summary": "Alice owns a private PDF. Bob works at the same company but has no permission to read it. Send the same download request as each user: Alice should receive the PDF, and Bob should receive a denial without private content or metadata. Then check previews and storage-link lifetimes separately.",
       "publishedAt": "2026-11-28"
     }
   ]

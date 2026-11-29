@@ -19,18 +19,27 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
   summarySourceIds: [1],
   sections: [
     {
-      id: 'dates', title: 'Keep detection, notification and restoration dates separate',
-      paragraphs: ['The state detected unusual activity late on November 18. November 30 is an expected notification start, not confirmation of delivery. The affected-person count remains an estimate while staff match documents to users; notices will identify each person’s files.', 'The state says outside penetration testing is part of its work before restoring service. It has not announced a restoration date or said those tests passed. Consult the state’s current update and individual notices for information about your own files.'],
+      id: 'documents', title: 'What Colorado says was accessed',
+      paragraphs: [
+        'Colorado’s November 28 update estimates roughly 100,000 users’ data was involved in the myColorado incident. Access primarily affected uploaded PDFs and photographs, including passports, vehicle registrations and insurance cards. The state says payment information was not involved.',
+        'The count remains an estimate while staff match documents to users. Individual notices are expected to identify each person’s files; the public count is not a substitute for that notice.',
+      ],
       sourceIds: [1],
     },
     {
-      id: 'scope', title: 'The public update leaves the technical cause open',
-      paragraphs: ['The update does not disclose the technical entry method or establish a particular file-permission flaw. OfRoot’s review below is general engineering guidance, separate from the state’s incident findings.'],
+      id: 'next-dates', title: 'Notices are expected November 30; the app remains offline',
+      paragraphs: [
+        'The state detected unusual activity late on November 18 and now expects notices to begin November 30. That is a notification plan, not confirmation that notices have been delivered. The app remains offline with no announced restoration date.',
+        'Outside penetration testing is part of the state’s work before restoration. The update does not say those tests passed. It also does not disclose the technical entry method or establish a particular file-permission flaw.',
+      ],
       sourceIds: [1],
     },
     {
-      id: 'engineering-reading', title: 'OfRoot’s reading: private files need a retrieval policy',
-      paragraphs: ['An application may check who can upload a file and still need separate controls for previewing, downloading or sharing it. Review each retrieval path against the user’s current permissions and the document’s owner. OWASP’s guidance covers checks on referenced objects and controlled storage for uploaded files.', 'The companion guide turns that into a small test using synthetic documents and authorized test accounts. It also distinguishes application permissions from temporary storage links: AWS documents that a presigned S3 URL can be reused until its applicable expiration. Test the access policy your product actually promises.'],
+      id: 'file-access', title: 'The application question: who can retrieve one private file?',
+      paragraphs: [
+        'Separate from this incident’s unknown cause, a useful app check compares the owner’s download with the same request from a user who lacks access. Test the actual file response and private metadata, not just whether a download button is visible. Preview and export paths need their own checks.',
+        'The companion guide uses two fictional users and one PDF to show the expected results. It also explains why an issued S3 presigned URL may keep working after an application session ends. These are general engineering checks, not findings about myColorado’s architecture.',
+      ],
       sourceIds: [2, 3, 4],
     },
   ],
@@ -41,38 +50,56 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
 export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
   publishedAt: '2026-11-28', sourcesCheckedAt: '2026-11-28', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
-  title: 'Check private document access on every download',
+  title: 'Test private file access with two users and one PDF',
   label: 'Application security / Practical guide',
-  description: 'A focused review of who can retrieve private files, how sharing works and what happens when permission changes.',
-  summary: 'Choose one private-document workflow and map every way its files can be retrieved. Use synthetic documents and test accounts to check the owner, another user and another tenant. Review direct storage links and sharing lifetimes separately from application sessions, then record both allowed and denied results.',
+  description: 'Use Alice, Bob and one synthetic PDF to test file permissions, previews and what an issued storage link can still do.',
+  summary: 'Alice owns a private PDF. Bob works at the same company but has no permission to read it. Send the same download request as each user: Alice should receive the PDF, and Bob should receive a denial without private content or metadata. Then check previews and storage-link lifetimes separately.',
   sections: [
     {
-      id: 'context', title: 'Start with the file’s intended audience',
-      paragraphs: ['Colorado’s document-access update prompts a broader question about private uploads. The method here is OfRoot’s engineering analysis, not an explanation of that incident’s cause.', 'Choose a document type and define who should read it: its owner, a named collaborator, an approved support role or nobody outside one organization. Write down sharing, expiry and revocation expectations before choosing the storage mechanism. Public assets require a different policy from private uploads.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'paths', title: 'Map all the ways the document can leave storage',
-      paragraphs: ['Include the main download, inline preview, thumbnail, mobile endpoint, export, background job and any direct object-storage URL. Record where each path checks permission and which identity reads the underlying file.', 'OWASP’s upload guidance addresses controlled storage and retrieval. A check on the upload form does not settle access through a second endpoint, a preview service or a bucket URL. Follow the same private-document policy through those paths.'],
-      sourceIds: [3],
-    },
-    {
-      id: 'test-accounts', title: 'Compare access with synthetic users and documents',
-      paragraphs: ['In an authorized test environment, create synthetic files for two users and, where relevant, two tenants. Confirm each intended reader can retrieve the correct file. Then use the test accounts to check that requests for the other user’s or tenant’s file are denied.', 'Check file content and metadata as well as response codes. A denied download should not still reveal a preview, filename or sensitive description outside the intended policy. OWASP emphasizes object-level permission checks even when identifiers are long or difficult to guess.'],
+      id: 'worked-example', title: 'Worked example: Alice’s PDF must stay private from Bob',
+      paragraphs: [
+        'In this fictional test, Alice and Bob are ordinary users in the same company. Alice owns sample.pdf, stored as document doc-123. Sharing is disabled, so only Alice should read it. Both users and the PDF are synthetic; this is not a finding about myColorado or an OfRoot customer.',
+        'Send the same GET /api/documents/doc-123/download request once with Alice’s test session and once with Bob’s. The outcomes below illustrate the broken behavior and the intended correction; they are not results from a real system.',
+      ],
+      points: [
+        'Before: Alice receives 200 and the PDF. Bob also receives 200 and Alice’s PDF.',
+        'Fix: the server derives identity from the verified session and checks permission for doc-123 before streaming a file or creating a download URL.',
+        'After: Alice receives 200 and the PDF. Bob receives 403 with no file content, private filename or private metadata.',
+        'Inspect the response body as well as the status. A 403 that still contains the PDF has not fixed the leak.',
+      ],
       sourceIds: [2],
     },
     {
-      id: 'sharing', title: 'Treat a storage link as its own access decision',
-      paragraphs: ['For S3, AWS describes presigned URLs as bearer tokens: possession can grant the specified access, and a URL can be used repeatedly before its applicable expiration. Its lifetime is also limited by the signing credentials and relevant storage policies.', 'Check who can create a link, which object and operation it allows, where it is exposed and how long it remains usable. Revoking an application session does not by itself establish that an already issued storage URL is invalid. If the product requires immediate withdrawal of access, choose and test a mechanism that enforces that requirement.'],
+      id: 'server-check', title: 'Check permission for the document, not just the session',
+      paragraphs: [
+        '“Signed in” and “allowed to read this file” are different decisions. Bob passes the sign-in check but fails the document rule. Looking up doc-123 only among documents the requester may read is one way to enforce that rule. A long, hard-to-guess identifier does not replace the check.',
+        'Use your app’s actual sharing policy for the expected result. This example is owner-only; a product with approved collaborators must allow those readers while denying everyone else. If the product has separate organizations, add a cross-organization test too.',
+      ],
+      sourceIds: [2],
+    },
+    {
+      id: 'other-paths', title: 'A protected download does not protect every preview',
+      paragraphs: [
+        'Repeat the relevant permission check for the preview, thumbnail, mobile endpoint and export. They may reach a different handler or storage path. Test whether Bob can obtain file content or private metadata through each applicable route.',
+        'OWASP’s upload guidance covers controlled storage and retrieval. A private upload form does not make a public bucket URL private. Keep the synthetic file’s policy consistent wherever it can leave storage.',
+      ],
+      sourceIds: [3],
+    },
+    {
+      id: 'storage-links', title: 'An S3 presigned URL is a bearer link',
+      paragraphs: [
+        'AWS describes presigned URLs as bearer tokens: someone who possesses a valid URL can use its granted operation, repeatedly until its applicable expiration. Signing credentials and storage policies can shorten that lifetime. Logging out of your application alone does not cancel an issued URL.',
+        'If the product promises immediate withdrawal of access, choose a delivery path that checks current permission for each new request. For example, an authenticated handler can check access and stream the private file without exposing a reusable storage URL. That can stop future requests after revocation; it cannot erase copies already downloaded.',
+      ],
       sourceIds: [4],
     },
     {
-      id: 'changes', title: 'Retest after permissions or ownership change',
-      paragraphs: ['Change the synthetic user’s role, remove a collaborator or move the test document between permitted scopes. Recheck application endpoints and previously issued links against the documented policy, including any allowed delay before access ends.', 'Keep customer documents, live credentials and production storage out of the experiment. Record unresolved paths with an owner and next action rather than treating a hidden download button as evidence that access has been revoked.'],
-    },
-    {
-      id: 'handoff', title: 'Keep evidence that another engineer can assess',
-      paragraphs: ['Record the environment, document type, test identities, relevant role or tenant, expected access and actual result. Include link-expiry behavior without copying usable signed URLs or secret values into a report.', 'Retest authorized workflows after a fix and keep a rollback plan that preserves the private-file policy. This review addresses one part of application security; it does not certify an application or establish that any particular incident has been fully resolved.'],
+      id: 'permission-change', title: 'Remove access, then repeat the same request',
+      paragraphs: [
+        'For an app with sharing, grant Bob access to a synthetic file, confirm the allowed download, then remove the grant. Test the application endpoint and any previously issued link against the lifetime your product promises. A hidden button does not prove either one stopped working.',
+        'Keep usable signed URLs and real documents out of shared reports. The useful evidence is which test identity could retrieve which synthetic file before and after the change. Colorado’s incident prompted this guide; its public update does not establish the technical cause.',
+      ],
+      sourceIds: [1],
     },
   ],
   sources,
