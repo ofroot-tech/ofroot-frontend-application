@@ -1,3 +1,4 @@
+import { MYCOLORADO_NEWS, DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
 import { DRUPAL_INSTALLER_NEWS, SETUP_ROUTE_GUIDE } from '@/app/lib/security-editorial-20261125';
 import { SECURITY_EDITORIAL_NEWS, SECURITY_EDITORIAL_GUIDES } from '@/app/lib/security-editorial';
 import manifest from '@/content/signal-pilot.json';
@@ -145,6 +146,30 @@ it.each([
   expect(schema.citation).toHaveLength(4);
   expect(html).not.toContain('Draft for review');
   expect(html).toContain('<time dateTime="2026-11-27">November 27, 2026</time>');
+  expect(html).toContain('href="' + related.href + '"');
+  expect(html).toContain('href="/services/application-security"');
+  expect(securityArticleMetadata(article).robots).toBeUndefined();
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.publishedAt });
+  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
+  expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
+});
+
+it.each([
+  { article: MYCOLORADO_NEWS, type: 'NewsArticle', related: DOCUMENT_ACCESS_GUIDE },
+  { article: DOCUMENT_ACCESS_GUIDE, type: 'BlogPosting', related: MYCOLORADO_NEWS },
+])('publishes the document $type with its actual date and companion link', ({ article, type, related }) => {
+  const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
+  const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
+  const schema = graphs.find(item => item['@type'] === type);
+  expect(schema).toMatchObject({ datePublished: '2026-11-28', dateModified: '2026-11-28', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).not.toHaveProperty('dateCreated');
+  expect(schema).not.toHaveProperty('creativeWorkStatus');
+  expect(schema).not.toHaveProperty('image');
+  expect(schema.citation).toHaveLength(4);
+  expect(html).not.toContain('Draft for review');
+  expect(html).toContain('<time dateTime="2026-11-28">November 28, 2026</time>');
+  expect(article.sourcesCheckedAt).toBe('2026-11-28');
+  expect(html).toContain('Sources checked <time dateTime="2026-11-28">November 28, 2026</time>');
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();

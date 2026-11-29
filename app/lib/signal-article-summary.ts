@@ -5,12 +5,21 @@ import { ACCOUNT_RECOVERY_GUIDE } from './security-editorial-20261118';
 import { THIRD_PARTY_SCRIPT_GUIDE } from './security-editorial-20261119';
 import { BUILD_SYSTEM_RETIREMENT_GUIDE } from './security-editorial-20261122';
 import { SETUP_ROUTE_GUIDE } from './security-editorial-20261125';
+import { DOCUMENT_ACCESS_GUIDE } from './security-editorial-20261127';
 import type { PilotArticle } from './signal-pilot';
 import { INBOUND_EMAIL_GUIDE } from './signal-weekly-20261126';
 
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
+    return [
+      'Map downloads, previews, exports and direct storage links against the document’s intended audience.',
+      'Use synthetic files and test accounts to compare allowed access with denied access across users and tenants.',
+      'Check temporary-link scope and expiry separately from application sessions, including the promised revocation behavior.',
+      'Retest after permission changes and record results without customer files, usable signed links or secrets.',
+    ];
+  }
   if (article.sourcePath === SETUP_ROUTE_GUIDE.href) {
     return [
       'Map installation, configuration and first-administrator routes, including alternate entry paths.',
