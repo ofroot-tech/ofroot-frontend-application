@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CANONICAL_SITE_URL } from '@/app/config/site';
 import { authoredArticleSchema } from '@/app/lib/reading-schema';
-import { INBOUND_EMAIL_GUIDE as guide, SIGNAL_NOVEMBER_26 } from '@/app/lib/signal-weekly-20261126';
+import { INBOUND_EMAIL_EXAMPLE, INBOUND_EMAIL_GUIDE as guide, SIGNAL_NOVEMBER_26 } from '@/app/lib/signal-weekly-20261126';
 import ArticleSignalLink from '@/components/editorial/ArticleSignalLink';
 import styles from '@/components/editorial/Reading.module.css';
 import JsonLd from '@/components/seo/JsonLd';
@@ -29,7 +29,7 @@ export default function InboundEmailGuidePage() {
     publishedAt: guide.publishedAt,
     section: 'Workflow automation',
     parent: { name: 'OfRoot blog', path: '/blog' },
-    sources: [],
+    sources: guide.sources,
   });
 
   return (
@@ -50,17 +50,23 @@ export default function InboundEmailGuidePage() {
           </ol>
         </section>
 
-        <section aria-labelledby="local-checks">
-          <h2 id="local-checks">What we tested</h2>
-          <p>We used Python’s email parser and an in-memory SQLite database to stand in for the review queue and CRM. The mailbox IDs and four messages were synthetic. Six checks passed.</p>
-          <table className="!table w-full text-left" aria-labelledby="local-checks">
-            <thead><tr><th scope="col">Check</th><th scope="col">What happened</th></tr></thead>
-            <tbody>
-              {guide.checks.map(check => <tr key={check.action}><th scope="row" className="font-medium">{check.action}</th><td>{check.result}</td></tr>)}
-            </tbody>
-          </table>
-          <p>The test exercised the approval rules and the local write. To check a real setup, repeat the same cases in your CRM’s test account, including a request that succeeds on the CRM side but returns a timeout to your workflow. Then measure how many drafts the reviewer accepts, how long review takes, and whether any duplicate tasks appear.</p>
+        <section id={INBOUND_EMAIL_EXAMPLE.id} aria-labelledby="example-heading">
+          <h2 id="example-heading">{INBOUND_EMAIL_EXAMPLE.title}</h2>
+          {INBOUND_EMAIL_EXAMPLE.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          <ul>{INBOUND_EMAIL_EXAMPLE.points.map(point => <li key={point}>{point}</li>)}</ul>
         </section>
+
+        <section aria-labelledby="expected-checks">
+          <h2 id="expected-checks">What your test account should show</h2>
+          <p>These are expected outcomes for the fictional workflow, not results from a live CRM. Use a test mailbox and synthetic messages to check your implementation.</p>
+          <table className="!table w-full text-left" aria-labelledby="expected-checks">
+            <thead><tr><th scope="col">Action</th><th scope="col">Expected outcome</th></tr></thead>
+            <tbody>{guide.checks.map(check => <tr key={check.action}><th scope="row" className="font-medium">{check.action}</th><td>{check.result}</td></tr>)}</tbody>
+          </table>
+          <p>Before launch, check the CRM’s actual duplicate controls, including their scope and expiry. Simulate a successful remote write followed by a lost response, and run two approvals at the same time. Count duplicate tasks, reviewer minutes and drafts left unresolved. Keep automatic retries off until you can account for uncertain writes.</p>
+        </section>
+
+        <section aria-labelledby="sources-heading"><h2 id="sources-heading">Further reading</h2><ul>{guide.sources.map(source => <li key={source.href}><a href={source.href} className={styles.link} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>AWS explains why request identifiers and atomic writes matter for safe retries. Your CRM’s own API contract determines which guarantees are available.</p></section>
 
         <ArticleSignalLink sourcePath={guide.href} />
         <Link href={SIGNAL_NOVEMBER_26.href} className={styles.link}>Read the November 26 Signal issue →</Link>

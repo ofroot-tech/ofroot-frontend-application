@@ -18,23 +18,27 @@ export const CONFIGURED_COMMERCE_NEWS: SecurityArticleContent = {
   summarySourceIds: [1],
   sections: [
     {
-      id: 'dates', title: 'Incident and update dates',
-      paragraphs: ['The status record’s heading mentions November 19. Its visible posted timestamp is November 21 at 00:35 UTC. The vendor says it detected the activity on November 12 and its investigation is ongoing.'],
+      id: 'incident', title: 'A retiring server was still part of delivery',
+      paragraphs: [
+        'Optimizely says unauthorized access to a retiring Configured Commerce build server occurred November 10–12, 2026 and was detected November 12. It reports removing an injected script from two sites and shutting down the server. The vendor describes this as separate from its Web Experimentation incident.',
+        'The status heading mentions November 19; the visible posted timestamp is November 21 at 00:35 UTC. The statement says the investigation is ongoing. Its regional service labels do not identify customers or U.S.-specific impacts, and it does not establish data exfiltration.',
+      ],
       sourceIds: [1],
     },
     {
-      id: 'scope', title: 'Affected services and open questions',
-      paragraphs: ['The record lists several regional service components, without identifying customers or U.S.-specific impacts. It does not establish whether data was exfiltrated.', 'If you use Configured Commerce, review customer-specific notices with your security team and ask the vendor which sites and exposure periods apply. A regional service label alone cannot determine your organization’s exposure.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'engineering-reading', title: 'OfRoot’s reading: include access in the retirement plan',
-      paragraphs: ['Build and deployment services can connect private repositories, artifact stores and production environments. When you replace one, map its remaining permissions and dependencies as well as the jobs it runs. This is a preventive review method, not an explanation of how this attacker gained access.', 'OWASP’s CI/CD guidance covers pipeline identities, secrets and least privilege. AWS also recommends temporary credentials for workloads and regular removal of unused identities and permissions. Use the guidance relevant to your own platform.'],
+      id: 'remaining-access', title: 'Why shutting down a runner is not the whole retirement',
+      paragraphs: [
+        'A build server can hold access to repositories, artifacts and deployments. Switching it off does not itself revoke that access at the services that issued it. This is a general retirement concern, not a claim about how the Optimizely attacker entered.',
+        'OWASP recommends least privilege across pipeline identities and secrets. AWS recommends temporary workload credentials and removal of unused access. The practical question is whether the retired identity can still act after the replacement is working.',
+      ],
       sourceIds: [2, 3],
     },
     {
-      id: 'next-review', title: 'Choose a controlled next check',
-      paragraphs: ['The companion guide turns one retiring build system into a small review: identify its owner and dependencies, plan access removal, test the replacement and record the result. Use an authorized environment and synthetic data.', 'For suspected compromise, follow your incident-response process before deleting hosts or evidence. Routine decommissioning and an incident investigation can require different sequencing.'],
+      id: 'next-check', title: 'Test an old identity against a harmless target',
+      paragraphs: [
+        'The companion guide uses a sandbox repository and a test artifact to compare an old runner with its replacement: the new runner should complete its intended job, and the retired identity should be denied. Check for shared credentials before revocation affects other jobs.',
+        'Customers should consult their notices for site-specific exposure. If compromise is suspected, preserve evidence through the incident-response process before ordinary decommissioning deletes it.',
+      ],
     },
   ],
   sourceNote: 'Vendor statement checked November 23. OfRoot’s suggested checks are separate analysis.',
@@ -44,37 +48,47 @@ export const CONFIGURED_COMMERCE_NEWS: SecurityArticleContent = {
 export const BUILD_SYSTEM_RETIREMENT_GUIDE: SecurityArticleContent = {
   publishedAt: '2026-11-23', sourcesCheckedAt: '2026-11-23', kind: 'guide',
   slug: 'retire-build-systems-and-revoke-access', href: guidePath,
-  title: 'Retire build systems without leaving access behind',
+  title: 'Retire the build runner and the access it leaves behind',
   label: 'Application security / Practical guide',
-  description: 'A focused plan for retiring build runners, deployment servers and the permissions that connect them.',
-  summary: 'Retiring a build system includes its credentials, integrations and remaining permissions. Start with one system, identify its owner and dependencies, plan access removal and verify that the supported replacement still works. Keep an evidence trail and an approved rollback path.',
+  description: 'Compare an old runner with its replacement using a sandbox repository, a harmless artifact and explicit denied-access checks.',
+  summary: 'Turning off an old build server does not revoke its credentials. This worked example keeps a replacement build running while removing the retired identity’s repository and deployment access, then checks both the working path and the denied paths.',
   sections: [
     {
-      id: 'context', title: 'What prompted this guide',
-      paragraphs: ['This guide accompanies our summary of Optimizely’s Configured Commerce update. The recommendations below are OfRoot’s engineering analysis; the vendor statement does not establish a finding about your systems.'],
+      id: 'access-outlives-host', title: 'A powered-off runner can leave working credentials',
+      paragraphs: [
+        'Retiring a runner means removing its ability to read repositories, fetch artifacts or deploy. Deleting its local secret file does not revoke the credential at its issuer. Before changing access, identify the old runner’s jobs, grants and any credentials shared with other systems.',
+        'For routine retirement, prove the replacement can do the required work before removing obsolete access. If compromise is suspected, follow incident-response sequencing instead; preserve evidence before deleting the host or its logs.',
+      ],
+    },
+    {
+      id: 'worked-example', title: 'Worked example: build-old is off, but its identity still works',
+      paragraphs: [
+        'In this fictional sandbox, build-new replaces build-old. Both can reach a test repository and deploy a harmless artifact to a test target. The old identity is separate from the new one; the exercise uses no production credentials.',
+        'Compare the identities, not just the servers. These outcomes illustrate what to test; they are not observed results from an OfRoot or vendor environment.',
+      ],
+      points: [
+        'Before: build-old is powered off, but an authorized test using its still-valid identity can read the test repository and deploy the artifact.',
+        'Change: revoke the obsolete credential at its issuer and remove the retired identity’s grants. Give build-new only the repository and test-target access it needs.',
+        'After: build-new builds and deploys the expected artifact; the retired identity’s repository read and deployment are denied.',
+        'Check the denied result after the provider’s access changes have taken effect; do not assume a permission update was immediate.',
+      ],
+      sourceIds: [2, 3],
+    },
+    {
+      id: 'replacement-permissions', title: 'Do not copy the old permission set wholesale',
+      paragraphs: [
+        'OWASP’s CI/CD guidance applies least privilege to job identities, secrets and pipeline connections. A replacement that only deploys one service should not inherit unrelated repository or production permissions merely because its predecessor had them.',
+        'For AWS workloads, use the supported role-based temporary-credential model where appropriate. Other platforms have their own identity mechanisms. Check shared credentials before revocation so an unrelated job is not disabled. Record identifiers and grants without copying secret values into a report.',
+      ],
+      sourceIds: [2, 3],
+    },
+    {
+      id: 'end-state', title: 'Keep service recovery separate from restoring old privilege',
+      paragraphs: [
+        'The useful end state is a working supported build and an old identity that can no longer act. If the replacement fails, restore service through an approved identity and deployment path. Re-enabling a suspected compromised credential is not a safe fallback.',
+        'Optimizely’s Configured Commerce statement prompted this guide; it does not establish a flaw in your pipeline. Repository pattern checks can help review code, but live grants and credential revocation must be checked at the services that control them.',
+      ],
       sourceIds: [1],
-    },
-    {
-      id: 'inventory', title: 'Map one system and the access it carries',
-      paragraphs: ['Choose an owned build runner or deployment server and record its owner, jobs, repositories, artifact stores and deployment targets. Include webhooks, scheduled jobs and service accounts that still depend on it.', 'Record credential identifiers and issuing services without copying secret values into the worksheet. Agree who can approve each change and which teams would be affected.'],
-    },
-    {
-      id: 'replacement', title: 'Give the replacement only the access it needs',
-      paragraphs: ['OWASP applies least privilege to pipeline secrets, connections between jobs and the account that runs them. Review each grant against the replacement’s actual work rather than copying the old system’s entire permission set.', 'For AWS workloads, IAM guidance recommends temporary credentials through roles and regular review of unused identities and access. Other platforms have their own supported identity methods; choose one your team can operate and revoke.'],
-      sourceIds: [2, 3],
-    },
-    {
-      id: 'remove-access', title: 'Remove access at the service that grants it',
-      paragraphs: ['After the owners approve the sequence, stop obsolete jobs and remove the old system’s repository, storage and deployment grants. Revoke obsolete credentials through their issuing service. Removing a secret from a local file does not revoke the credential itself.', 'Check for shared credentials before changing them so the approved replacement and unrelated jobs continue to work. Preserve the logs and evidence your retention or incident-response process requires.'],
-      sourceIds: [2, 3],
-    },
-    {
-      id: 'verify', title: 'Test the intended workflow and the denied paths',
-      paragraphs: ['Use an authorized test environment, synthetic data and a harmless test artifact. Confirm that the supported build can produce and deploy the expected artifact to its approved target. Check that the retired identity can no longer read the test repository or use the removed deployment permission.', 'Record the tested environment, identity, version and result. Keep production changes behind the normal review process and define rollback through a supported deployment path and an approved identity.'],
-    },
-    {
-      id: 'evidence', title: 'Keep a clear handoff',
-      paragraphs: ['Give the next owner the completed inventory, the evidence of access removal, unresolved dependencies and the rollback instructions. Schedule a follow-up check for unexpected use of the retired identity using the monitoring your team already operates.', 'A repository pattern check can support code review, but it does not establish the state of live cloud permissions, vendor accounts or retired servers. Include those systems in an application security engagement when they are part of the risk you need to assess.'],
     },
   ],
   sources,
