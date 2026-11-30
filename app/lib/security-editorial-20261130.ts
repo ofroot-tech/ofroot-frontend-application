@@ -1,4 +1,4 @@
-import type { SecurityArticleDraft } from './application-security-content';
+import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
   { label: 'Acquia status: November 30, 04:53 UTC service update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
@@ -7,14 +7,14 @@ const sources = [
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
-export const ACQUIA_RECOVERY_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
+export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
+  kind: 'news', publishedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
   title: 'Acquia restores sign-in; Code Studio keys still need replacing',
   label: 'Signal / Incident recovery update',
   description: 'Acquia’s latest service update separates restored access from the credential work customers still need to finish.',
-  summary: 'Acquia says sign-in and several connected services returned at 04:00 UTC on November 30. Code Studio customers still need new keys, and Pipelines may remain degraded. Being able to sign in does not establish that a customer’s automated jobs are working again.',
+  summary: 'Acquia says sign-in and several connected services were available as of 04:00 UTC on November 30. Code Studio customers still need new keys, and Pipelines may remain degraded. Being able to sign in does not establish that a customer’s automated jobs are working again.',
   summarySourceIds: [1],
   sections: [
     {
@@ -46,8 +46,8 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleDraft = {
   sources,
 };
 
-export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleDraft = {
-  kind: 'guide', status: 'draft', preparedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
+export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
+  kind: 'guide', publishedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
