@@ -20,6 +20,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'After revoking A at the issuer, B should still read the item and A should receive a definite authentication denial with no item data.',
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
+      'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
