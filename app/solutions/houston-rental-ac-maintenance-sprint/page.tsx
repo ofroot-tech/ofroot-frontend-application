@@ -1,25 +1,17 @@
 import Link from 'next/link';
-import { ArrowRight, ClipboardCheck, ClipboardList, Gauge, MessageSquareText, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HOUSTON_AC_OFFER as offer } from '@/app/lib/houston-rental-ac';
 import { growthMetadata, SITE_URL } from '@/app/lib/growth-content';
 import { TrackedLink, TrackedPageView } from '@/components/growth/Analytics';
 import publicStyles from '@/components/growth/PublicPage.module.css';
 import JsonLd from '@/components/seo/JsonLd';
+import MaintenanceWorkflowDemo from './MaintenanceWorkflowDemo';
 import WorkflowReviewForm from './WorkflowReviewForm';
 import styles from './Sprint.module.css';
 
-const title = 'Houston Rental Property HVAC Maintenance Workflow | OfRoot';
-const description = 'Connect rental A/C requests, approvals, dispatch, tenant updates, and repair records. Book a 20-minute workflow review with OfRoot in Houston.';
+const title = `${offer.name} | OfRoot`;
+const description = 'Help Houston property managers track rental repairs from tenant intake through owner approval, dispatch, and documented completion. Try a sample repair workflow.';
 export const metadata = { ...growthMetadata(title, description, offer.path), title: { absolute: title } };
-
-const steps = [
-  { name: 'Tenant request', detail: 'Capture the unit, problem, and callback details.', Icon: MessageSquareText },
-  { name: 'Urgency triage', detail: 'Flag urgent or unclear cases for your on-call team.', Icon: ClipboardList },
-  { name: 'Owner approval', detail: 'Record the owner or manager’s decision and approved scope.', Icon: ShieldCheck },
-  { name: 'Contractor dispatch', detail: 'Send the work order and share scheduling updates.', Icon: Truck },
-  { name: 'Repair evidence', detail: 'Attach technician notes, proof of work, and the completion time.', Icon: ClipboardCheck },
-  { name: 'Owner reporting', detail: 'See open jobs, approval delays, and complete repair records.', Icon: Gauge },
-];
 
 const faqs = [
   ['Can we keep our current software?', 'Yes. We start with the tools you use and check which work orders, approvals, and status updates can be shared. If a direct connection isn’t feasible, we agree on how your team will hand off the work.'],
@@ -30,7 +22,7 @@ const faqs = [
   ['Do repair records establish legal compliance?', 'The records show what happened and when. Legal compliance depends on the property, the actual work, and the rules that apply.'],
 ] as const;
 
-export default function HoustonRentalAcSprintPage() {
+export default function HoustonRentalMaintenancePage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -53,31 +45,26 @@ export default function HoustonRentalAcSprintPage() {
             <span aria-hidden="true">/</span>
             <Link href="/solutions/home-services-automation">Home services</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Houston Rental A/C Sprint</span>
+            <span aria-current="page">Houston rental maintenance</span>
           </nav>
-          <p className={publicStyles.eyebrow}>{offer.name}</p>
-          <h1 className={publicStyles.title}>Get rental A/C requests from intake to documented completion</h1>
-          <p className={publicStyles.description}>Give your team one place to see what was reported, who needs to approve the work, who’s on the job, and what evidence closes it. OfRoot builds a fixed-scope pilot for Houston-area property managers and the HVAC contractors they work with.</p>
+          <h1 className={publicStyles.title}>{offer.name}</h1>
+          <p className={publicStyles.description}>When repairs pile up, see who owns the next step. OfRoot helps Houston-area property managers carry each tenant request through owner approval, contractor dispatch, and a documented closeout.</p>
           <div className={publicStyles.actions}>
             <TrackedLink href={`#${offer.bookingId}`} event={offer.events.cta} source="houston_ac_hero" className={publicStyles.primary}>
               {offer.cta}<ArrowRight aria-hidden="true" />
             </TrackedLink>
           </div>
-          <p className={publicStyles.note}>Tell us where jobs get stuck. We’ll review your request and email you about a time to talk.</p>
+          <p className={publicStyles.note}>Start with one recurring repair workflow. We’ll email you to arrange a 20-minute call.</p>
         </div>
       </header>
 
       <section className={publicStyles.section} aria-labelledby="workflow-heading">
-        <div className={publicStyles.shell}>
-          <h2 id="workflow-heading" className={publicStyles.sectionTitle}>How a request moves</h2>
-          <ol className={`${publicStyles.flow} ${styles.workflow}`} role="list">
-            {steps.map(({ name, detail, Icon }) => (
-              <li key={name}>
-                <Icon aria-hidden="true" />
-                <div><strong>{name}</strong><p>{detail}</p></div>
-              </li>
-            ))}
-          </ol>
+        <div className={`${publicStyles.shell} ${publicStyles.split}`}>
+          <div>
+            <h2 id="workflow-heading" className={publicStyles.sectionTitle}>Run a sample repair</h2>
+            <p className={styles.context}>Follow a leaking sink from the tenant’s first report to the technician’s closeout notes. Each step adds to the same work order. The demo uses sample data and runs in your browser.</p>
+          </div>
+          <MaintenanceWorkflowDemo />
         </div>
       </section>
 
@@ -86,12 +73,12 @@ export default function HoustonRentalAcSprintPage() {
           <h2 id="teams-heading" className={publicStyles.sectionTitle}>What each team gets</h2>
           <div className={`${publicStyles.columns} ${styles.audiences}`}>
             <div className={publicStyles.card}>
-              <h3>For HVAC contractors</h3>
-              <p>Send one approval request with the estimate, unit, and access notes. Dispatch from an approved work order and send back technician notes and repair evidence together.</p>
+              <h3>For property managers</h3>
+              <p>See which repairs need attention, which are waiting for owner approval, and which have been assigned. Keep tenants informed and give owners a record of what happened and when.</p>
             </div>
             <div className={publicStyles.card}>
-              <h3>For property managers</h3>
-              <p>See which requests need attention, which are waiting for approval, and which have been dispatched. Give tenants updates and owners a record of what happened and when.</p>
+              <h3>For service contractors</h3>
+              <p>Get approved scope, unit, and access instructions in one work order. Return the technician’s notes and completion time to the same record.</p>
             </div>
           </div>
         </div>
@@ -106,8 +93,8 @@ export default function HoustonRentalAcSprintPage() {
           </div>
           <div className={styles.pilot}>
             <div>
-              <h3>An illustrative A/C repair</h3>
-              <p>A tenant reports that their A/C stopped cooling. The workflow captures the unit and callback details, flags the request for the on-call manager, and records the approved work before dispatch. The technician’s notes and completion time return to the same job record. An owner dashboard shows what’s open, overdue, and complete.</p>
+              <h3>Put recurring repairs in one queue</h3>
+              <p>Choose a repair category that regularly stalls. Give your team one place to see open requests, the next person responsible, and the record of work already completed.</p>
             </div>
             <div>
               <h3>Connect the tools you already use</h3>
@@ -128,8 +115,8 @@ export default function HoustonRentalAcSprintPage() {
       <section id={offer.bookingId} className={publicStyles.section} aria-labelledby="review-heading">
         <div className={`${publicStyles.shell} ${publicStyles.split}`}>
           <div>
-            <h2 id="review-heading" className={publicStyles.sectionTitle} tabIndex={-1}>{offer.cta}</h2>
-            <p className={styles.reviewCopy}>Share a few details about your Houston-area operation. We’ll use them to focus the call on the handoff you most want to fix.</p>
+            <h2 id="review-heading" className={publicStyles.sectionTitle} tabIndex={-1}>Tell us where repairs get stuck</h2>
+            <p className={styles.reviewCopy}>Share a few details about your Houston-area operation. We’ll use them to find a repair workflow that fits the pilot.</p>
           </div>
           <WorkflowReviewForm />
         </div>
@@ -152,11 +139,11 @@ export default function HoustonRentalAcSprintPage() {
       <section className={publicStyles.section} aria-labelledby="guides-heading">
         <div className={`${publicStyles.shell} ${publicStyles.split}`}>
           <div>
-            <h2 id="guides-heading" className={publicStyles.sectionTitle}>Houston rental market context</h2>
-            <p className={styles.context}>The Houston Association of Realtors reported 3,850 single-family leases across Greater Houston in October 2026, up 3.5% from a year earlier. Houston City Council adopted a separate A/C ordinance for properties within Houston city limits.</p>
+            <h2 id="guides-heading" className={publicStyles.sectionTitle}>Houston’s rental A/C rule</h2>
+            <p className={styles.context}>Houston removed the window-screen exemption from its A/C requirement for covered rentals within city limits. The Houston Apartment Association reported that relatively few properties relied on the exemption and that most of those were single-family rentals. If you manage a property that relied on it, check the city’s rule for that address.</p>
             <div className={publicStyles.footerLinks}>
-              <a href="https://www.har.com/content/department/newsroom?pid=2256">HAR’s November 18 rental update</a>
-              <a href="https://cohips.houstontx.gov/citysec/agenda/2026/20260818.pdf">Houston City Council minutes, item 44</a>
+              <a href="https://www.houstontx.gov/sites/default/files/migrated/citysec/agenda/2026/20260818.pdf#page=11">Houston City Council minutes, item 44</a>
+              <a href="https://issuu.com/haa_abode/docs/abode_october_2026">Houston Apartment Association, October 2026</a>
             </div>
           </div>
           <ul className={`${publicStyles.list} ${styles.guides}`}>
