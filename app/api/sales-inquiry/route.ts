@@ -48,7 +48,7 @@ export async function POST(req: Request) {
           offer: offer.id,
           ctaSource: offer.id,
           landingPage: offer.path,
-          growthBottleneck: 'Rental A/C maintenance',
+          growthBottleneck: 'Rental maintenance',
           desiredOutcome: summary,
         },
       };
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
           body: JSON.stringify({
             from: `${FROM_NAME} <${FROM_EMAIL}>`,
             to: [TO_EMAIL],
-            subject: isHoustonReview ? 'New Houston rental A/C workflow review request' : 'New sales inquiry',
+            subject: isHoustonReview ? 'New Houston rental maintenance pilot request' : 'New sales inquiry',
             text: `Name: ${name}\nEmail: ${email}\nMessage: ${message || '-'}\nTime: ${new Date().toISOString()}`,
           }),
         });
@@ -113,12 +113,12 @@ export async function POST(req: Request) {
           body: JSON.stringify({
             from: `${FROM_NAME} <${FROM_EMAIL}>`,
             to: [String(email)],
-            subject: isHoustonReview ? 'We received your Houston rental A/C workflow review request' : 'We received your workflow audit request',
+            subject: isHoustonReview ? 'We received your Houston rental maintenance pilot request' : 'We received your workflow audit request',
             text: [
               `Hi ${String(name).trim()},`,
               '',
               isHoustonReview
-                ? 'Thanks for reaching out to OfRoot about your rental A/C maintenance workflow.'
+                ? 'Thanks for reaching out to OfRoot about your rental maintenance workflow.'
                 : 'Thanks for reaching out to OfRoot. We received your workflow-audit request and will review it personally.',
               '',
               isHoustonReview

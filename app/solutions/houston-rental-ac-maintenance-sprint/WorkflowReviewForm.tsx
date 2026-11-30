@@ -79,7 +79,7 @@ export default function WorkflowReviewForm() {
           <input className={styles.input} name="email" type="email" autoComplete="email" maxLength={limits.email} required />
         </label>
         <label className={styles.label}>
-          Number of properties or service vehicles
+          Properties managed or vehicles in service
           <input className={styles.input} name="size" type="number" inputMode="numeric" min="1" max={limits.size} required />
         </label>
         <label className={`${styles.label} ${styles.fullWidth}`}>
@@ -93,7 +93,7 @@ export default function WorkflowReviewForm() {
       </div>
       {state === 'error' && <p className={styles.error} role="alert">We couldn’t save your request. Please try again. Your answers are still here.</p>}
       <button className={styles.submit} type="submit" disabled={state === 'submitting'}>
-        {state === 'submitting' ? 'Sending your request…' : 'Request my workflow review'}
+        {state === 'submitting' ? 'Sending your request…' : 'Send pilot request'}
       </button>
       <p className={styles.privacy}>Please share business details only. Read our <Link className="underline" href="/legal/privacy">privacy policy</Link>.</p>
     </form>

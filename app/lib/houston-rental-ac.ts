@@ -1,9 +1,9 @@
 export const HOUSTON_AC_OFFER = {
   id: 'houston_rental_ac_sprint',
-  name: 'Houston Rental A/C & Maintenance Control Sprint',
+  name: 'Houston Rental Maintenance Workflow',
   path: '/solutions/houston-rental-ac-maintenance-sprint',
   bookingId: 'workflow-review',
-  cta: 'Book a 20-minute workflow review',
+  cta: 'Request a pilot review',
   events: {
     view: 'houston_ac_sprint_viewed',
     cta: 'houston_ac_review_cta_clicked',
