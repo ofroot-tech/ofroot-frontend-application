@@ -1,7 +1,7 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: November 30, 04:53 UTC service update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia status: November 30, 15:03 UTC service update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
   { label: 'Acquia customer actions: updated November 30, 12:30 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
@@ -11,16 +11,16 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
   kind: 'news', publishedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia adds Pipelines restart steps after sign-in returns',
+  title: 'Acquia restores Cloud CD Pipelines; job restart steps still apply',
   label: 'Signal / Incident recovery update',
   description: 'Acquia’s November 30 instructions require Pipelines users to reactivate jobs and reconnect external repositories, including users who completed earlier steps.',
-  summary: 'Acquia’s 12:30 UTC customer instructions tell Pipelines users to reactivate jobs and reconnect external repositories, even if they completed those steps on November 25–27. Sign-in had returned earlier on November 30, but Pipelines may remain degraded. A successful login does not establish that automated jobs can start.',
+  summary: 'Acquia’s 15:03 UTC update lists Cloud CD Pipelines as available as of 14:00 UTC on November 30. Its 12:30 UTC customer instructions still require job reactivation and external-repository reconnection, even for customers who completed those steps on November 25–27. Service availability does not establish that a customer’s jobs can start.',
   summarySourceIds: [1, 2],
   sections: [
     {
-      id: 'restored-access', title: 'What the latest service update confirms',
+      id: 'restored-access', title: 'What the 15:03 UTC service update confirms',
       paragraphs: [
-        'The 04:53 UTC update says AcquiaID, Cloud UI, Cloud API, Code Studio and other listed services are available. It gives no time for full Pipelines restoration. Cloud log downloads remain unavailable.',
+        'The November 30 entry includes Cloud CD Pipelines and Cloud Site Factory among services available as of 14:00 UTC. Code Studio still requires replacement keys, and Cloud log downloads remain unavailable.',
         'This is a service-access update, not a declaration that incident recovery is complete. Check the current status entry before planning a restart.',
       ],
       sourceIds: [1],
@@ -55,7 +55,7 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked November 30, including the 12:30 UTC customer-action update. Acquia supplies the incident and service facts; the replacement-key example is OfRoot’s separate analysis.',
+  sourceNote: 'Sources checked November 30, including the 15:03 UTC service update and 12:30 UTC customer-action update. Acquia supplies the incident and service facts; the replacement-key example is OfRoot’s separate analysis.',
   sources,
 };
 
