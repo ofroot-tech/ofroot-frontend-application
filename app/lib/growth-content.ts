@@ -244,7 +244,13 @@ export const growthPages: Record<string, GrowthPageContent> = {
         { title: 'Improve', body: 'Review completion, response time, exceptions, and conversion signals before expanding the system.' },
       ] },
     ],
-    related: [{ label: 'Automation Systems', href: '/services/automation-systems' }, { label: 'Convert More Leads', href: '/solutions/convert-more-leads' }, { label: 'AI Process Audit', href: '/ai-process' }, { label: 'Pricing and starting ranges', href: '/pricing' }],
+    related: [
+      { label: HOUSTON_AC_OFFER.name, href: HOUSTON_AC_OFFER.path },
+      { label: 'Automation Systems', href: '/services/automation-systems' },
+      { label: 'Convert More Leads', href: '/solutions/convert-more-leads' },
+      { label: 'AI Process Audit', href: '/ai-process' },
+      { label: 'Pricing and starting ranges', href: '/pricing' },
+    ],
   },
   hvacLeadFollowUp: {
     path: '/solutions/hvac-lead-follow-up-automation', eyebrow: 'HVAC Lead Follow-Up Automation',
@@ -262,7 +268,7 @@ export const growthPages: Record<string, GrowthPageContent> = {
       { eyebrow: 'The operating path', title: 'Every request should have context and a next action.', body: 'The exact software depends on the operator. The workflow contract stays stable.', flow: ['Call or form', 'Request recorded', 'Work qualified', 'Owner assigned', 'Visit booked', 'Estimate followed up', 'Payment measured'] },
       { title: 'What OfRoot can improve', body: 'We work around the existing field-service and CRM stack when it is useful, then strengthen the handoffs between systems.', items: [
         { title: 'Response', body: 'Route new and missed requests into a consistent response and qualification process.' },
-        { title: 'Conversion', body: 'Make booking, estimate follow-up, and customer status visible to the responsible team.' },
+        { title: 'Save the estimate', body: 'Use your price book and supplier costs to offer an essential repair, a standard option, or the full scope when the work allows. Route revised quotes to your team for approval, then automate follow-up. Track accepted estimates and gross margin on the jobs you win.' },
         { title: 'Control', body: 'Add validation, failure signals, runbooks, and reporting before expanding automation.' },
       ] },
       { title: 'Start with one measurable bottleneck.', body: 'A paid workflow audit maps one revenue-critical path, identifies the highest-value gap, and produces a prioritized build scope with an agreed timeline. The request form checks fit before any payment or engagement commitment. No full-platform replacement is required to begin.', items: [
