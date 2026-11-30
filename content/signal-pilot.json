@@ -7,7 +7,7 @@
       "slug": "verify-replacement-api-key-and-revoke-old-key",
       "title": "A new API key works. Does the old one still work too?",
       "sourcePath": "/blog/verify-replacement-api-key-and-revoke-old-key",
-      "summary": "A key replacement needs two checks: the new credential performs the intended operation, and the old credential no longer grants access. Changing a stored value or restarting an app does not revoke a credential at its issuer. Already-issued tokens and sessions need their own checks.",
+      "summary": "A key replacement needs two checks: the new credential performs the intended operation, and the old credential no longer grants access. Changing a stored value or restarting an app does not revoke a credential at its issuer. Already-issued tokens, sessions and job triggers need their own checks.",
       "publishedAt": "2026-11-30"
     },
     {

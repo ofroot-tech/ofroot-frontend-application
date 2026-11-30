@@ -1,8 +1,8 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: November 30, 04:53 UTC service update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
-  { label: 'Acquia customer actions: updated November 29, 19:23 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
+  { label: 'Acquia status: November 30, 15:03 UTC service update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia customer actions: updated November 30, 12:30 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
@@ -11,19 +11,32 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
   kind: 'news', publishedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia restores sign-in; Code Studio keys still need replacing',
+  title: 'Acquia restores Cloud CD Pipelines; job restart steps still apply',
   label: 'Signal / Incident recovery update',
-  description: 'Acquia’s latest service update separates restored access from the credential work customers still need to finish.',
-  summary: 'Acquia says sign-in and several connected services were available as of 04:00 UTC on November 30. Code Studio customers still need new keys, and Pipelines may remain degraded. Being able to sign in does not establish that a customer’s automated jobs are working again.',
-  summarySourceIds: [1],
+  description: 'Acquia’s November 30 instructions require Pipelines users to reactivate jobs and reconnect external repositories, including users who completed earlier steps.',
+  summary: 'Acquia’s 15:03 UTC update lists Cloud CD Pipelines as available as of 14:00 UTC on November 30. Its 12:30 UTC customer instructions still require job reactivation and external-repository reconnection, even for customers who completed those steps on November 25–27. Service availability does not establish that a customer’s jobs can start.',
+  summarySourceIds: [1, 2],
   sections: [
     {
-      id: 'restored-access', title: 'What the latest service update confirms',
+      id: 'restored-access', title: 'What the 15:03 UTC service update confirms',
       paragraphs: [
-        'The 04:53 UTC update says AcquiaID, Cloud UI, Cloud API, Code Studio and other listed services are available. It gives no time for full Pipelines restoration. Cloud log downloads remain unavailable.',
+        'The November 30 entry includes Cloud CD Pipelines and Cloud Site Factory among services available as of 14:00 UTC. Code Studio still requires replacement keys, and Cloud log downloads remain unavailable.',
         'This is a service-access update, not a declaration that incident recovery is complete. Check the current status entry before planning a restart.',
       ],
       sourceIds: [1],
+    },
+    {
+      id: 'pipelines-restart', title: 'Pipelines users have steps to repeat',
+      paragraphs: [
+        'Step 11 was updated at 12:30 UTC on November 30. It says customers who followed the November 25–27 instructions must reactivate Pipelines again. Without activation and the repository connection, jobs can remain inactive or fail to trigger.',
+      ],
+      points: [
+        'In Cloud Platform’s Pipelines page, complete the confirmation to generate and attach a new API token.',
+        'Reconnect an external repository, such as GitHub or Bitbucket, so its events can trigger jobs again.',
+        'Add replacement Cloud API tokens if your acquia-pipelines.yml file uses them.',
+        'If not already done on November 25–27, rotate and re-encrypt secrets used by the YAML secure function, then commit the updated file.',
+      ],
+      sourceIds: [2],
     },
     {
       id: 'customer-actions', title: 'The key replacement is customer work too',
@@ -42,7 +55,7 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked November 30. Acquia supplies the incident and service facts; the replacement-key example is OfRoot’s separate analysis.',
+  sourceNote: 'Sources checked November 30, including the 15:03 UTC service update and 12:30 UTC customer-action update. Acquia supplies the incident and service facts; the replacement-key example is OfRoot’s separate analysis.',
   sources,
 };
 
@@ -53,7 +66,7 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
   title: 'A new API key works. Does the old one still work too?',
   label: 'Application security / Practical guide',
   description: 'Use two synthetic keys and one harmless inventory request to check the replacement, the retired key and the evidence a timeout cannot give you.',
-  summary: 'A key replacement needs two checks: the new credential performs the intended operation, and the old credential no longer grants access. Changing a stored value or restarting an app does not revoke a credential at its issuer. Already-issued tokens and sessions need their own checks.',
+  summary: 'A key replacement needs two checks: the new credential performs the intended operation, and the old credential no longer grants access. Changing a stored value or restarting an app does not revoke a credential at its issuer. Already-issued tokens, sessions and job triggers need their own checks.',
   sections: [
     {
       id: 'worked-example', title: 'One inventory request, two test keys',
@@ -92,6 +105,15 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
         'Keep key identifiers, environment, request ID, time and allow/deny result in the review record. Keep secret values and authorization headers out. If a replacement fails, use a fresh approved credential or an earlier application version configured with the new credential. Re-enabling a key suspected of exposure is not a safe rollback.',
       ],
       sourceIds: [4],
+    },
+    {
+      id: 'trigger-path', title: 'A working key does not prove the job can start',
+      paragraphs: [
+        'Extend the same isolated example: a repository event is meant to start the DEMO-17 inventory read. A direct read with B may succeed while the event starts no job. That result checks the key, but leaves the trigger path unverified.',
+        'Send one test event through the normal trigger path. The expected result is a matching run identifier, a job using B and a successful read of DEMO-17. If a manual run works but the event creates no run, inspect event delivery and the repository connection. If the job starts but its read is denied, inspect its credential and permissions. Record these as separate results.',
+        'Acquia’s November 30 instructions require Pipelines users to reactivate jobs and reconnect external repositories even after earlier recovery steps. This is separate from replacing Code Studio keys.',
+      ],
+      sourceIds: [2],
     },
     {
       id: 'context', title: 'Why this check matters during service recovery',
