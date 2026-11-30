@@ -1,3 +1,4 @@
+import { ACQUIA_RECOVERY_NEWS, CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
 import { MYCOLORADO_NEWS, DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
 import { DRUPAL_INSTALLER_NEWS, SETUP_ROUTE_GUIDE } from '@/app/lib/security-editorial-20261125';
 import { SECURITY_EDITORIAL_NEWS, SECURITY_EDITORIAL_GUIDES } from '@/app/lib/security-editorial';
@@ -174,6 +175,30 @@ it.each([
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
   expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.publishedAt });
+  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
+  expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
+});
+
+
+it.each([
+  { article: ACQUIA_RECOVERY_NEWS, type: 'NewsArticle', related: CREDENTIAL_REPLACEMENT_GUIDE },
+  { article: CREDENTIAL_REPLACEMENT_GUIDE, type: 'BlogPosting', related: ACQUIA_RECOVERY_NEWS },
+])('publishes the Acquia $type with its actual date, sources and companion link', ({ article, type, related }) => {
+  const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
+  const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
+  const schema = graphs.find(item => item['@type'] === type);
+  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-11-30', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).not.toHaveProperty('dateCreated');
+  expect(schema).not.toHaveProperty('creativeWorkStatus');
+  expect(schema).not.toHaveProperty('image');
+  expect(schema).not.toHaveProperty('audio');
+  expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
+  expect(html).not.toContain('Draft for review');
+  expect(html).toContain('November 30, 2026');
+  expect(html).toContain('href="' + related.href + '"');
+  expect(html).toContain('href="/services/application-security"');
+  expect(securityArticleMetadata(article).robots).toBeUndefined();
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-11-30' });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });

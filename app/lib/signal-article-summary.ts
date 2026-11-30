@@ -1,3 +1,4 @@
+import { CREDENTIAL_REPLACEMENT_GUIDE } from './security-editorial-20261130';
 import { AI_PROCESS_GUIDE } from './ai-process-guide';
 import { insights } from './insights-content';
 import { SECURITY_GUIDE } from './application-security-content';
@@ -12,6 +13,15 @@ import { INBOUND_EMAIL_GUIDE } from './signal-weekly-20261126';
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  if (article.sourcePath === CREDENTIAL_REPLACEMENT_GUIDE.href) {
+    return [
+      'In the fictional inventory example, A is the old read-only key and B is its replacement. Both checks use synthetic item DEMO-17.',
+      'Confirm that the running application actually reads the item with B; a saved settings screen does not prove the process switched keys.',
+      'After revoking A at the issuer, B should still read the item and A should receive a definite authentication denial with no item data.',
+      'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
+      'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
+    ];
+  }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
     return [
       'Map downloads, previews, exports and direct storage links against the document’s intended audience.',
