@@ -3,24 +3,24 @@ import type { SecurityArticleContent } from './application-security-content';
 const newsPath = '/news/mycolorado-uploaded-document-incident-update';
 const guidePath = '/blog/check-document-access-on-every-download';
 const sources = [
-  { label: 'Colorado: myColorado incident update and FAQ', href: 'https://mycolorado.gov/' },
+  { label: 'Colorado: November 30 notification correction and myColorado FAQ', href: 'https://mycolorado.gov/' },
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
   { label: 'OWASP File Upload Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html' },
   { label: 'AWS: Download and upload objects with presigned URLs', href: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html' },
 ];
 
 export const MYCOLORADO_NEWS: SecurityArticleContent = {
-  publishedAt: '2026-11-28', sourcesCheckedAt: '2026-11-28', kind: 'news',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-01', sourcesCheckedAt: '2026-12-01', kind: 'news',
   slug: 'mycolorado-uploaded-document-incident-update', href: newsPath,
-  title: 'myColorado notices now expected to begin November 30',
+  title: 'myColorado revises notification estimate after Experian handoff',
   label: 'Signal / U.S. incident update',
-  description: 'What Colorado’s November 28 update confirms about document access, notifications and restoration.',
-  summary: 'Colorado now expects individual myColorado incident notices to begin November 30. Its November 28 update estimates roughly 100,000 users’ data was involved. Access primarily affected uploaded PDFs and photographs, including passports, vehicle registrations and insurance cards. The state says payment information was not involved. The app remains offline.',
+  description: 'Colorado’s November 30 update corrects the notification schedule; providing data to the mailing vendor did not mean letters had been sent.',
+  summary: 'Colorado’s November 30 update says it provided notification data to Experian that day and expects letters to begin later that week. The earlier November 30 mailing estimate was incorrect. Roughly 100,000 users’ data was involved, primarily uploaded documents; payment information was not involved. The app remains unavailable.',
   summarySourceIds: [1],
   sections: [
     {
       id: 'dates', title: 'Keep detection, notification and restoration dates separate',
-      paragraphs: ['The state detected unusual activity late on November 18. November 30 is an expected notification start, not confirmation of delivery. The affected-person count remains an estimate while staff match documents to users; notices will identify each person’s files.', 'The state says outside penetration testing is part of its work before restoring service. It has not announced a restoration date or said those tests passed. Consult the state’s current update and individual notices for information about your own files.'],
+      paragraphs: ['The state detected unusual activity late on November 18. Its November 30 update distinguishes transferring data to Experian from mailing letters: vendor setup and address checks still take time. The update expects letters later that week; it does not confirm that they have been sent.', 'The affected-person count remains an estimate. The app is still unavailable, and outside penetration testing is part of the work before restoration. The state has not announced a restoration date or said those tests passed.'],
       sourceIds: [1],
     },
     {
@@ -34,12 +34,12 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'State update checked November 28. Notification plans may change; OfRoot’s file-access review is separate analysis.',
+  sourceNote: 'November 30 state update checked December 1. Vendor handoff is not confirmation of mailing. OfRoot’s file-access review is separate analysis.',
   sources,
 };
 
 export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-28', sourcesCheckedAt: '2026-11-28', kind: 'guide',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-01', sourcesCheckedAt: '2026-12-01', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
   title: 'Check private document access on every download',
   label: 'Application security / Practical guide',

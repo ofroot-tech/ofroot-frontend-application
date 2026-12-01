@@ -1,4 +1,5 @@
 import { CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
+import { SESSION_REVOCATION_GUIDE } from '@/app/lib/security-editorial-20261201';
 import { DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
 import { SETUP_ROUTE_GUIDE } from '@/app/lib/security-editorial-20261125';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -39,7 +40,11 @@ test('the publishing list covers published guides and keeps their short versions
     const staticBlogRoutes = readdirSync(path.join(process.cwd(), 'app/blog'), { withFileTypes:true })
       .filter(entry => entry.isDirectory() && !entry.name.startsWith('[') && existsSync(path.join(process.cwd(), 'app/blog', entry.name, 'page.tsx')))
       .map(entry => `/blog/${entry.name}`);
-    expect(staticBlogRoutes.filter(route => !articles.some(article => article.sourcePath === route))).toEqual([]);
+    // This named, unapproved guide stays out of the published pilot until review.
+    expect(SESSION_REVOCATION_GUIDE.status).toBe('draft');
+    expect(SESSION_REVOCATION_GUIDE).not.toHaveProperty('publishedAt');
+    expect(articles.some(article => article.sourcePath === SESSION_REVOCATION_GUIDE.href)).toBe(false);
+    expect(staticBlogRoutes.filter(route => route !== SESSION_REVOCATION_GUIDE.href && !articles.some(article => article.sourcePath === route))).toEqual([]);
     expect(guides.filter(guide => !articles.some(article => article.sourcePath === guide.sourcePath))).toEqual([]);
   }
   for (const article of articles) {
