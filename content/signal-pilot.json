@@ -4,6 +4,13 @@
   "basis": "Short extracts from already-published OfRoot-owned guides. No external publisher bodies or newly invented claims.",
   "articles": [
     {
+      "slug": "check-old-sessions-after-password-reset",
+      "title": "After a password reset, can an old session still read data?",
+      "sourcePath": "/blog/check-old-sessions-after-password-reset",
+      "summary": "A successful password reset does not prove that existing browser sessions have ended. State the recovery policy, complete a valid reset, and test each old session against a protected read. Then verify a fresh sign-in. A changed screen or a timeout cannot substitute for a definite server response.",
+      "publishedAt": "2026-12-03"
+    },
+    {
       "slug": "verify-replacement-api-key-and-revoke-old-key",
       "title": "A new API key works. Does the old one still work too?",
       "sourcePath": "/blog/verify-replacement-api-key-and-revoke-old-key",

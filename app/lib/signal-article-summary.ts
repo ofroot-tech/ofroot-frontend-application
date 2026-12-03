@@ -1,3 +1,4 @@
+import { SESSION_REVOCATION_GUIDE } from './security-editorial-20261201';
 import { CREDENTIAL_REPLACEMENT_GUIDE } from './security-editorial-20261130';
 import { AI_PROCESS_GUIDE } from './ai-process-guide';
 import { insights } from './insights-content';
@@ -13,6 +14,16 @@ import { INBOUND_EMAIL_GUIDE } from './signal-weekly-20261126';
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  if (article.sourcePath === SESSION_REVOCATION_GUIDE.href) {
+    return [
+      'In the fictional example, DEMO-USER has separate browser sessions A and B reading private record DEMO-17. The stated policy automatically ends existing sessions after a completed reset.',
+      'Complete the normal reset flow from signed-out profile C. Do not manually sign out A or B; that would hide a missing reset-flow check.',
+      'Repeat the protected read with A and B. Each should receive a definite authentication denial or reauthentication requirement with no record data. A timeout is inconclusive.',
+      'Verify that a fresh sign-in with the new password and required factors succeeds, while the old password cannot create a new session.',
+      'Check independently issued access tokens separately. Removing a refresh token does not prove an existing access token stopped working.',
+      'These are expected results for an isolated test, not findings about College Board’s technical cause or proof of complete account recovery.',
+    ];
+  }
   if (article.sourcePath === CREDENTIAL_REPLACEMENT_GUIDE.href) {
     return [
       'In the fictional inventory example, A is the old read-only key and B is its replacement. Both checks use synthetic item DEMO-17.',
@@ -21,6 +32,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
+      'Check required environment recreation and connector upgrades separately. A passing key read does not verify those service prerequisites.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {

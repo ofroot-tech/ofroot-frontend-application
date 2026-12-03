@@ -1,47 +1,49 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: November 30, 15:03 UTC service update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
-  { label: 'Acquia customer actions: updated November 30, 12:30 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
+  { label: 'Acquia status: December 1–2 recovery updates', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia customer actions: updated December 2, 00:50 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia restores Cloud CD Pipelines; job restart steps still apply',
+  title: 'Acquia recovery requires CDE recreation and a DAM module update',
   label: 'Signal / Incident recovery update',
-  description: 'Acquia’s November 30 instructions require Pipelines users to reactivate jobs and reconnect external repositories, including users who completed earlier steps.',
-  summary: 'Acquia’s 15:03 UTC update lists Cloud CD Pipelines as available as of 14:00 UTC on November 30. Its 12:30 UTC customer instructions still require job reactivation and external-repository reconnection, even for customers who completed those steps on November 25–27. Service availability does not establish that a customer’s jobs can start.',
+  description: 'The December 1–2 updates distinguish restored services from environment recreation, connector updates and remaining customer work.',
+  summary: 'Acquia’s December 1 updates tell Cloud CDE customers to recreate environments they still need, and DAM Drupal Module users to update to version 1.1.21. A December 2 update reports Customer Data Platform operational again. Restored service does not establish that each customer’s required recovery work is complete.',
   summarySourceIds: [1, 2],
   sections: [
     {
-      id: 'restored-access', title: 'What the 15:03 UTC service update confirms',
+      id: 'restored-access', title: 'The new environment and connector requirements',
       paragraphs: [
-        'The November 30 entry includes Cloud CD Pipelines and Cloud Site Factory among services available as of 14:00 UTC. Code Studio still requires replacement keys, and Cloud log downloads remain unavailable.',
-        'This is a service-access update, not a declaration that incident recovery is complete. Check the current status entry before planning a restart.',
+        'The December 1, 16:01 UTC notice tells Cloud CDE customers to delete and recreate environments they still need. The 20:11 UTC notice requires Acquia DAM Drupal Module 1.1.21, which contains updated integration credentials. Earlier module versions encounter authorization errors.',
+        'Before removing an environment, identify what must be retained and follow the supported recreation process. Apply only relevant outstanding steps, including any step-specific repeat requirements.',
+      ],
+      sourceIds: [1, 2],
+    },
+    {
+      id: 'current-service-status', title: 'A configuration task that needs no action',
+      paragraphs: [
+        'At 13:30 UTC on December 2, Acquia reports Customer Data Platform operational again. It also says a Cloud Next task labeled Update environment config applies no configuration changes and requires no customer action. That task is separate from the Cloud CDE recreation requirement.',
+        'The December 2, 20:38 UTC update directs new support cases to the support portal; email no longer accepts new cases.',
       ],
       sourceIds: [1],
     },
     {
       id: 'pipelines-restart', title: 'Pipelines users have steps to repeat',
       paragraphs: [
-        'Step 11 was updated at 12:30 UTC on November 30. It says customers who followed the November 25–27 instructions must reactivate Pipelines again. Without activation and the repository connection, jobs can remain inactive or fail to trigger.',
-      ],
-      points: [
-        'In Cloud Platform’s Pipelines page, complete the confirmation to generate and attach a new API token.',
-        'Reconnect an external repository, such as GitHub or Bitbucket, so its events can trigger jobs again.',
-        'Add replacement Cloud API tokens if your acquia-pipelines.yml file uses them.',
-        'If not already done on November 25–27, rotate and re-encrypt secrets used by the YAML secure function, then commit the updated file.',
+        'The November 30 Pipelines instructions require activation with a new token and external-repository reconnection, including users who completed the November 25–27 steps. Follow the conditional instructions for Cloud API tokens and encrypted YAML secrets. Replacing a credential does not establish that a job can start.',
       ],
       sourceIds: [2],
     },
     {
       id: 'customer-actions', title: 'The key replacement is customer work too',
       paragraphs: [
-        'Acquia’s November 29 instructions add a Code Studio recovery step. The provider says it revoked user-owned secret and API keys present there as a precaution. It replaced some keys, but customers must reconfigure most; pipelines may fail until that work is done.',
+        'The existing Code Studio guidance requires users to replace keys Acquia revoked. Acquia replaced some keys, while most need customer configuration; pipelines may fail until that work is done.',
         'The investigation’s finding about copied configuration and environment variables remains preliminary. These sources do not identify U.S.-specific victims or establish that every stored credential was stolen.',
       ],
       sourceIds: [2],
@@ -55,12 +57,12 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked November 30, including the 15:03 UTC service update and 12:30 UTC customer-action update. Acquia supplies the incident and service facts; the replacement-key example is OfRoot’s separate analysis.',
+  sourceNote: 'Sources checked December 3. Acquia supplies the dated service updates and customer actions; the credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
   sources,
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', sourcesCheckedAt: '2026-11-30',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -118,7 +120,8 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'context', title: 'Why this check matters during service recovery',
       paragraphs: [
-        'Acquia’s Code Studio recovery instructions are the context for this guide. They do not make this fictional direct-key service a reproduction of the incident. Use the current vendor instructions for affected products, and use this example to frame the two questions your own implementation must answer.',
+        'Acquia’s recovery instructions are the context for this guide. Its December 1 updates require recreation of Cloud CDEs still needed and Acquia DAM Drupal Module 1.1.21. A passing credential check does not verify either prerequisite.',
+        'Before removing an environment, preserve what the supported recreation process requires and use the authorized change process. Then test the actual consumer path again. The inventory example is a separate test design, not a reproduction of Acquia’s incident.',
       ],
       sourceIds: [1, 2],
     },
