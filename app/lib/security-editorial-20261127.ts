@@ -10,7 +10,7 @@ const sources = [
 ];
 
 export const MYCOLORADO_NEWS: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-01', sourcesCheckedAt: '2026-12-01', kind: 'news',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03', kind: 'news',
   slug: 'mycolorado-uploaded-document-incident-update', href: newsPath,
   title: 'myColorado revises notification estimate after Experian handoff',
   label: 'Signal / U.S. incident update',
@@ -34,12 +34,12 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'November 30 state update checked December 1. Vendor handoff is not confirmation of mailing. OfRoot’s file-access review is separate analysis.',
+  sourceNote: 'November 30 state update checked December 3. Vendor handoff is not confirmation of mailing. OfRoot’s file-access review is separate analysis.',
   sources,
 };
 
 export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-01', sourcesCheckedAt: '2026-12-01', kind: 'guide',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
   title: 'Check private document access on every download',
   label: 'Application security / Practical guide',

@@ -8,7 +8,7 @@ const sources = [
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-02', sourcesCheckedAt: '2026-12-02',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
   title: 'Acquia recovery requires CDE recreation and a DAM module update',
@@ -29,6 +29,7 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       id: 'current-service-status', title: 'A configuration task that needs no action',
       paragraphs: [
         'At 13:30 UTC on December 2, Acquia reports Customer Data Platform operational again. It also says a Cloud Next task labeled Update environment config applies no configuration changes and requires no customer action. That task is separate from the Cloud CDE recreation requirement.',
+        'The December 2, 20:38 UTC update directs new support cases to the support portal; email no longer accepts new cases.',
       ],
       sourceIds: [1],
     },
@@ -56,12 +57,12 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 2. Acquia supplies the dated service updates and customer actions; the credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
+  sourceNote: 'Sources checked December 3. Acquia supplies the dated service updates and customer actions; the credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
   sources,
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-02', sourcesCheckedAt: '2026-12-02',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
