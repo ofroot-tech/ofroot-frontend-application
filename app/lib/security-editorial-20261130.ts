@@ -2,21 +2,26 @@ import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
   { label: 'Acquia status: December 1–2 recovery updates', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
-  { label: 'Acquia customer actions: updated December 2, 00:50 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
+  { label: 'Acquia customer actions: updated December 3, 16:15 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-04', sourcesCheckedAt: '2026-12-04',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia recovery requires CDE recreation and a DAM module update',
+  title: 'Acquia clarifies stored-credential and SSH recovery checks',
   label: 'Signal / Incident recovery update',
-  description: 'The December 1–2 updates distinguish restored services from environment recreation, connector updates and remaining customer work.',
-  summary: 'Acquia’s December 1 updates tell Cloud CDE customers to recreate environments they still need, and DAM Drupal Module users to update to version 1.1.21. A December 2 update reports Customer Data Platform operational again. Restored service does not establish that each customer’s required recovery work is complete.',
+  description: 'The December 3 customer instructions clarify where to look for credentials and why a listed SSH key may still fail.',
+  summary: 'Acquia’s December 3 instructions include credentials in files, configuration and databases, as well as environment variables. SSH keys must be added under new names; reusing a deleted name can leave access broken even when the key appears in Cloud Platform. These are recovery instructions, not confirmation of additional credential theft.',
   summarySourceIds: [1, 2],
   sections: [
+    {
+      id: 'stored-credentials', title: 'Check stored copies and actual SSH access',
+      paragraphs: ['The December 3, 16:15 UTC clarification explicitly includes the nobackup directory and SAML keys in the credential review. Reissuing a certificate also requires handling the old certificate and private key through the documented process.', 'A key appearing in Cloud Platform does not establish that SSH or Git accepts it. Acquia says to use a new name each time a key is added. Follow the applicable instructions and verify the intended connection rather than relying on the list entry.'],
+      sourceIds: [2],
+    },
     {
       id: 'restored-access', title: 'The new environment and connector requirements',
       paragraphs: [
@@ -57,12 +62,12 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 3. Acquia supplies the dated service updates and customer actions; the credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
+  sourceNote: 'Sources checked December 4. The customer-actions clarification is dated December 3; Acquia’s investigation remains preliminary. The credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
   sources,
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-04', sourcesCheckedAt: '2026-12-04',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -103,7 +108,7 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'consumers', title: 'Check the worker that actually uses the key',
       paragraphs: [
-        'The website may have B while a scheduled job or queue worker still has A. In the isolated example, run one inventory read from each real consumer path and verify the credential identifier used. An old process, cached secret or missed deployment can explain why a settings change did not reach the job.',
+        'The website may have B while a scheduled job or queue worker still has A. Extend the fictional DEMO-17 example: the web process reads B from environment settings, but a worker loads A from a configuration file. After A is revoked, the expected result is that the web read succeeds and the worker read is denied. Update the worker’s approved secret binding, restart it if required, and repeat its actual read with B. These are expected outcomes, not observed test results.',
         'Keep key identifiers, environment, request ID, time and allow/deny result in the review record. Keep secret values and authorization headers out. If a replacement fails, use a fresh approved credential or an earlier application version configured with the new credential. Re-enabling a key suspected of exposure is not a safe rollback.',
       ],
       sourceIds: [4],
@@ -120,7 +125,7 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'context', title: 'Why this check matters during service recovery',
       paragraphs: [
-        'Acquia’s recovery instructions are the context for this guide. Its December 1 updates require recreation of Cloud CDEs still needed and Acquia DAM Drupal Module 1.1.21. A passing credential check does not verify either prerequisite.',
+        'Acquia’s December 3 clarification includes credentials outside environment settings and warns that an SSH key can appear in a list without working. Its earlier CDE recreation and DAM module requirements still need their own checks. A passing inventory read does not verify those prerequisites.',
         'Before removing an environment, preserve what the supported recreation process requires and use the authorized change process. Then test the actual consumer path again. The inventory example is a separate test design, not a reproduction of Acquia’s incident.',
       ],
       sourceIds: [1, 2],

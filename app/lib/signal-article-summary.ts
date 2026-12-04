@@ -28,6 +28,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
     return [
       'In the fictional inventory example, A is the old read-only key and B is its replacement. Both checks use synthetic item DEMO-17.',
       'Confirm that the running application actually reads the item with B; a saved settings screen does not prove the process switched keys.',
+      'In the extended example, the web process uses B while a worker still loads A from a configuration file. After A is revoked, check the worker’s expected denial, update its approved secret binding, and repeat the worker read with B.',
       'After revoking A at the issuer, B should still read the item and A should receive a definite authentication denial with no item data.',
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
@@ -38,7 +39,8 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
     return [
       'Map downloads, previews, exports and direct storage links against the document’s intended audience.',
-      'Use synthetic files and test accounts to compare allowed access with denied access across users and tenants.',
+      'In the fictional example, users A and B can open a restored account card, but PDF DEMO-17 belongs only to A. Check A’s allowed download and preview against B’s definite denial, including private metadata.',
+      'If file retrieval remains disabled for both users, record it as unavailable. A working account card does not establish that the private-file workflow has been restored.',
       'Check temporary-link scope and expiry separately from application sessions, including the promised revocation behavior.',
       'Retest after permission changes and record results without customer files, usable signed links or secrets.',
     ];

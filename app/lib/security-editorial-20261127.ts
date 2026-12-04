@@ -3,29 +3,29 @@ import type { SecurityArticleContent } from './application-security-content';
 const newsPath = '/news/mycolorado-uploaded-document-incident-update';
 const guidePath = '/blog/check-document-access-on-every-download';
 const sources = [
-  { label: 'Colorado: November 30 notification correction and myColorado FAQ', href: 'https://mycolorado.gov/' },
+  { label: 'Colorado: December 3 Digital ID restoration update and incident FAQ', href: 'https://mycolorado.gov/' },
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
   { label: 'OWASP File Upload Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html' },
   { label: 'AWS: Download and upload objects with presigned URLs', href: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html' },
 ];
 
 export const MYCOLORADO_NEWS: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03', kind: 'news',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-04', sourcesCheckedAt: '2026-12-04', kind: 'news',
   slug: 'mycolorado-uploaded-document-incident-update', href: newsPath,
-  title: 'myColorado revises notification estimate after Experian handoff',
+  title: 'myColorado restores Digital ID for existing users',
   label: 'Signal / U.S. incident update',
-  description: 'Colorado’s November 30 update corrects the notification schedule; providing data to the mailing vendor did not mean letters had been sent.',
-  summary: 'Colorado’s November 30 update says it provided notification data to Experian that day and expects letters to begin later that week. The earlier November 30 mailing estimate was incorrect. Roughly 100,000 users’ data was involved, primarily uploaded documents; payment information was not involved. The app remains unavailable.',
+  description: 'Colorado’s December 3 update restores one feature, with new accounts and other services still unavailable.',
+  summary: 'Existing users can access Colorado Digital ID after updating the app. New accounts and other features remain unavailable. The incident involved uploaded documents; roughly 100,000 users’ data may be involved. Notification letters are planned, but the current FAQ does not confirm mailing.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'dates', title: 'Keep detection, notification and restoration dates separate',
-      paragraphs: ['The state detected unusual activity late on November 18. Its November 30 update distinguishes transferring data to Experian from mailing letters: vendor setup and address checks still take time. The update expects letters later that week; it does not confirm that they have been sent.', 'The affected-person count remains an estimate. The app is still unavailable, and outside penetration testing is part of the work before restoration. The state has not announced a restoration date or said those tests passed.'],
+      id: 'dates', title: 'What returned, and who can use it',
+      paragraphs: ['The December 3 notice tells existing users to install the latest app before signing in. It does not announce full restoration. Mobile Driver License functionality for airport use also remains unavailable.'],
       sourceIds: [1],
     },
     {
       id: 'scope', title: 'The public update leaves the technical cause open',
-      paragraphs: ['The update does not disclose the technical entry method or establish a particular file-permission flaw. OfRoot’s review below is general engineering guidance, separate from the state’s incident findings.'],
+      paragraphs: ['The state detected unusual activity on November 18. Its affected-user count remains an estimate, and its current FAQ gives no mailing date. The technical entry method and full recovery timing remain undisclosed. OfRoot’s file-access check below does not establish the incident’s cause.'],
       sourceIds: [1],
     },
     {
@@ -34,12 +34,12 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'November 30 state update checked December 3. Vendor handoff is not confirmation of mailing. OfRoot’s file-access review is separate analysis.',
+  sourceNote: 'December 3 state update checked December 4. Partial service restoration does not establish complete incident recovery. OfRoot’s file-access review is separate analysis.',
   sources,
 };
 
 export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03', kind: 'guide',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-04', sourcesCheckedAt: '2026-12-04', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
   title: 'Check private document access on every download',
   label: 'Application security / Practical guide',
@@ -48,7 +48,7 @@ export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
   sections: [
     {
       id: 'context', title: 'Start with the file’s intended audience',
-      paragraphs: ['Colorado’s document-access update prompts a broader question about private uploads. The method here is OfRoot’s engineering analysis, not an explanation of that incident’s cause.', 'Choose a document type and define who should read it: its owner, a named collaborator, an approved support role or nobody outside one organization. Write down sharing, expiry and revocation expectations before choosing the storage mechanism. Public assets require a different policy from private uploads.'],
+      paragraphs: ['Colorado’s December 3 update restores Digital ID for existing users while other features remain unavailable. That is a reminder to check each retrieval path separately. The method here is OfRoot’s engineering analysis, not an explanation of that incident’s cause.', 'Choose a document type and define who should read it: its owner, a named collaborator, an approved support role or nobody outside one organization. Write down sharing, expiry and revocation expectations before choosing the storage mechanism. Public assets require a different policy from private uploads.'],
       sourceIds: [1],
     },
     {
@@ -60,6 +60,12 @@ export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
       id: 'test-accounts', title: 'Compare access with synthetic users and documents',
       paragraphs: ['In an authorized test environment, create synthetic files for two users and, where relevant, two tenants. Confirm each intended reader can retrieve the correct file. Then use the test accounts to check that requests for the other user’s or tenant’s file are denied.', 'Check file content and metadata as well as response codes. A denied download should not still reveal a preview, filename or sensitive description outside the intended policy. OWASP emphasizes object-level permission checks even when identifiers are long or difficult to guess.'],
       sourceIds: [2],
+    },
+    {
+      id: 'partial-restoration', title: 'One working feature does not verify private-file access',
+      paragraphs: ['This fictional example uses an isolated test app, users A and B, and one PDF named DEMO-17 owned by A. A restored account card opens for both users. That result checks the card, not the PDF download or preview. The following are expected outcomes, not a test we ran.'],
+      points: ['When the file workflow is enabled, A should retrieve DEMO-17 through each supported download and preview route.', 'B should receive a definite permission denial with no PDF, preview or private metadata. A hidden button or timeout is insufficient evidence.', 'If file retrieval is intentionally still disabled, keep it unavailable for both users and record that state. Do not report the file workflow as restored until allowed and denied reads have been checked.'],
+      sourceIds: [2, 3],
     },
     {
       id: 'sharing', title: 'Treat a storage link as its own access decision',
