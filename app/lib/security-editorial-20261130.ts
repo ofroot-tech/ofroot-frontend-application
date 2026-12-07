@@ -1,7 +1,7 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: recovery updates through December 5', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia status: recovery updates through December 7, 14:20 UTC', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
   { label: 'Acquia customer actions: December 4, 18:36 UTC changelog; December 3 page header', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
@@ -11,12 +11,17 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
   kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-07', sourcesCheckedAt: '2026-12-07',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia adds scheduled-job guidance as DAM connectors recover',
+  title: 'Acquia ID is restored; customer recovery checks remain',
   label: 'Signal / Incident recovery update',
-  description: 'Acquia’s December 4–5 updates distinguish credential changes inside scheduled commands from partial connector restoration.',
-  summary: 'Acquia’s December 4 changelog tells customers to update scheduled commands containing credentials after rotation. Its December 5 status lists some DAM integrations working and others still being reconnected. Neither a changed secret setting nor one restored connector establishes that every customer job works.',
+  description: 'Acquia’s December 7 notice confirms its identity service is restored, including user creation. Connector and credential checks remain separate.',
+  summary: 'Acquia says Acquia ID is fully restored, including creating and adding users across products that use it. The December 7 notice still directs customers to the recovery actions. Its latest DAM connector update remains partial, and scheduled commands containing rotated credentials need their own checks.',
   summarySourceIds: [1, 2],
   sections: [
+    {
+      id: 'identity-restored', title: 'User creation is available again',
+      paragraphs: ['At 14:20 UTC on December 7, Acquia reports its identity service fully restored. This supersedes the earlier restriction on creating and adding Acquia ID users. It does not announce that every DAM connector is restored or that each customer’s credential changes are complete.'],
+      sourceIds: [1],
+    },
     {
       id: 'scheduled-jobs', title: 'A credential inside a scheduled command is another consumer',
       paragraphs: ['The December 4, 18:36 UTC changelog adds a scheduled-job warning, although the page header still says December 3. Commands containing a credential need updating after rotation or the job will fail. Check the applicable vendor instructions; this is not a new finding of credential theft.'],
@@ -72,7 +77,7 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 7. The customer-actions changelog has a December 4 entry despite its December 3 header; the connector update is December 5. The investigation remains preliminary. The credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
+  sourceNote: 'Sources checked December 7. The identity-service notice is December 7, 14:20 UTC; the connector update is December 5. The customer-actions changelog has a December 4 entry despite its December 3 header. The investigation remains preliminary. The credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
   sources,
 };
 
