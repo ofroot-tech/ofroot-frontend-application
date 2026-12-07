@@ -1,4 +1,5 @@
 import { CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
+import { WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from '@/app/lib/security-editorial-20261201';
 import { DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
 import { SETUP_ROUTE_GUIDE } from '@/app/lib/security-editorial-20261125';
@@ -40,7 +41,11 @@ test('the publishing list covers published guides and keeps their short versions
     const staticBlogRoutes = readdirSync(path.join(process.cwd(), 'app/blog'), { withFileTypes:true })
       .filter(entry => entry.isDirectory() && !entry.name.startsWith('[') && existsSync(path.join(process.cwd(), 'app/blog', entry.name, 'page.tsx')))
       .map(entry => `/blog/${entry.name}`);
-    expect(staticBlogRoutes.filter(route => !articles.some(article => article.sourcePath === route))).toEqual([]);
+    // This explicit draft is excluded until founder review and publication.
+    expect(WORKSPACE_INVITATION_GUIDE.status).toBe('draft');
+    expect(WORKSPACE_INVITATION_GUIDE).not.toHaveProperty('publishedAt');
+    expect(articles.some(article => article.sourcePath === WORKSPACE_INVITATION_GUIDE.href)).toBe(false);
+    expect(staticBlogRoutes.filter(route => route !== WORKSPACE_INVITATION_GUIDE.href && !articles.some(article => article.sourcePath === route))).toEqual([]);
     expect(guides.filter(guide => !articles.some(article => article.sourcePath === guide.sourcePath))).toEqual([]);
   }
   for (const article of articles) {

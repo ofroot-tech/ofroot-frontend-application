@@ -29,6 +29,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'In the fictional inventory example, A is the old read-only key and B is its replacement. Both checks use synthetic item DEMO-17.',
       'Confirm that the running application actually reads the item with B; a saved settings screen does not prove the process switched keys.',
       'In the extended example, the web process uses B while a worker still loads A from a configuration file. After A is revoked, check the worker’s expected denial, update its approved secret binding, and repeat the worker read with B.',
+      'A scheduler command can contain a separate copy of A. Updating the worker file does not replace that copy; check a run started through the actual scheduler after updating its approved binding.',
       'After revoking A at the issuer, B should still read the item and A should receive a definite authentication denial with no item data.',
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
