@@ -1,68 +1,49 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: December 1–2 recovery updates', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
-  { label: 'Acquia customer actions: updated December 2, 00:50 UTC', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
+  { label: 'Acquia status: December 7 identity, database and monitoring updates', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia customer actions: December 7, 18:20 UTC changelog; December 3 page header', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia recovery requires CDE recreation and a DAM module update',
+  title: 'Acquia schedules database credential retirement; check direct consumers',
   label: 'Signal / Incident recovery update',
-  description: 'The December 1–2 updates distinguish restored services from environment recreation, connector updates and remaining customer work.',
-  summary: 'Acquia’s December 1 updates tell Cloud CDE customers to recreate environments they still need, and DAM Drupal Module users to update to version 1.1.21. A December 2 update reports Customer Data Platform operational again. Restored service does not establish that each customer’s required recovery work is complete.',
+  description: 'Acquia’s latest notices distinguish provider-managed rotation from credentials used directly by customer jobs and tools.',
+  summary: 'Following its November security incident, Acquia scheduled old database credentials for revocation beginning December 8 at 13:00 UTC. Most customers need no action, but direct consumers need replacement credentials. The notice does not confirm completion. A separate Acquia-provided New Relic key rotation is planned from December 9.',
   summarySourceIds: [1, 2],
   sections: [
     {
-      id: 'restored-access', title: 'The new environment and connector requirements',
-      paragraphs: [
-        'The December 1, 16:01 UTC notice tells Cloud CDE customers to delete and recreate environments they still need. The 20:11 UTC notice requires Acquia DAM Drupal Module 1.1.21, which contains updated integration credentials. Earlier module versions encounter authorization errors.',
-        'Before removing an environment, identify what must be retained and follow the supported recreation process. Apply only relevant outstanding steps, including any step-specific repeat requirements.',
-      ],
+      id: 'database', title: 'Which database connections need attention?',
+      paragraphs: ['The notice posted December 7 at 18:31 UTC names direct uses such as environment settings, scripts, scheduled jobs and third-party tools. Old credentials will fail to connect once revoked. Follow the applicable customer instructions; do not infer that every customer must manually replace a managed connection.'],
       sourceIds: [1, 2],
     },
     {
-      id: 'current-service-status', title: 'A configuration task that needs no action',
-      paragraphs: [
-        'At 13:30 UTC on December 2, Acquia reports Customer Data Platform operational again. It also says a Cloud Next task labeled Update environment config applies no configuration changes and requires no customer action. That task is separate from the Cloud CDE recreation requirement.',
-        'The December 2, 20:38 UTC update directs new support cases to the support portal; email no longer accepts new cases.',
-      ],
+      id: 'monitoring', title: 'The New Relic rotation has a different owner',
+      paragraphs: ['Acquia plans automatic rollout of its provided New Relic keys from December 9, with no downtime or monitoring gap expected. Customer-owned keys are excluded; Acquia encourages those customers to arrange replacements with New Relic. This is an expectation, not a guarantee.'],
       sourceIds: [1],
     },
     {
-      id: 'pipelines-restart', title: 'Pipelines users have steps to repeat',
-      paragraphs: [
-        'The November 30 Pipelines instructions require activation with a new token and external-repository reconnection, including users who completed the November 25–27 steps. Follow the conditional instructions for Cloud API tokens and encrypted YAML secrets. Replacing a credential does not establish that a job can start.',
-      ],
-      sourceIds: [2],
+      id: 'scope', title: 'Identity restoration does not settle every recovery step',
+      paragraphs: ['Acquia ID and user creation were reported restored December 7. Its December 5 DAM update still distinguishes working connectors from those under reconnection. The customer-actions changelog now includes scheduled-command and direct-database instructions.'],
+      sourceIds: [1, 2],
     },
     {
-      id: 'customer-actions', title: 'The key replacement is customer work too',
-      paragraphs: [
-        'The existing Code Studio guidance requires users to replace keys Acquia revoked. Acquia replaced some keys, while most need customer configuration; pipelines may fail until that work is done.',
-        'The investigation’s finding about copied configuration and environment variables remains preliminary. These sources do not identify U.S.-specific victims or establish that every stored credential was stolen.',
-      ],
-      sourceIds: [2],
-    },
-    {
-      id: 'engineering-check', title: 'Check the job and the old credential separately',
-      paragraphs: [
-        'For your own recovery review, verify one permitted operation with the replacement credential, then verify that the retired credential is rejected by its issuing service. A successful login or a changed environment variable answers neither question. Check any already-issued access tokens separately.',
-        'The companion guide works through a fictional two-key example, including a timeout that must not be mistaken for successful revocation. This is general engineering guidance, not an assessment of an Acquia customer.',
-      ],
-      sourceIds: [3, 4],
+      id: 'engineering-check', title: 'Check a fresh connection, not just an existing one',
+      paragraphs: ['Our companion guide separates the replacement credential, the retired credential and the process using them. Its database adaptation uses a fresh connection for each check; a successful query through an existing pool cannot prove which credential opens a new connection.', 'These are fictional expected outcomes for an isolated test. They are OfRoot’s analysis, not observed results for an Acquia customer. Check existing sessions and provider revocation rules separately.'],
+      sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 3. Acquia supplies the dated service updates and customer actions; the credential checks are OfRoot’s separate analysis, not proof that incident recovery is complete.',
+  sourceNote: 'Sources checked December 8. Revocation was scheduled to begin at 13:00 UTC; completion is not confirmed here. The practical test is separate analysis.',
   sources,
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -103,10 +84,15 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'consumers', title: 'Check the worker that actually uses the key',
       paragraphs: [
-        'The website may have B while a scheduled job or queue worker still has A. In the isolated example, run one inventory read from each real consumer path and verify the credential identifier used. An old process, cached secret or missed deployment can explain why a settings change did not reach the job.',
+        'The website may have B while a scheduled job or queue worker still has A. Extend the fictional DEMO-17 example: the web process reads B from environment settings, but a worker loads A from a configuration file. After A is revoked, the expected result is that the web read succeeds and the worker read is denied. Update the worker’s approved secret binding, restart it if required, and repeat its actual read with B. These are expected outcomes, not observed test results. If a scheduler command contains A directly, changing the worker’s configuration file will not update that command. Replace that separate binding through the approved process and verify a run started by the scheduler, not only a manual run.',
         'Keep key identifiers, environment, request ID, time and allow/deny result in the review record. Keep secret values and authorization headers out. If a replacement fails, use a fresh approved credential or an earlier application version configured with the new credential. Re-enabling a key suspected of exposure is not a safe rollback.',
       ],
       sourceIds: [4],
+    },
+    {
+      id: 'database-connections', title: 'For a database, distinguish a fresh connection from a pool',
+      paragraphs: ['If adapting the method to an authorized test database, start a fresh connection with replacement credential B and verify the permitted DEMO-17 read. After retiring A through the test issuer, a separate fresh connection using A should receive a definite authentication denial. These are expected results, not a database test we ran.', 'A query through an already open pooled connection does not establish which credential can create a new connection. Record existing-session behavior separately; do not assume the provider terminates sessions already authenticated with A. Verify the promised revocation scope before declaring access removed.'],
+      sourceIds: [2, 4],
     },
     {
       id: 'trigger-path', title: 'A working key does not prove the job can start',
@@ -120,7 +106,7 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'context', title: 'Why this check matters during service recovery',
       paragraphs: [
-        'Acquia’s recovery instructions are the context for this guide. Its December 1 updates require recreation of Cloud CDEs still needed and Acquia DAM Drupal Module 1.1.21. A passing credential check does not verify either prerequisite.',
+        'Acquia’s December 7 notices distinguish direct database consumers from provider-managed connections. Its customer-action table also covers scheduled commands. Apply the actual product’s instructions and use a fresh test connection when checking authentication; a passing inventory read does not establish that an unrelated connector or environment is restored.',
         'Before removing an environment, preserve what the supported recreation process requires and use the authorized change process. Then test the actual consumer path again. The inventory example is a separate test design, not a reproduction of Acquia’s incident.',
       ],
       sourceIds: [1, 2],

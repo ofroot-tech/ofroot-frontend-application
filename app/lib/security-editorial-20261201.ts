@@ -1,33 +1,33 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'College Board incident statement: updated December 2 at noon EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
+  { label: 'College Board incident statement: updated December 7 at 8:15 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
   { label: 'OWASP Forgot Password Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html' },
   { label: 'OWASP Session Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html' },
-  { label: 'CSS Profile service homepage: checked December 3', href: 'https://cssprofile.collegeboard.org/' },
+  { label: 'CSS Profile service homepage: checked December 8', href: 'https://cssprofile.collegeboard.org/' },
 ];
 
 export const COLLEGE_BOARD_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
+  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
   slug: 'college-board-account-access-password-reset-update',
   href: '/news/college-board-account-access-password-reset-update',
-  title: 'College Board reports account access and password resets; CSS Profile remains unavailable',
+  title: 'College Board plans phased professional account creation; CSS Profile remains unavailable',
   label: 'Signal / U.S. incident update',
-  description: 'College Board’s December 2 update confirms the December 5 SAT and asks participants to check account access while CSS Profile remains unavailable.',
-  summary: 'College Board says the December 5 SAT is proceeding and asks participants to confirm account access before arriving. Its December 2 update still lists new account creation and CSS Profile as unavailable. The incident involved basic account information for some users and password-reset requests in some cases.',
+  description: 'College Board’s December 7 update outlines a phased return of professional account creation while password resets continue.',
+  summary: 'College Board expects to begin restoring some professional account-creation capabilities in phases this week. Its December 7 notice confirms neither availability nor a CSS Profile reopening. Precautionary password resets and the investigation continue; earlier findings involved basic account information and some unauthorized reset requests.',
   summarySourceIds: [1, 4],
   sections: [
     {
       id: 'confirmed', title: 'What the disclosure establishes',
       paragraphs: [
-        'The statement, first dated November 27 and updated December 2 at noon EST, reports no evidence of improper test-score or test-content repository access. It gives no affected-user count or specific technical entry method. College Board’s attribution to AI tools is preliminary.',
+        'The statement, first dated November 27 and updated December 7 at 8:15 PM EST, reports no evidence of improper test-score or test-content repository access. It gives no affected-user count or specific technical entry method. College Board’s attribution to AI tools is preliminary.',
       ],
       sourceIds: [1],
     },
     {
-      id: 'sat-access', title: 'Check SAT account access before December 5',
+      id: 'sat-access', title: 'A restoration plan is not a reopened service',
       paragraphs: [
-        'Test takers and staff should check sign-in before arrival and use the official reset flow if needed. Disabled accounts have a separate support route. The SAT confirmation does not reopen CSS Profile.',
+        'The phased plan covers certain capabilities for professionals, not a blanket reopening of all account creation. CSS Profile’s homepage still reports it unavailable. The earlier December 5 SAT report and December 18 score date remain separate from these access restrictions.',
       ],
       sourceIds: [1, 4],
     },
@@ -47,12 +47,12 @@ export const COLLEGE_BOARD_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3],
     },
   ],
-  sourceNote: 'Sources checked December 3. The incident statement was updated December 2 at noon EST; the date of the underlying intrusion is not established here. College Board supplies the incident facts; OfRoot’s session test is separate analysis.',
+  sourceNote: 'Sources checked December 8. The incident statement was updated December 7 at 8:15 PM EST; the date of the underlying intrusion is not established here. College Board supplies the incident facts; OfRoot’s session test is separate analysis.',
   sources,
 };
 
 export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-03', sourcesCheckedAt: '2026-12-03',
+  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
   slug: 'check-old-sessions-after-password-reset',
   href: '/blog/check-old-sessions-after-password-reset',
   title: 'After a password reset, can an old session still read data?',

@@ -1,3 +1,4 @@
+import { WORKSPACE_INVITATION_GUIDE } from './security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from './security-editorial-20261201';
 import { CREDENTIAL_REPLACEMENT_GUIDE } from './security-editorial-20261130';
 import { AI_PROCESS_GUIDE } from './ai-process-guide';
@@ -14,6 +15,16 @@ import { INBOUND_EMAIL_GUIDE } from './signal-weekly-20261126';
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  if (article.sourcePath === WORKSPACE_INVITATION_GUIDE.href) {
+    return [
+      'In this fictional example, RED invites Sam as a viewer. Sam and Lee start with no membership or protected access in RED or BLUE.',
+      'Use separate clean fixtures and fresh invitations for each recipient or scope check, including its positive control. Reusing membership from an earlier check can hide a missing permission check.',
+      'Sam accepting an unchanged invitation should create exactly one RED viewer membership, with no administrator privileges or BLUE access.',
+      'Lee accepting Sam’s invitation, or Sam changing the workspace to BLUE or the role to administrator, should receive a definite denial without new membership or access under the stated policy.',
+      'Test expired, revoked and already accepted invitations separately. Check the roster and a fresh protected request after every attempt; an error response alone does not prove that access stayed unchanged.',
+      'These are expected results for an authorized isolated test, not findings about Pipedream’s undisclosed implementation. Keep usable invitation tokens and credentials out of reports.',
+    ];
+  }
   if (article.sourcePath === SESSION_REVOCATION_GUIDE.href) {
     return [
       'In the fictional example, DEMO-USER has separate browser sessions A and B reading private record DEMO-17. The stated policy automatically ends existing sessions after a completed reset.',
@@ -28,17 +39,20 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
     return [
       'In the fictional inventory example, A is the old read-only key and B is its replacement. Both checks use synthetic item DEMO-17.',
       'Confirm that the running application actually reads the item with B; a saved settings screen does not prove the process switched keys.',
+      'In the extended example, the web process uses B while a worker still loads A from a configuration file. After A is revoked, check the worker’s expected denial, update its approved secret binding, and repeat the worker read with B.',
+      'A scheduler command can contain a separate copy of A. Updating the worker file does not replace that copy; check a run started through the actual scheduler after updating its approved binding.',
       'After revoking A at the issuer, B should still read the item and A should receive a definite authentication denial with no item data.',
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
-      'Check required environment recreation and connector upgrades separately. A passing key read does not verify those service prerequisites.',
+      'Adapting the check to a test database? Use fresh connections with A and B; a pooled query does not prove which credential opens a new connection. Check existing-session behavior separately.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
     return [
       'Map downloads, previews, exports and direct storage links against the document’s intended audience.',
-      'Use synthetic files and test accounts to compare allowed access with denied access across users and tenants.',
+      'In the fictional example, users A and B can open a restored account card, but PDF DEMO-17 belongs only to A. Check A’s allowed download and preview against B’s definite denial, including private metadata.',
+      'If file retrieval remains disabled for both users, record it as unavailable. A working account card does not establish that the private-file workflow has been restored.',
       'Check temporary-link scope and expiry separately from application sessions, including the promised revocation behavior.',
       'Retest after permission changes and record results without customer files, usable signed links or secrets.',
     ];

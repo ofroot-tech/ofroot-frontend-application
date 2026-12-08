@@ -4,6 +4,13 @@
   "basis": "Short extracts from already-published OfRoot-owned guides. No external publisher bodies or newly invented claims.",
   "articles": [
     {
+      "slug": "check-workspace-invitation-boundaries",
+      "title": "Can an invitation grant access to the wrong workspace?",
+      "sourcePath": "/blog/check-workspace-invitation-boundaries",
+      "summary": "A valid-looking invitation page does not prove that the server grants the intended access. Test the intended recipient, a different signed-in user, and changed workspace or role fields with separate fresh invitations. Inspect both the response and resulting membership; an already expired or used link can hide a missing permission check.",
+      "publishedAt": "2026-12-08"
+    },
+    {
       "slug": "check-old-sessions-after-password-reset",
       "title": "After a password reset, can an old session still read data?",
       "sourcePath": "/blog/check-old-sessions-after-password-reset",
