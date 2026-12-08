@@ -3,29 +3,34 @@ import type { SecurityArticleContent } from './application-security-content';
 const newsPath = '/news/mycolorado-uploaded-document-incident-update';
 const guidePath = '/blog/check-document-access-on-every-download';
 const sources = [
-  { label: 'Colorado: December 3 Digital ID restoration update and incident FAQ', href: 'https://mycolorado.gov/' },
+  { label: 'Colorado: December 7 recovery update and incident FAQ', href: 'https://mycolorado.gov/' },
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
   { label: 'OWASP File Upload Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html' },
   { label: 'AWS: Download and upload objects with presigned URLs', href: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html' },
 ];
 
 export const MYCOLORADO_NEWS: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-04', sourcesCheckedAt: '2026-12-04', kind: 'news',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08', kind: 'news',
   slug: 'mycolorado-uploaded-document-incident-update', href: newsPath,
-  title: 'myColorado restores Digital ID for existing users',
+  title: 'myColorado recovery: keep the app installed',
   label: 'Signal / U.S. incident update',
-  description: 'Colorado’s December 3 update restores one feature, with new accounts and other services still unavailable.',
-  summary: 'Existing users can access Colorado Digital ID after updating the app. New accounts and other features remain unavailable. The incident involved uploaded documents; roughly 100,000 users’ data may be involved. Notification letters are planned, but the current FAQ does not confirm mailing.',
+  description: 'Colorado’s current recovery advice distinguishes limited Digital ID access from unavailable features and warns against uninstalling the app.',
+  summary: 'Colorado Digital ID works for existing users on the latest app, while account creation, Mobile Driver License and other wallet features remain unavailable. The current FAQ advises keeping the app installed because uninstalling removes previously provisioned mDL credentials. Incident notification letters remain prospective, not confirmed mailed.',
   summarySourceIds: [1],
   sections: [
     {
       id: 'dates', title: 'What returned, and who can use it',
-      paragraphs: ['The December 3 notice tells existing users to install the latest app before signing in. It does not announce full restoration. Mobile Driver License functionality for airport use also remains unavailable.'],
+      paragraphs: ['The page dated December 7 tells existing users to update the app before signing in. It lists account updates, biometric login and other wallet items among unavailable features. Keep physical identity documents available; the Digital ID restoration does not reopen mDL functionality.'],
+      sourceIds: [1],
+    },
+    {
+      id: 'keep-installed', title: 'Updating and uninstalling are different actions',
+      paragraphs: ['The current FAQ says not to delete or uninstall myColorado: doing so removes a previously provisioned Mobile Driver License credential from the device.'],
       sourceIds: [1],
     },
     {
       id: 'scope', title: 'The public update leaves the technical cause open',
-      paragraphs: ['The state detected unusual activity on November 18. Its affected-user count remains an estimate, and its current FAQ gives no mailing date. The technical entry method and full recovery timing remain undisclosed. OfRoot’s file-access check below does not establish the incident’s cause.'],
+      paragraphs: ['The state detected unusual activity on November 18 and estimates roughly 100,000 users’ uploaded-document data was involved. Its current FAQ gives no mailing date. The technical entry method and full recovery timing remain undisclosed. OfRoot’s file-access check below does not establish the incident’s cause.'],
       sourceIds: [1],
     },
     {
@@ -34,12 +39,12 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'December 3 state update checked December 4. Partial service restoration does not establish complete incident recovery. OfRoot’s file-access review is separate analysis.',
+  sourceNote: 'December 7 state update checked December 8. Partial service restoration does not establish complete incident recovery. OfRoot’s file-access review is separate analysis.',
   sources,
 };
 
 export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-04', sourcesCheckedAt: '2026-12-04', kind: 'guide',
+  publishedAt: '2026-11-28', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08', kind: 'guide',
   slug: 'check-document-access-on-every-download', href: guidePath,
   title: 'Check private document access on every download',
   label: 'Application security / Practical guide',
@@ -48,7 +53,7 @@ export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
   sections: [
     {
       id: 'context', title: 'Start with the file’s intended audience',
-      paragraphs: ['Colorado’s December 3 update restores Digital ID for existing users while other features remain unavailable. That is a reminder to check each retrieval path separately. The method here is OfRoot’s engineering analysis, not an explanation of that incident’s cause.', 'Choose a document type and define who should read it: its owner, a named collaborator, an approved support role or nobody outside one organization. Write down sharing, expiry and revocation expectations before choosing the storage mechanism. Public assets require a different policy from private uploads.'],
+      paragraphs: ['Colorado’s current recovery update distinguishes working Digital ID access from unavailable wallet features. That is a reminder to check each retrieval path separately. The method here is OfRoot’s engineering analysis, not an explanation of that incident’s cause.', 'Choose a document type and define who should read it: its owner, a named collaborator, an approved support role or nobody outside one organization. Write down sharing, expiry and revocation expectations before choosing the storage mechanism. Public assets require a different policy from private uploads.'],
       sourceIds: [1],
     },
     {

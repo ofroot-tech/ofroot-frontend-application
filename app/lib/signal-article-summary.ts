@@ -34,7 +34,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
-      'Check required environment recreation and connector upgrades separately. A passing key read does not verify those service prerequisites.',
+      'Adapting the check to a test database? Use fresh connections with A and B; a pooled query does not prove which credential opens a new connection. Check existing-session behavior separately.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
