@@ -1,3 +1,4 @@
+import { WORKSPACE_INVITATION_GUIDE } from './security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from './security-editorial-20261201';
 import { CREDENTIAL_REPLACEMENT_GUIDE } from './security-editorial-20261130';
 import { AI_PROCESS_GUIDE } from './ai-process-guide';
@@ -14,6 +15,16 @@ import { INBOUND_EMAIL_GUIDE } from './signal-weekly-20261126';
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  if (article.sourcePath === WORKSPACE_INVITATION_GUIDE.href) {
+    return [
+      'In this fictional example, RED invites Sam as a viewer. Sam and Lee start with no membership or protected access in RED or BLUE.',
+      'Use separate clean fixtures and fresh invitations for each recipient or scope check, including its positive control. Reusing membership from an earlier check can hide a missing permission check.',
+      'Sam accepting an unchanged invitation should create exactly one RED viewer membership, with no administrator privileges or BLUE access.',
+      'Lee accepting Sam’s invitation, or Sam changing the workspace to BLUE or the role to administrator, should receive a definite denial without new membership or access under the stated policy.',
+      'Test expired, revoked and already accepted invitations separately. Check the roster and a fresh protected request after every attempt; an error response alone does not prove that access stayed unchanged.',
+      'These are expected results for an authorized isolated test, not findings about Pipedream’s undisclosed implementation. Keep usable invitation tokens and credentials out of reports.',
+    ];
+  }
   if (article.sourcePath === SESSION_REVOCATION_GUIDE.href) {
     return [
       'In the fictional example, DEMO-USER has separate browser sessions A and B reading private record DEMO-17. The stated policy automatically ends existing sessions after a completed reset.',

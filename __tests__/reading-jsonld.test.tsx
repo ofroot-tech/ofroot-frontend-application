@@ -232,20 +232,20 @@ it.each([
 it.each([
   { article: PIPEDREAM_NEWS, type: 'NewsArticle', related: WORKSPACE_INVITATION_GUIDE },
   { article: WORKSPACE_INVITATION_GUIDE, type: 'BlogPosting', related: PIPEDREAM_NEWS },
-])('keeps the invitation $type a dated draft outside publication lists', ({ article, type, related }) => {
+])('publishes the invitation $type with its actual date and companion link', ({ article, type, related }) => {
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ dateCreated: '2026-12-07', creativeWorkStatus: 'Draft', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).toMatchObject({ datePublished: '2026-12-08', dateModified: '2026-12-08', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
   expect(article.sourcesCheckedAt).toBe('2026-12-08');
-  for (const field of ['datePublished', 'dateModified', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
+  for (const field of ['dateCreated', 'creativeWorkStatus', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
   expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
   expect(graphs.some(item => item['@type'] === 'BreadcrumbList')).toBe(true);
-  expect(html).toContain('Draft for review');
+  expect(html).not.toContain('Draft for review');
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
-  expect(securityArticleMetadata(article).robots).toEqual({ index: false, follow: false });
-  expect(securityArticleMetadata(article).openGraph).not.toHaveProperty('publishedTime');
-  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(false);
-  expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(false);
+  expect(securityArticleMetadata(article).robots).toBeUndefined();
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-12-08', modifiedTime: '2026-12-08' });
+  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
+  expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });

@@ -1,4 +1,4 @@
-import type { SecurityArticleDraft } from './application-security-content';
+import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
   { label: 'Pipedream incident updates: December 5–8; latest December 8, 04:32 UTC', href: 'https://status.pipedream.com/' },
@@ -7,8 +7,8 @@ const sources = [
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
 ];
 
-export const PIPEDREAM_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-12-07', sourcesCheckedAt: '2026-12-08',
+export const PIPEDREAM_NEWS: SecurityArticleContent = {
+  kind: 'news', publishedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
   slug: 'pipedream-workspace-invitation-incident-update',
   href: '/news/pipedream-workspace-invitation-incident-update',
   title: 'Pipedream reports workspace invitation abuse and stolen API keys',
@@ -42,8 +42,8 @@ export const PIPEDREAM_NEWS: SecurityArticleDraft = {
   sources,
 };
 
-export const WORKSPACE_INVITATION_GUIDE: SecurityArticleDraft = {
-  kind: 'guide', status: 'draft', preparedAt: '2026-12-07', sourcesCheckedAt: '2026-12-08',
+export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
+  kind: 'guide', publishedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
   slug: 'check-workspace-invitation-boundaries',
   href: '/blog/check-workspace-invitation-boundaries',
   title: 'Can an invitation grant access to the wrong workspace?',
