@@ -212,7 +212,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-12-08', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-12-09', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('image');
@@ -223,7 +223,7 @@ it.each([
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-12-08' });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-12-09' });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });
@@ -236,8 +236,8 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-12-08', dateModified: '2026-12-08', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
-  expect(article.sourcesCheckedAt).toBe('2026-12-08');
+  expect(schema).toMatchObject({ datePublished: '2026-12-08', dateModified: '2026-12-09', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(article.sourcesCheckedAt).toBe('2026-12-09');
   for (const field of ['dateCreated', 'creativeWorkStatus', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
   expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
   expect(graphs.some(item => item['@type'] === 'BreadcrumbList')).toBe(true);
@@ -245,7 +245,7 @@ it.each([
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-12-08', modifiedTime: '2026-12-08' });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-12-08', modifiedTime: '2026-12-09' });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });

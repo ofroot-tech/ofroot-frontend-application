@@ -46,6 +46,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
       'Adapting the check to a test database? Use fresh connections with A and B; a pooled query does not prove which credential opens a new connection. Check existing-session behavior separately.',
+      'For log forwarding, track synthetic marker DEMO-17-LOG to the external destination within an agreed window. A downloaded log or saved configuration does not prove arrival; a missing marker leaves delivery unverified.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {

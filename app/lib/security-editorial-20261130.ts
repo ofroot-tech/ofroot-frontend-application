@@ -1,30 +1,35 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: December 7 identity, database and monitoring updates', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia status: December 8, 19:16 UTC log-download update; earlier credential notices', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
   { label: 'Acquia customer actions: December 7, 18:20 UTC changelog; December 3 page header', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia schedules database credential retirement; check direct consumers',
+  title: 'Acquia restores log downloads; check external log delivery separately',
   label: 'Signal / Incident recovery update',
-  description: 'Acquia’s latest notices distinguish provider-managed rotation from credentials used directly by customer jobs and tools.',
-  summary: 'Following its November security incident, Acquia scheduled old database credentials for revocation beginning December 8 at 13:00 UTC. Most customers need no action, but direct consumers need replacement credentials. The notice does not confirm completion. A separate Acquia-provided New Relic key rotation is planned from December 9.',
+  description: 'Cloud UI log downloads are restored. External forwarding still has its own destination-credential steps and delivery check.',
+  summary: 'Following its November security incident, Acquia reported Cloud UI log downloads restored on December 8. That does not establish external log delivery: its customer instructions still require destination-credential changes. Separate database and New Relic rotation notices give start dates, without confirming completion.',
   summarySourceIds: [1, 2],
   sections: [
     {
+      id: 'log-downloads', title: 'Downloading logs and forwarding them are different paths',
+      paragraphs: ['The December 8, 19:16 UTC status notice confirms customers can download logs through Cloud UI again. The separate customer-actions table still requires log-forwarding destination credentials to be recreated and the destination updated in Cloud Platform. It says logs will not reach the provider until that destination is updated.', 'An available download does not prove that an external monitoring system received an event. Check the destination path separately, using the synthetic marker example in our companion guide.'],
+      sourceIds: [1, 2],
+    },
+    {
       id: 'database', title: 'Which database connections need attention?',
-      paragraphs: ['The notice posted December 7 at 18:31 UTC names direct uses such as environment settings, scripts, scheduled jobs and third-party tools. Old credentials will fail to connect once revoked. Follow the applicable customer instructions; do not infer that every customer must manually replace a managed connection.'],
+      paragraphs: ['The notice posted December 7 at 18:31 UTC scheduled revocation to begin December 8 at 13:00 UTC. It names direct uses such as environment settings, scripts, scheduled jobs and third-party tools. Old credentials will fail to connect once revoked. Most customers need no action; the notice does not confirm completion. Follow the applicable customer instructions for direct consumers.'],
       sourceIds: [1, 2],
     },
     {
       id: 'monitoring', title: 'The New Relic rotation has a different owner',
-      paragraphs: ['Acquia plans automatic rollout of its provided New Relic keys from December 9, with no downtime or monitoring gap expected. Customer-owned keys are excluded; Acquia encourages those customers to arrange replacements with New Relic. This is an expectation, not a guarantee.'],
+      paragraphs: ['Acquia plans automatic rollout of its provided New Relic keys from December 9, with no downtime or monitoring gap expected. Customer-owned keys are excluded; Acquia encourages those customers to arrange replacements with New Relic. This is an expectation, not a guarantee or a completion notice.'],
       sourceIds: [1],
     },
     {
@@ -38,12 +43,12 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 8. Revocation was scheduled to begin at 13:00 UTC; completion is not confirmed here. The practical test is separate analysis.',
+  sourceNote: 'Sources checked December 9. Log downloads are confirmed restored; credential-rotation completion and external forwarding are not confirmed here. The practical test is separate analysis.',
   sources,
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -102,6 +107,11 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
         'Acquia’s November 30 instructions require Pipelines users to reactivate jobs and reconnect external repositories even after earlier recovery steps. This is separate from replacing Code Studio keys.',
       ],
       sourceIds: [2],
+    },
+    {
+      id: 'log-delivery', title: 'Check receipt at the external log destination',
+      paragraphs: ['Acquia’s restored Cloud UI log downloads do not verify its separate forwarding path. Its customer instructions require recreating destination credentials and updating the destination in Cloud Platform.', 'For a separate isolated logging check, configure forwarding with the destination’s replacement test credential, authorized only for that test destination. Choose an unused marker such as DEMO-17-LOG and confirm it is absent there. Then emit one harmless synthetic log event with that marker and record its time and environment. The expected result is that the same marker appears at the intended destination within the agreed delivery window. A saved configuration or downloaded local file does not establish that arrival.', 'If the marker is absent, record delivery as unverified and inspect the forwarding configuration, destination credential and delivery errors. Absence is not proof of an authentication denial. Keep real user data and secret values out of the event and evidence. These are expected outcomes, not observed delivery results.'],
+      sourceIds: [1, 2, 4],
     },
     {
       id: 'context', title: 'Why this check matters during service recovery',

@@ -1,49 +1,49 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Pipedream incident updates: December 5–8; latest December 8, 04:32 UTC', href: 'https://status.pipedream.com/' },
+  { label: 'Pipedream incident updates: December 5–8; latest December 8, 20:46 UTC', href: 'https://status.pipedream.com/' },
   { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' },
   { label: 'OWASP Multi-Tenant Security Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html' },
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
 ];
 
 export const PIPEDREAM_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'news', publishedAt: '2026-12-08', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
   slug: 'pipedream-workspace-invitation-incident-update',
   href: '/news/pipedream-workspace-invitation-incident-update',
-  title: 'Pipedream reports workspace invitation abuse and stolen API keys',
+  title: 'Pipedream moves Connect estimate to December 11; Workflows timing separate',
   label: 'Signal / Incident update',
-  description: 'Pipedream is reassessing its recovery timeline; returning backend services do not establish webhook delivery or full availability.',
-  summary: 'Pipedream says an attacker joined a limited number of workspaces through an invitation-system flaw on December 3, took some static API keys and made calls to third-party systems. Its December 8 update says the recovery timeline may change. Returning backend services do not establish that Connect, Workflows or webhook delivery are restored.',
+  description: 'Connect availability is estimated for December 11. Accepted inbound events do not establish delivery to webhooks or workflows.',
+  summary: 'Pipedream now estimates Connect availability by December 11 at 5 PM PST and will announce Workflows timing separately. It says inbound events are accepted, but they are not yet being sent to subscribed webhooks or workflows. These updates do not confirm full recovery.',
   summarySourceIds: [1],
   sections: [
     {
       id: 'sequence', title: 'Two access paths, reported after the incidents',
-      paragraphs: ['The December 5 findings distinguish development-environment access and copied code on December 2 from the invitation flaw on December 3. Further suspicious attempts on December 4 prompted a precautionary shutdown. Pipedream describes a subset of customers and end users, without a public affected count.'],
+      paragraphs: ['The December 5 findings separate development-environment access and copied code on December 2 from invitation abuse, static API key theft and third-party calls on December 3. Suspicious attempts on December 4 prompted a shutdown.'],
       sourceIds: [1],
     },
     {
       id: 'recovery', title: 'Backend activity is not full restoration',
-      paragraphs: ['The December 8, 04:32 UTC update reports additional remediation complexity and promises a timing update by noon PST that day. That is a time for an announcement, not a service-restoration deadline. The earlier December 8, 5 PM PST Connect target is subject to confirmation or adjustment.'],
+      paragraphs: ['The estimate, posted December 8 at 20:46 UTC, replaces the December 8 target. It is not confirmation that Connect has reopened.'],
       sourceIds: [1],
     },
     {
-      id: 'webhooks', title: 'Internal trigger activity is not webhook delivery',
-      paragraphs: ['The December 7, 18:20 UTC update says some trigger-related backend services are returning but events are not yet being emitted to subscribed webhooks. It does not establish that customer endpoints received events.'],
+      id: 'webhooks', title: 'Accepted inbound events are not delivered events',
+      paragraphs: ['The December 8, 17:38 UTC notice says inbound events have been accepted since 15:58 UTC, but are not yet being emitted to subscribed webhooks or workflows. Acceptance and downstream delivery are separate steps.'],
       sourceIds: [1],
     },
     {
       id: 'next-checks', title: 'Separate membership, credentials and service availability',
-      paragraphs: ['Pipedream says it contacted known affected customers and asked vendors to revoke impacted end-user keys. Follow official notices for your account; the disclosure does not establish that every reader or workspace was compromised.', 'For your own application, an invitation creates access. Our companion guide checks its recipient, workspace and role separately, then inspects the resulting membership. That test design is OfRoot’s analysis, not a reconstruction of Pipedream’s undisclosed implementation.'],
+      paragraphs: ['Pipedream reports a limited subset of affected customers and no public count. Follow its direct credential instructions if notified; do not infer that every workspace was compromised.', 'For your own application, an invitation creates access. Our companion guide checks its recipient, workspace and role separately, then inspects the resulting membership. That test design is OfRoot’s analysis, not a reconstruction of Pipedream’s undisclosed implementation.'],
       sourceIds: [1, 2, 3],
     },
   ],
-  sourceNote: 'Sources checked December 8. Incident dates, disclosure updates and recovery estimates are separate. Pipedream supplies the incident findings; the test design is OfRoot’s analysis.',
+  sourceNote: 'Sources checked December 9. Recovery estimates are not confirmed availability. The practical test is OfRoot’s separate analysis.',
   sources,
 };
 
 export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'guide', publishedAt: '2026-12-08', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
   slug: 'check-workspace-invitation-boundaries',
   href: '/blog/check-workspace-invitation-boundaries',
   title: 'Can an invitation grant access to the wrong workspace?',
