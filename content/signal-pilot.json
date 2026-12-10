@@ -4,6 +4,13 @@
   "basis": "Short extracts from already-published OfRoot-owned guides. No external publisher bodies or newly invented claims.",
   "articles": [
     {
+      "slug": "ai-request-budget-reservations",
+      "title": "How to keep two AI requests from spending the same budget",
+      "sourcePath": "/blog/ai-request-budget-reservations",
+      "summary": "We simulated two 15-cent AI requests with 20 cents left. A check that counted only finished charges let both through. Reserving the maximum during the budget check let one start and held the other.",
+      "publishedAt": "2026-12-10"
+    },
+    {
       "slug": "check-workspace-invitation-boundaries",
       "title": "Can an invitation grant access to the wrong workspace?",
       "sourcePath": "/blog/check-workspace-invitation-boundaries",
