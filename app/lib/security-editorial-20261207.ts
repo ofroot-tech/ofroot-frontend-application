@@ -43,7 +43,7 @@ export const PIPEDREAM_NEWS: SecurityArticleContent = {
 };
 
 export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-08', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
+  kind: 'guide', publishedAt: '2026-12-08', modifiedAt: '2026-12-10', sourcesCheckedAt: '2026-12-10',
   slug: 'check-workspace-invitation-boundaries',
   href: '/blog/check-workspace-invitation-boundaries',
   title: 'Can an invitation grant access to the wrong workspace?',
@@ -62,6 +62,12 @@ export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
     {
+      id: 'registration-approval', title: 'Check pending registrations as a separate access path',
+      paragraphs: ['Acquia’s December 9 DAM notice requires approval for requests without a registration code and excludes automatic user creation through customer SSO. OfRoot’s test design below treats approval as its own access change.', 'Extend the fictional RED workspace example with separate clean fixtures for each case and its positive control. Sam’s registration request is pending, and neither Sam nor Lee has membership or protected access in RED or BLUE. The test policy requires an authorized RED administrator to approve a RED viewer role.'],
+      points: ['Before approval: a fresh protected read by Sam must be denied. A pending label on the screen is not enough.', 'Without administrator authority: Sam and Lee each try to approve Sam’s request in separate fixtures. Expect a definite denial, the request still pending and no new membership or protected access.', 'Positive control: in a separate fixture, an authorized RED administrator approves the viewer request. Expect exactly one RED viewer membership, the permitted read, no administrator action and no BLUE access.', 'Check automatic SSO provisioning separately against its stated policy. A passing pending-request check does not cover that route.'],
+      sourceIds: [2, 3, 5],
+    },
+    {
       id: 'evidence', title: 'Check the membership, not just the response',
       paragraphs: ['After each attempt, use an authorized roster read and a new request from the test user to compare access with the recorded starting state. An error response is insufficient if the server created membership before returning it. A hidden menu or timeout also leaves the permission decision unproven.', 'Record the app version, synthetic actor, expected workspace and role, invitation state, response and resulting membership. Keep usable invitation tokens, cookies and authorization headers out of reports. If concurrent acceptance matters, verify that two simultaneous requests cannot create extra memberships or broader access.'],
       sourceIds: [2, 3],
@@ -72,5 +78,5 @@ export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sources,
+  sources: [...sources, { label: 'Acquia DAM registration approval update, December 9, 17:37 UTC', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' }],
 };

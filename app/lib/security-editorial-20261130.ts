@@ -1,54 +1,49 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: December 8, 19:16 UTC log-download update; earlier credential notices', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia status: December 9, 17:37 UTC DAM registration and integration update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
   { label: 'Acquia customer actions: December 7, 18:20 UTC changelog; December 3 page header', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-10', sourcesCheckedAt: '2026-12-10',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia restores log downloads; check external log delivery separately',
+  title: 'Acquia DAM adds admin approval for requests without registration codes',
   label: 'Signal / Incident recovery update',
-  description: 'Cloud UI log downloads are restored. External forwarding still has its own destination-credential steps and delivery check.',
-  summary: 'Following its November security incident, Acquia reported Cloud UI log downloads restored on December 8. That does not establish external log delivery: its customer instructions still require destination-credential changes. Separate database and New Relic rotation notices give start dates, without confirming completion.',
-  summarySourceIds: [1, 2],
+  description: 'No-code requests now need approval. Sites that automatically create users through customer SSO are excluded from this change.',
+  summary: 'Acquia says new DAM registration requests without a registration code now require administrator approval. Automatic user creation through customer SSO is excluded. Its December 9 update also reports WordPress and movingimage reconnected, while four named integrations remain under reconnection.',
+  summarySourceIds: [1],
   sections: [
     {
-      id: 'log-downloads', title: 'Downloading logs and forwarding them are different paths',
-      paragraphs: ['The December 8, 19:16 UTC status notice confirms customers can download logs through Cloud UI again. The separate customer-actions table still requires log-forwarding destination credentials to be recreated and the destination updated in Cloud Platform. It says logs will not reach the provider until that destination is updated.', 'An available download does not prove that an external monitoring system received an event. Check the destination path separately, using the synthetic marker example in our companion guide.'],
-      sourceIds: [1, 2],
-    },
-    {
-      id: 'database', title: 'Which database connections need attention?',
-      paragraphs: ['The notice posted December 7 at 18:31 UTC scheduled revocation to begin December 8 at 13:00 UTC. It names direct uses such as environment settings, scripts, scheduled jobs and third-party tools. Old credentials will fail to connect once revoked. Most customers need no action; the notice does not confirm completion. Follow the applicable customer instructions for direct consumers.'],
-      sourceIds: [1, 2],
-    },
-    {
-      id: 'monitoring', title: 'The New Relic rotation has a different owner',
-      paragraphs: ['Acquia plans automatic rollout of its provided New Relic keys from December 9, with no downtime or monitoring gap expected. Customer-owned keys are excluded; Acquia encourages those customers to arrange replacements with New Relic. This is an expectation, not a guarantee or a completion notice.'],
+      id: 'registration', title: 'Check the role before approving a request',
+      paragraphs: ['The December 9, 17:37 UTC notice groups no-code requests under the default registration code. Ordinary approval assigns that code’s associated role; administrators can also edit the role or registration code. The customer SSO exception covers sites that automatically create users through that integration.'],
       sourceIds: [1],
     },
     {
-      id: 'scope', title: 'Identity restoration does not settle every recovery step',
-      paragraphs: ['Acquia ID and user creation were reported restored December 7. Its December 5 DAM update still distinguishes working connectors from those under reconnection. The customer-actions changelog now includes scheduled-command and direct-database instructions.'],
+      id: 'integrations', title: 'Two integrations returned; four remain listed for reconnection',
+      paragraphs: ['Acquia reports movingimage and WordPress reconnected. It still lists Drupal Media: Acquia DAM Module, Highspot, Sitecore and Zapier as reconnecting. This does not establish complete DAM recovery.'],
+      sourceIds: [1],
+    },
+    {
+      id: 'other-paths', title: 'Other recovery paths still have separate checks',
+      paragraphs: ['Cloud UI log downloads were reported restored December 8. External forwarding still requires its destination-credential steps. The earlier notices scheduled database revocation from December 8 at 13:00 UTC and Acquia-provided New Relic rotation from December 9; completion is not confirmed here. Follow the applicable instructions for direct credential consumers and customer-owned monitoring keys.'],
       sourceIds: [1, 2],
     },
     {
-      id: 'engineering-check', title: 'Check a fresh connection, not just an existing one',
-      paragraphs: ['Our companion guide separates the replacement credential, the retired credential and the process using them. Its database adaptation uses a fresh connection for each check; a successful query through an existing pool cannot prove which credential opens a new connection.', 'These are fictional expected outcomes for an isolated test. They are OfRoot’s analysis, not observed results for an Acquia customer. Check existing sessions and provider revocation rules separately.'],
-      sourceIds: [2, 3, 4],
+      id: 'engineering-check', title: 'A pending request should not grant member access',
+      paragraphs: ['For your own application, record the pending request, the approval decision and the resulting membership separately. Our guide extends the fictional RED workspace example: Sam has no access while pending, self-approval is denied, and an authorized administrator can grant exactly the stated viewer role.', 'These are expected outcomes for an isolated test, not findings about Acquia’s implementation. The credential guide separately covers the actual process using a replacement key and receipt at an external log destination.'],
+      sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 9. Log downloads are confirmed restored; credential-rotation completion and external forwarding are not confirmed here. The practical test is separate analysis.',
-  sources,
+  sourceNote: 'Sources checked December 10. This policy and partial-recovery update does not establish the incident’s technical cause or complete recovery. The test design is OfRoot’s separate analysis.',
+  sources: [sources[0], sources[1], { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' }, { label: 'OWASP Multi-Tenant Security Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html' }],
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-10', sourcesCheckedAt: '2026-12-10',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',

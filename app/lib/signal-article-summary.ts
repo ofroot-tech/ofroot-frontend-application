@@ -23,6 +23,8 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'Lee accepting Sam’s invitation, or Sam changing the workspace to BLUE or the role to administrator, should receive a definite denial without new membership or access under the stated policy.',
       'Test expired, revoked and already accepted invitations separately. Check the roster and a fresh protected request after every attempt; an error response alone does not prove that access stayed unchanged.',
       'These are expected results for an authorized isolated test, not findings about Pipedream’s undisclosed implementation. Keep usable invitation tokens and credentials out of reports.',
+      'For a separate pending-registration fixture, Sam has no RED access before approval. Self-approval is denied and the request stays pending. An authorized RED administrator can create exactly the stated viewer membership, without BLUE access or administrator privileges.',
+      'Use clean fixtures and positive controls for approval checks too. Test automatic SSO provisioning against its own policy; the pending-request result does not cover it.',
     ];
   }
   if (article.sourcePath === SESSION_REVOCATION_GUIDE.href) {
