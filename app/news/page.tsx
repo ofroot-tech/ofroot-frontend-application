@@ -10,6 +10,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { readingCollection } from '@/app/lib/reading-schema';
 import { SECURITY_EDITORIAL_NEWS } from '@/app/lib/security-editorial';
 import { SIGNAL_NOVEMBER_26 } from '@/app/lib/signal-weekly-20261126';
+import { SIGNAL_DECEMBER_10 } from '@/app/lib/signal-weekly-20261210';
 
 export const metadata: Metadata = {
   title: 'Signal — Technology News',
@@ -26,7 +27,7 @@ async function NewsContent() {
   const candidates = [...selectHighlights(snapshot.articles, snapshot.sources, Date.parse(snapshot.checkedAt)), ...snapshot.articles];
   const briefSummaries = await getBriefSummaries(candidates.filter((article, index) => candidates.findIndex(item => item.id === article.id) === index), 3);
   const briefAvailability = await getBriefAvailability(snapshot.articles);
-  return <><JsonLd data={readingCollection('/news', 'Signal — Technology News', [{ title: SIGNAL_NOVEMBER_26.title, path: SIGNAL_NOVEMBER_26.href }, ...SECURITY_EDITORIAL_NEWS.map(article => ({ title: article.title, path: article.href })), ...snapshot.articles.map(article => ({ title:formatNewsTitle(article), path:article.url }))])}/><Newsroom initialSnapshot={{ ...snapshot, briefAvailability, briefSummaries }} /></>;
+  return <><JsonLd data={readingCollection('/news', 'Signal — Technology News', [{ title: SIGNAL_DECEMBER_10.title, path: SIGNAL_DECEMBER_10.href }, { title: SIGNAL_NOVEMBER_26.title, path: SIGNAL_NOVEMBER_26.href }, ...SECURITY_EDITORIAL_NEWS.map(article => ({ title: article.title, path: article.href })), ...snapshot.articles.map(article => ({ title:formatNewsTitle(article), path:article.url }))])}/><Newsroom initialSnapshot={{ ...snapshot, briefAvailability, briefSummaries }} /></>;
 }
 
 export default function NewsPage() {
