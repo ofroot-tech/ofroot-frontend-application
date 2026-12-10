@@ -13,13 +13,13 @@ export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
   title: 'Acquia DAM adds admin approval for requests without registration codes',
   label: 'Signal / Incident recovery update',
-  description: 'No-code requests now need approval. Sites that automatically create users through customer SSO are excluded from this change.',
+  description: 'Requests without registration codes now need approval. Sites that automatically create users through customer SSO are excluded from this change.',
   summary: 'Acquia says new DAM registration requests without a registration code now require administrator approval. Automatic user creation through customer SSO is excluded. Its December 9 update also reports WordPress and movingimage reconnected, while four named integrations remain under reconnection.',
   summarySourceIds: [1],
   sections: [
     {
       id: 'registration', title: 'Check the role before approving a request',
-      paragraphs: ['The December 9, 17:37 UTC notice groups no-code requests under the default registration code. Ordinary approval assigns that code’s associated role; administrators can also edit the role or registration code. The customer SSO exception covers sites that automatically create users through that integration.'],
+      paragraphs: ['The December 9, 17:37 UTC notice groups requests without a code under the default registration code. Ordinary approval assigns that code’s associated role; administrators can also edit the role or registration code. The customer SSO exception covers sites that automatically create users through that integration.'],
       sourceIds: [1],
     },
     {
