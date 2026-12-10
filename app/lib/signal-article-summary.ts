@@ -11,6 +11,7 @@ import { SETUP_ROUTE_GUIDE } from './security-editorial-20261125';
 import { DOCUMENT_ACCESS_GUIDE } from './security-editorial-20261127';
 import type { PilotArticle } from './signal-pilot';
 import { INBOUND_EMAIL_GUIDE } from './signal-weekly-20261126';
+import { AI_REQUEST_BUDGET_GUIDE } from './signal-weekly-20261210';
 
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
@@ -63,6 +64,13 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'Use an isolated environment and synthetic data to test denied requests and dependency failures.',
       'Keep setup restrictions in place through deployment while preserving authorized maintenance.',
       'Record the tested version, observed results, unresolved paths and rollback plan.',
+    ];
+  }
+  if (article.sourcePath === AI_REQUEST_BUDGET_GUIDE.href) {
+    return [
+      'Estimate the maximum cost of a request from the input, the output limit and provider rates.',
+      'Check the budget and record the hold in one database transaction. Reuse the request ID if the budget check is retried.',
+      'When the charge arrives, record it once and release the hold. Check with the provider before retrying an uncertain request.',
     ];
   }
   if (article.sourcePath === INBOUND_EMAIL_GUIDE.href) return INBOUND_EMAIL_GUIDE.steps.map(step => step.takeaway);
