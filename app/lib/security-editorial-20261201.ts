@@ -1,64 +1,50 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'College Board incident statement: updated December 7 at 8:15 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
+  { label: 'College Board incident statement: updated December 10 at 6:15 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
   { label: 'OWASP Forgot Password Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html' },
   { label: 'OWASP Session Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html' },
-  { label: 'CSS Profile service homepage: checked December 8', href: 'https://cssprofile.collegeboard.org/' },
+  { label: 'CSS Profile service homepage: checked December 11', href: 'https://cssprofile.collegeboard.org/' },
 ];
 
 export const COLLEGE_BOARD_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'college-board-account-access-password-reset-update',
   href: '/news/college-board-account-access-password-reset-update',
-  title: 'College Board plans phased professional account creation; CSS Profile remains unavailable',
+  title: 'College Board updates professional accounts; CSS Profile and IDOC remain offline',
   label: 'Signal / U.S. incident update',
-  description: 'College Board’s December 7 update outlines a phased return of professional account creation while password resets continue.',
-  summary: 'College Board expects to begin restoring some professional account-creation capabilities in phases this week. Its December 7 notice confirms neither availability nor a CSS Profile reopening. Precautionary password resets and the investigation continue; earlier findings involved basic account information and some unauthorized reset requests.',
+  description: 'Student account creation is still being tested. The target for some financial-aid functionality is several weeks, subject to change.',
+  summary: 'College Board says an updated account-creation process is available for education professionals. Student account creation remains in testing. CSS Profile and Institutional Document Service (IDOC) are still offline; the target is some functionality over the next several weeks, with timing subject to change.',
   summarySourceIds: [1, 4],
   sections: [
     {
-      id: 'confirmed', title: 'What the disclosure establishes',
-      paragraphs: [
-        'The statement, first dated November 27 and updated December 7 at 8:15 PM EST, reports no evidence of improper test-score or test-content repository access. It gives no affected-user count or specific technical entry method. College Board’s attribution to AI tools is preliminary.',
-      ],
-      sourceIds: [1],
-    },
-    {
-      id: 'sat-access', title: 'A restoration plan is not a reopened service',
-      paragraphs: [
-        'The phased plan covers certain capabilities for professionals, not a blanket reopening of all account creation. CSS Profile’s homepage still reports it unavailable. The earlier December 5 SAT report and December 18 score date remain separate from these access restrictions.',
-      ],
+      id: 'availability', title: 'Account creation and application access have different states',
+      paragraphs: ['The December 10, 6:15 PM EST notice distinguishes the introduced professional process from student creation in final testing. It does not announce CSS Profile or IDOC reopening.', 'The CSS Profile homepage still reports it unavailable. Check official institution and College Board instructions; a restoration target is not a guaranteed reopening date.'],
       sourceIds: [1, 4],
     },
     {
-      id: 'recovery', title: 'Recovery involves more than a new password',
-      paragraphs: [
-        'College Board reports session sign-outs, forced password resets, disabled affected accounts and one-time sign-in codes. Use CollegeBoard.org’s recovery tools. The notice does not establish that every CSS Profile record was accessed.',
-      ],
+      id: 'investigation', title: 'Personal-information impact is still under review',
+      paragraphs: ['College Board continues precautionary password resets and its investigation into the nature, scope and personal-information impact of the incident. Its earlier findings described basic account information and some unauthorized reset requests; this update does not supply an affected-user count.'],
       sourceIds: [1],
     },
     {
-      id: 'engineering-check', title: 'OfRoot’s check: can an old session still read data?',
-      paragraphs: [
-        'A browser session can carry access independently of the password entered at sign-in. Our companion guide uses one synthetic account in two browsers to check what happens after a completed reset. It tests the old sessions and a fresh sign-in separately, following a stated recovery policy.',
-        'This is a general application test design. The disclosure does not identify an old-session flaw as the cause of College Board’s incident.',
-      ],
+      id: 'engineering-check', title: 'Check a working fresh session before judging old sessions',
+      paragraphs: ['Our companion guide uses synthetic account DEMO-USER and private record DEMO-17. After the reset, fresh session C must successfully read the record before failures from old sessions A and B can support the test conclusion. An unavailable feature is not evidence that reset invalidation worked.', 'These are expected outcomes under the fictional recovery policy, not observed College Board results or a claim about the incident’s technical cause.'],
       sourceIds: [2, 3],
     },
   ],
-  sourceNote: 'Sources checked December 8. The incident statement was updated December 7 at 8:15 PM EST; the date of the underlying intrusion is not established here. College Board supplies the incident facts; OfRoot’s session test is separate analysis.',
+  sourceNote: 'Sources checked December 11. Restoration targets and investigation findings remain separate; no intrusion date is inferred from the statement update.',
   sources,
 };
 
 export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'check-old-sessions-after-password-reset',
   href: '/blog/check-old-sessions-after-password-reset',
   title: 'After a password reset, can an old session still read data?',
   label: 'Application security / Practical guide',
   description: 'Use one synthetic account and two browser sessions to separate password replacement from ending existing access.',
-  summary: 'A successful password reset does not prove that existing browser sessions have ended. State the recovery policy, complete a valid reset, and test each old session against a protected read. Then verify a fresh sign-in. A changed screen or a timeout cannot substitute for a definite server response.',
+  summary: 'A successful password reset does not prove that existing sessions have ended. State the recovery policy, complete the reset, and verify that a fresh session can read the protected test record. Then check the old sessions. If the fresh read fails, old-session failures do not establish that reset invalidation worked.',
   sections: [
     {
       id: 'policy', title: 'Choose the result before running the check',
@@ -76,15 +62,15 @@ export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
       points: [
         'Request a reset from a signed-out profile C using the isolated test inbox. Before a valid reset is completed, the request alone should not change the account under this policy.',
         'Complete the normal reset flow with a valid, unused reset token and a new test password. Do not manually sign out A or B or revoke their sessions; the reset flow must perform the promised invalidation.',
-        'Repeat the protected DEMO-17 read with each old session from A and B. Both must receive a definite authentication denial or reauthentication requirement, with no record data in the response.',
-        'Sign in afresh from C with the new password and the application’s required factors. The new session should read DEMO-17. The old password should not create a new session.',
+        'Sign in afresh from C with the new password and required factors, and verify that the permitted DEMO-17 read succeeds. This working read is the comparison that shows the record is available to the account. The old password must not create a new session.',
+        'With the fresh-session read working, repeat the protected DEMO-17 read with each old session from A and B. Both must receive a definite authentication denial or reauthentication requirement, with no record data in the response.',
       ],
       sourceIds: [2, 3],
     },
     {
       id: 'evidence', title: 'Check the server response, not just the screen',
       paragraphs: [
-        'A browser may keep showing a previously loaded record. Inspect a new protected request and its response. A login screen is insufficient if another API still returns the data. A timeout is inconclusive; obtain a definite response before recording access as denied.',
+        'A browser may keep showing a previously loaded record. Inspect a new protected request and its response. A login screen is insufficient if another API still returns the data. A timeout is inconclusive; obtain a definite response before recording access as denied. If the permitted read also fails for fresh session C, the control has not passed. Keep the old-session result inconclusive until the fresh read works; a disabled feature cannot prove session invalidation.',
         'Record the application version, test account identifier, request time, expected policy and allow-or-deny result. Keep passwords, reset links, cookies and authorization headers out of the report. A successful UI redirect alone does not show that the server rejected an old session.',
       ],
     },

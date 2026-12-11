@@ -1,49 +1,44 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: December 9, 17:37 UTC DAM registration and integration update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia status: December 10, 21:53 UTC repository SSH host-key notice', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
   { label: 'Acquia customer actions: December 7, 18:20 UTC changelog; December 3 page header', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-10', sourcesCheckedAt: '2026-12-10',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia DAM adds admin approval for requests without registration codes',
+  title: 'Acquia announces Git host-key rotation; verify repository warnings',
   label: 'Signal / Incident recovery update',
-  description: 'Requests without registration codes now need approval. Sites that automatically create users through customer SSO are excluded from this change.',
-  summary: 'Acquia says new DAM registration requests without a registration code now require administrator approval. Automatic user creation through customer SSO is excluded. Its December 9 update also reports WordPress and movingimage reconnected, while four named integrations remain under reconnection.',
+  description: 'Server host keys and customer authentication keys have different jobs. A changed-host warning needs identity verification.',
+  summary: 'Acquia’s December 10 notice describes repository-server SSH host-key rotation beginning December 9 at 11:00 UTC. Existing known-host records may produce changed-host warnings. Acquia says Git URLs, repository permissions and customer SSH keys are unchanged.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'registration', title: 'Check the role before approving a request',
-      paragraphs: ['The December 9, 17:37 UTC notice groups requests without a code under the default registration code. Ordinary approval assigns that code’s associated role; administrators can also edit the role or registration code. The customer SSO exception covers sites that automatically create users through that integration.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'integrations', title: 'Two integrations returned; four remain listed for reconnection',
-      paragraphs: ['Acquia reports movingimage and WordPress reconnected. It still lists Drupal Media: Acquia DAM Module, Highspot, Sitecore and Zapier as reconnecting. This does not establish complete DAM recovery.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'other-paths', title: 'Other recovery paths still have separate checks',
-      paragraphs: ['Cloud UI log downloads were reported restored December 8. External forwarding still requires its destination-credential steps. The earlier notices scheduled database revocation from December 8 at 13:00 UTC and Acquia-provided New Relic rotation from December 9; completion is not confirmed here. Follow the applicable instructions for direct credential consumers and customer-owned monitoring keys.'],
+      id: 'host-identity', title: 'Check which key the warning concerns',
+      paragraphs: ['The notice was posted December 10 at 21:53 UTC. An SSH host key identifies the repository server to your client; the customer’s SSH key authenticates the customer. This notice does not replace the separate customer-credential recovery instructions.'],
       sourceIds: [1, 2],
     },
     {
-      id: 'engineering-check', title: 'A pending request should not grant member access',
-      paragraphs: ['For your own application, record the pending request, the approval decision and the resulting membership separately. Our guide extends the fictional RED workspace example: Sam has no access while pending, self-approval is denied, and an authorized administrator can grant exactly the stated viewer role.', 'These are expected outcomes for an isolated test, not findings about Acquia’s implementation. The credential guide separately covers the actual process using a replacement key and receipt at an external log destination.'],
-      sourceIds: [3, 4],
+      id: 'verification', title: 'Verify the exact host before updating trust',
+      paragraphs: ['Use Acquia’s SSH warning guide and trusted provider or support information to verify the expected fingerprint for the exact destination. Then update only the affected known-host entry, keeping host-key checking enabled. If the fingerprint cannot be verified, stop and contact support.', 'A published rotation notice does not validate every connection. Do not disable host-key checking or delete the whole known-hosts file to suppress a warning.'],
+      sourceIds: [3],
+    },
+    {
+      id: 'other-paths', title: 'Keep the other recovery checks separate',
+      paragraphs: ['The earlier DAM change requires approval for new registration requests without a code, excluding automatic customer SSO provisioning. Customer credential replacement, job activation and external log delivery still have their own listed steps.', 'Our guides cover those different access changes with synthetic examples. An API-key replacement test does not verify the identity of an SSH server, and a host-key warning does not show that those other recovery steps are complete.'],
+      sourceIds: [1, 2, 4],
     },
   ],
-  sourceNote: 'Sources checked December 10. This policy and partial-recovery update does not establish the incident’s technical cause or complete recovery. The test design is OfRoot’s separate analysis.',
-  sources: [sources[0], sources[1], { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' }, { label: 'OWASP Multi-Tenant Security Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html' }],
+  sourceNote: 'Sources checked December 11. The rotation notice does not establish that a particular connection is trustworthy or that all recovery work is complete. Host verification is separate from customer-key replacement.',
+  sources: [sources[0], sources[1], { label: 'Acquia SSH and RSA key warnings: fingerprint verification and caution', href: 'https://docs.acquia.com/acquia-cloud-platform/ssh-and-rsa-key-warnings-after-infrastructure-relaunch' }, sources[3]],
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-10', sourcesCheckedAt: '2026-12-10',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -82,6 +77,11 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
       sourceIds: [3],
     },
     {
+      id: 'permissions', title: 'A working replacement can still have too much access',
+      paragraphs: ['Extend the same read-only inventory example: B should read DEMO-17, while a forbidden change with B must receive a definite permission denial and leave the synthetic item unchanged. Verify the stored item with an authorized read after the attempt. The old credential’s authentication denial and B’s limited permissions answer different questions.', 'For an API that issues tokens, check freshly issued tokens separately from older ones. Pipedream documents that tokens issued before a client-scope change keep their previous scopes until expiry, for up to one hour. A newly restricted token does not prove earlier tokens lost their permissions immediately.'],
+      sourceIds: [5, 6],
+    },
+    {
       id: 'consumers', title: 'Check the worker that actually uses the key',
       paragraphs: [
         'The website may have B while a scheduled job or queue worker still has A. Extend the fictional DEMO-17 example: the web process reads B from environment settings, but a worker loads A from a configuration file. After A is revoked, the expected result is that the web read succeeds and the worker read is denied. Update the worker’s approved secret binding, restart it if required, and repeat its actual read with B. These are expected outcomes, not observed test results. If a scheduler command contains A directly, changing the worker’s configuration file will not update that command. Replace that separate binding through the approved process and verify a run started by the scheduler, not only a manual run.',
@@ -117,5 +117,5 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
       sourceIds: [1, 2],
     },
   ],
-  sources,
+  sources: [...sources, { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' }, { label: 'Pipedream API client scopes and existing-token lifetime', href: 'https://pipedream.com/docs/connect/api-reference/authentication#api-client-scopes' }],
 };

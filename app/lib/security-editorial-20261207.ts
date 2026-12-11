@@ -1,49 +1,44 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Pipedream incident updates: December 5–8; latest December 8, 20:46 UTC', href: 'https://status.pipedream.com/' },
+  { label: 'Pipedream incident updates: latest December 10, 22:27 UTC', href: 'https://status.pipedream.com/' },
   { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' },
   { label: 'OWASP Multi-Tenant Security Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html' },
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
 ];
 
 export const PIPEDREAM_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-08', modifiedAt: '2026-12-09', sourcesCheckedAt: '2026-12-09',
+  kind: 'news', publishedAt: '2026-12-08', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'pipedream-workspace-invitation-incident-update',
   href: '/news/pipedream-workspace-invitation-incident-update',
-  title: 'Pipedream moves Connect estimate to December 11; Workflows timing separate',
+  title: 'Pipedream Connect returns; Workflows and event recovery remain separate',
   label: 'Signal / Incident update',
-  description: 'Connect availability is estimated for December 11. Accepted inbound events do not establish delivery to webhooks or workflows.',
-  summary: 'Pipedream now estimates Connect availability by December 11 at 5 PM PST and will announce Workflows timing separately. It says inbound events are accepted, but they are not yet being sent to subscribed webhooks or workflows. These updates do not confirm full recovery.',
-  summarySourceIds: [1],
+  description: 'Connect is available. Client-secret users must rotate credentials, while Workflows and retained trigger events need separate checks.',
+  summary: 'Pipedream confirmed Connect availability on December 10 at 22:27 UTC. Workflows remain disabled, and some integrations still need configuration or remain unavailable. Connect clients using a secret need a newly issued secret; private-key JWT clients are excluded from that rotation step.',
+  summarySourceIds: [1, 2],
   sections: [
     {
-      id: 'sequence', title: 'Two access paths, reported after the incidents',
-      paragraphs: ['The December 5 findings separate development-environment access and copied code on December 2 from invitation abuse, static API key theft and third-party calls on December 3. Suspicious attempts on December 4 prompted a shutdown.'],
-      sourceIds: [1],
+      id: 'credentials', title: 'Preventive revocation is separate from confirmed theft',
+      paragraphs: ['Pipedream proactively revoked its Connect client secrets and user API keys, reporting no evidence that those own-service credentials were compromised. The earlier December 3 theft involved static third-party API keys. These are different credential sets.', 'Its restoration guide says revoked credentials return 401. A changed error code does not by itself verify the application’s authentication, permissions or integration availability.'],
+      sourceIds: [1, 2],
     },
     {
-      id: 'recovery', title: 'Backend activity is not full restoration',
-      paragraphs: ['The estimate, posted December 8 at 20:46 UTC, replaces the December 8 target. It is not confirmation that Connect has reopened.'],
-      sourceIds: [1],
+      id: 'events', title: 'Check which events can actually be recovered',
+      paragraphs: ['The guide says events sent roughly December 4 at 17:03 UTC through December 8 at 16:00 UTC did not reach Pipedream. Webhook-trigger events received since December 8 are not automatically delivered: retrieve them per trigger. Only the last 100 events per trigger are retained, for up to 30 days.', 'Reconcile the documented window and available event IDs with your own source records. Do not assume a complete backlog or automatic replay. Workflows, polling triggers and CLI commands remain unavailable in the restoration guide.'],
+      sourceIds: [2],
     },
     {
-      id: 'webhooks', title: 'Accepted inbound events are not delivered events',
-      paragraphs: ['The December 8, 17:38 UTC notice says inbound events have been accepted since 15:58 UTC, but are not yet being emitted to subscribed webhooks or workflows. Acceptance and downstream delivery are separate steps.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'next-checks', title: 'Separate membership, credentials and service availability',
-      paragraphs: ['Pipedream reports a limited subset of affected customers and no public count. Follow its direct credential instructions if notified; do not infer that every workspace was compromised.', 'For your own application, an invitation creates access. Our companion guide checks its recipient, workspace and role separately, then inspects the resulting membership. That test design is OfRoot’s analysis, not a reconstruction of Pipedream’s undisclosed implementation.'],
-      sourceIds: [1, 2, 3],
+      id: 'permissions', title: 'A replacement credential still needs the right permissions',
+      paragraphs: ['The authentication documentation now supports client and token scopes. Existing clients can retain broad access until narrowed, and previously issued tokens keep their earlier scopes until expiry, for up to one hour after a client-scope change.', 'Our companion key guide checks a permitted read, a forbidden change and the retired credential separately. These are fictional expected outcomes, not tests of Pipedream. The invitation guide covers the earlier workspace-access boundary.'],
+      sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 9. Recovery estimates are not confirmed availability. The practical test is OfRoot’s separate analysis.',
-  sources,
+  sourceNote: 'Sources checked December 11. Connect availability does not establish full platform recovery or complete event retention. Follow the current app-specific restoration instructions.',
+  sources: [sources[0], { label: 'Pipedream service restoration and retained-event limits', href: 'https://pipedream.com/docs/service-restoration' }, { label: 'Pipedream authentication and API client scopes', href: 'https://pipedream.com/docs/connect/api-reference/authentication#api-client-scopes' }, sources[1]],
 };
 
 export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-08', modifiedAt: '2026-12-10', sourcesCheckedAt: '2026-12-10',
+  kind: 'guide', publishedAt: '2026-12-08', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'check-workspace-invitation-boundaries',
   href: '/blog/check-workspace-invitation-boundaries',
   title: 'Can an invitation grant access to the wrong workspace?',

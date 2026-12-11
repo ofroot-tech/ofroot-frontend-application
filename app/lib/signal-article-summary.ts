@@ -32,8 +32,8 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
     return [
       'In the fictional example, DEMO-USER has separate browser sessions A and B reading private record DEMO-17. The stated policy automatically ends existing sessions after a completed reset.',
       'Complete the normal reset flow from signed-out profile C. Do not manually sign out A or B; that would hide a missing reset-flow check.',
-      'Repeat the protected read with A and B. Each should receive a definite authentication denial or reauthentication requirement with no record data. A timeout is inconclusive.',
-      'Verify that a fresh sign-in with the new password and required factors succeeds, while the old password cannot create a new session.',
+      'First verify that fresh session C, using the new password and required factors, can read DEMO-17. If that permitted read fails, the control has not passed; old-session failures do not prove reset invalidation.',
+      'With the fresh read working, check that old sessions A and B receive a definite authentication denial with no record data, and that the old password cannot create a new session. A timeout is inconclusive.',
       'Check independently issued access tokens separately. Removing a refresh token does not prove an existing access token stopped working.',
       'These are expected results for an isolated test, not findings about College Board’s technical cause or proof of complete account recovery.',
     ];
@@ -50,6 +50,8 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
       'Adapting the check to a test database? Use fresh connections with A and B; a pooled query does not prove which credential opens a new connection. Check existing-session behavior separately.',
       'For log forwarding, track synthetic marker DEMO-17-LOG to the external destination within an agreed window. A downloaded log or saved configuration does not prove arrival; a missing marker leaves delivery unverified.',
+      'The read-only replacement B should read DEMO-17 but be denied a forbidden change. Check the stored item afterward to verify that it stayed unchanged.',
+      'Freshly scoped tokens and older tokens need separate checks. Pipedream documents that earlier tokens keep their previous scopes until expiry, for up to one hour after a client-scope change.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {

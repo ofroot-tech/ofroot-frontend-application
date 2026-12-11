@@ -189,8 +189,8 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-12-03', dateModified: '2026-12-08', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
-  expect(article.sourcesCheckedAt).toBe('2026-12-08');
+  expect(schema).toMatchObject({ datePublished: '2026-12-03', dateModified: '2026-12-11', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(article.sourcesCheckedAt).toBe('2026-12-11');
   for (const field of ['dateCreated', 'creativeWorkStatus', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
   expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
   expect(graphs.some(item => item['@type'] === 'BreadcrumbList')).toBe(true);
@@ -199,7 +199,7 @@ it.each([
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-12-03', modifiedTime: '2026-12-08' });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-12-03', modifiedTime: '2026-12-11' });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });
@@ -212,7 +212,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={article.kind === 'news' ? [WORKSPACE_INVITATION_GUIDE, related] : related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-12-10', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-12-11', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('image');
@@ -224,7 +224,7 @@ it.each([
   if (article.kind === 'news') expect(html).toContain('href="' + WORKSPACE_INVITATION_GUIDE.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-12-10' });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-12-11' });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });
@@ -234,7 +234,7 @@ it.each([
   { article: PIPEDREAM_NEWS, type: 'NewsArticle', related: WORKSPACE_INVITATION_GUIDE },
   { article: WORKSPACE_INVITATION_GUIDE, type: 'BlogPosting', related: PIPEDREAM_NEWS },
 ])('publishes the invitation $type with its actual date and companion link', ({ article, type, related }) => {
-  const modified = article.kind === 'guide' ? '2026-12-10' : '2026-12-09';
+  const modified = '2026-12-11';
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={article.kind === 'guide' ? [related, ACQUIA_RECOVERY_NEWS] : related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
