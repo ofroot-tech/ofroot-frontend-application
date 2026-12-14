@@ -1,44 +1,49 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: December 10, 21:53 UTC repository SSH host-key notice', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
-  { label: 'Acquia customer actions: December 7, 18:20 UTC changelog; December 3 page header', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
+  { label: 'Acquia status: December 11 Site Factory rotation notice; December 14 AI restoration update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia customer actions: December 7, 18:20 UTC changelog', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-14', sourcesCheckedAt: '2026-12-14',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia announces Git host-key rotation; verify repository warnings',
+  title: 'Acquia schedules Site Factory database rotation; check direct consumers',
   label: 'Signal / Incident recovery update',
-  description: 'Server host keys and customer authentication keys have different jobs. A changed-host warning needs identity verification.',
-  summary: 'Acquia’s December 10 notice describes repository-server SSH host-key rotation beginning December 9 at 11:00 UTC. Existing known-host records may produce changed-host warnings. Acquia says Git URLs, repository permissions and customer SSH keys are unchanged.',
+  description: 'Site Factory database credentials are due to change during regional maintenance windows. A working pooled connection does not verify a replacement.',
+  summary: 'Acquia’s December 11 notice schedules Site Factory database-credential rotation over several nights, with production windows beginning December 14 at 11 PM local region time. It warns of brief database downtime and tells customers to review custom credential references. The notice does not confirm rotation is complete.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'host-identity', title: 'Check which key the warning concerns',
-      paragraphs: ['The notice was posted December 10 at 21:53 UTC. An SSH host key identifies the repository server to your client; the customer’s SSH key authenticates the customer. This notice does not replace the separate customer-credential recovery instructions.'],
-      sourceIds: [1, 2],
+      id: 'rotation-window', title: 'Match the notice to the product and environment',
+      paragraphs: ['For Site Factory, the announced nightly window is 11 PM–7 AM local region time: non-production from December 13 at 11 PM through December 17 at 7 AM; production from December 14 at 11 PM through December 18 at 7 AM. Acquia says the work continues until all credentials are rotated.', 'This is a Site Factory notice, separate from the earlier Cloud Platform database notice. Do not treat an announced window as a completed change or apply one product’s schedule to another.'],
+      sourceIds: [1],
     },
     {
-      id: 'verification', title: 'Verify the exact host before updating trust',
-      paragraphs: ['Use Acquia’s SSH warning guide and trusted provider or support information to verify the expected fingerprint for the exact destination. Then update only the affected known-host entry, keeping host-key checking enabled. If the fingerprint cannot be verified, stop and contact support.', 'A published rotation notice does not validate every connection. Do not disable host-key checking or delete the whole known-hosts file to suppress a warning.'],
-      sourceIds: [3],
-    },
-    {
-      id: 'other-paths', title: 'Keep the other recovery checks separate',
-      paragraphs: ['The earlier DAM change requires approval for new registration requests without a code, excluding automatic customer SSO provisioning. Customer credential replacement, job activation and external log delivery still have their own listed steps.', 'Our guides cover those different access changes with synthetic examples. An API-key replacement test does not verify the identity of an SSH server, and a host-key warning does not show that those other recovery steps are complete.'],
+      id: 'direct-consumers', title: 'Find the processes that use the database password directly',
+      paragraphs: ['Acquia advises against storing database credentials in environment variables or custom code. Where an application or workflow already references them in custom configuration, review and update those references as required. Brief database-service downtime is possible during rotation.', 'Our guide extends its fictional DEMO-17 example to a web process and a worker. An old pooled connection can keep a worker looking healthy while its next connection fails. Check each actual consumer through a fresh test connection; a passing website request alone does not cover a scheduled job.'],
       sourceIds: [1, 2, 4],
     },
+    {
+      id: 'host-identity', title: 'A repository host warning needs a different check',
+      paragraphs: ['The December 10 repository notice covers SSH host-key rotation beginning December 9 at 11:00 UTC. Acquia says Git URLs, repository permissions and customer SSH keys are unchanged. This identifies the server; it is separate from replacing a database password.', 'Verify the expected fingerprint for the exact destination through trusted provider or support information before updating only its affected known-host entry, keeping host-key checking enabled. Do not disable host-key checking or delete the whole known-hosts file. Stop if the fingerprint cannot be verified.'],
+      sourceIds: [1, 3],
+    },
+    {
+      id: 'service-status', title: 'Restored AI does not establish database-rotation completion',
+      paragraphs: ['Acquia reported its AI service restored on December 11 and repeated that update December 14 at 15:08 UTC. That service announcement does not confirm that every database rotation, connector or customer recovery action is finished. Follow the current product notice and customer-action list.'],
+      sourceIds: [1, 2],
+    },
   ],
-  sourceNote: 'Sources checked December 11. The rotation notice does not establish that a particular connection is trustworthy or that all recovery work is complete. Host verification is separate from customer-key replacement.',
+  sourceNote: 'Sources checked December 14. Maintenance windows are announced plans, not observed completion. The examples are test designs, not tests of Acquia or a customer environment.',
   sources: [sources[0], sources[1], { label: 'Acquia SSH and RSA key warnings: fingerprint verification and caution', href: 'https://docs.acquia.com/acquia-cloud-platform/ssh-and-rsa-key-warnings-after-infrastructure-relaunch' }, sources[3]],
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-14', sourcesCheckedAt: '2026-12-14',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -91,7 +96,7 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     },
     {
       id: 'database-connections', title: 'For a database, distinguish a fresh connection from a pool',
-      paragraphs: ['If adapting the method to an authorized test database, start a fresh connection with replacement credential B and verify the permitted DEMO-17 read. After retiring A through the test issuer, a separate fresh connection using A should receive a definite authentication denial. These are expected results, not a database test we ran.', 'A query through an already open pooled connection does not establish which credential can create a new connection. Record existing-session behavior separately; do not assume the provider terminates sessions already authenticated with A. Verify the promised revocation scope before declaring access removed.'],
+      paragraphs: ['If adapting the method to an authorized test database, start a fresh connection with replacement credential B and verify the permitted DEMO-17 read. After retiring A through the test issuer, a separate fresh connection using A should receive a definite authentication denial. These are expected results, not a database test we ran.', 'A query through an already open pooled connection does not establish which credential can create a new connection. Record existing-session behavior separately; do not assume the provider terminates sessions already authenticated with A. Verify the promised revocation scope before declaring access removed.', 'Extend the same fictional test: the web process has B, but a worker still has A and an open connection. A pooled worker read may pass after A is retired. Recycle only that isolated test worker’s pool through its normal lifecycle, then check its next DEMO-17 read. A definite authentication denial exposes the stale binding. Update the worker’s approved credential source to B, reload it as required, and verify a fresh connection and a run started by its normal scheduler. These are expected outcomes; do not infer fresh authentication from a connection that was already open.'],
       sourceIds: [2, 4],
     },
     {
@@ -111,7 +116,7 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'context', title: 'Why this check matters during service recovery',
       paragraphs: [
-        'Acquia’s December 7 notices distinguish direct database consumers from provider-managed connections. Its customer-action table also covers scheduled commands. Apply the actual product’s instructions and use a fresh test connection when checking authentication; a passing inventory read does not establish that an unrelated connector or environment is restored.',
+        'Acquia’s Site Factory notice adds regional rotation windows to the earlier distinction between direct database consumers and provider-managed connections. Its customer-action table also covers scheduled commands. Apply the actual product’s instructions and use a fresh test connection when checking authentication; a passing inventory read does not establish that an unrelated connector or environment is restored.',
         'Before removing an environment, preserve what the supported recreation process requires and use the authorized change process. Then test the actual consumer path again. The inventory example is a separate test design, not a reproduction of Acquia’s incident.',
       ],
       sourceIds: [1, 2],

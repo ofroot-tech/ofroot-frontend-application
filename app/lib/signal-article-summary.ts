@@ -48,7 +48,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
-      'Adapting the check to a test database? Use fresh connections with A and B; a pooled query does not prove which credential opens a new connection. Check existing-session behavior separately.',
+      'In the database example, a worker still using A may pass a pooled read. Recycle only its isolated test pool, check the next connection, update the stale binding to B and verify a scheduler-started run. Check already-open sessions separately.',
       'For log forwarding, track synthetic marker DEMO-17-LOG to the external destination within an agreed window. A downloaded log or saved configuration does not prove arrival; a missing marker leaves delivery unverified.',
       'The read-only replacement B should read DEMO-17 but be denied a forbidden change. Check the stored item afterward to verify that it stayed unchanged.',
       'Freshly scoped tokens and older tokens need separate checks. Pipedream documents that earlier tokens keep their previous scopes until expiry, for up to one hour after a client-scope change.',

@@ -1,25 +1,25 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'College Board incident statement: updated December 10 at 6:15 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
+  { label: 'College Board incident statement: updated December 11 at 9:00 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
   { label: 'OWASP Forgot Password Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html' },
   { label: 'OWASP Session Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html' },
-  { label: 'CSS Profile service homepage: checked December 11', href: 'https://cssprofile.collegeboard.org/' },
+  { label: 'CSS Profile service homepage: checked December 14', href: 'https://cssprofile.collegeboard.org/' },
 ];
 
 export const COLLEGE_BOARD_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
+  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-14', sourcesCheckedAt: '2026-12-14',
   slug: 'college-board-account-access-password-reset-update',
   href: '/news/college-board-account-access-password-reset-update',
-  title: 'College Board updates professional accounts; CSS Profile and IDOC remain offline',
+  title: 'College Board restores student account creation; CSS Profile and IDOC remain offline',
   label: 'Signal / U.S. incident update',
-  description: 'Student account creation is still being tested. The target for some financial-aid functionality is several weeks, subject to change.',
-  summary: 'College Board says an updated account-creation process is available for education professionals. Student account creation remains in testing. CSS Profile and Institutional Document Service (IDOC) are still offline; the target is some functionality over the next several weeks, with timing subject to change.',
+  description: 'New accounts can be created again. Remaining professional account functions and financial-aid services have separate restoration targets.',
+  summary: 'College Board says student and professional account creation is restored across its sites as of December 11. Remaining professional account-management functions have a separate restoration target. CSS Profile and Institutional Document Service (IDOC) remain offline; some financial-aid functionality is targeted over several weeks, with timing subject to change.',
   summarySourceIds: [1, 4],
   sections: [
     {
       id: 'availability', title: 'Account creation and application access have different states',
-      paragraphs: ['The December 10, 6:15 PM EST notice distinguishes the introduced professional process from student creation in final testing. It does not announce CSS Profile or IDOC reopening.', 'The CSS Profile homepage still reports it unavailable. Check official institution and College Board instructions; a restoration target is not a guaranteed reopening date.'],
+      paragraphs: ['The December 11, 9:00 PM EST update confirms students, including those registering for upcoming exams, can create accounts again. It targets the following week for remaining professional account-management functions; that is an estimate, not confirmation that they are restored.', 'The CSS Profile homepage still reports it unavailable. Check official institution and College Board instructions; a restoration target is not a guaranteed reopening date.'],
       sourceIds: [1, 4],
     },
     {
@@ -33,12 +33,12 @@ export const COLLEGE_BOARD_NEWS: SecurityArticleContent = {
       sourceIds: [2, 3],
     },
   ],
-  sourceNote: 'Sources checked December 11. Restoration targets and investigation findings remain separate; no intrusion date is inferred from the statement update.',
+  sourceNote: 'Sources checked December 14. Restoration targets and investigation findings remain separate; no intrusion date is inferred from the statement update.',
   sources,
 };
 
 export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
+  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-14',
   slug: 'check-old-sessions-after-password-reset',
   href: '/blog/check-old-sessions-after-password-reset',
   title: 'After a password reset, can an old session still read data?',
