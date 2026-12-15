@@ -98,6 +98,10 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers,
       },
+      {
+        source: '/resume/dimitri-mcdaniel-resume.pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
     ];
   },
   webpack: (config, { webpack }) => {
