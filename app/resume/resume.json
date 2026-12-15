@@ -1,0 +1,23 @@
+{
+  "name": "Dimitri McDaniel",
+  "headline": "Founder & Principal Engineer",
+  "summary": "I build web applications and connect the systems teams depend on. My work spans full-stack product engineering, APIs and integrations, and the reporting and automation that make day-to-day operations easier.",
+  "linkedin": "https://www.linkedin.com/in/dimitri-m-65170963/",
+  "skills": [
+    {"title":"Product engineering","items":"React, Next.js, Vue, TypeScript, PHP/Laravel, Node.js, Python/FastAPI"},
+    {"title":"Data & integrations","items":"PostgreSQL, MySQL, Redis, REST, GraphQL, webhooks, CRM and reporting workflows"},
+    {"title":"Delivery & reliability","items":"AWS, Vercel, Supabase, Docker, CI/CD, automated testing and production handoff"}
+  ],
+  "projects": [
+    {"name":"ScaleIR","title":"CRM, dialing & reporting platform","details":"Owned development end to end. Built a Next.js and Supabase dashboard and connected CRM activity, PhoneBurner and reporting so teams could follow work from lead intake through outreach."},
+    {"name":"Pearson Live","title":"Education platforms","details":"Spent three years on Pearson’s Live team. Built and maintained education workflows with Laravel, Vue and MySQL and contributed to moving functionality out of a monolith."},
+    {"name":"Signal","title":"Technology news & briefs","details":"Built an OfRoot product that organizes technology news by topic, links readers to original reporting, and provides short source-backed briefs where available.","url":"/news"}
+  ],
+  "experience": [
+    {"org":"OfRoot Technology","role":"Founder & Principal Engineer","dates":"2024–Present","details":"Lead architecture and hands-on delivery across web products, integrations and internal tools. Selected work includes ScaleIR, reporting automation for Madrivo and React/Next.js and API work for Par Pacific."},
+    {"org":"Pearson","role":"Software Engineer","dates":"2020–2023","details":"Worked on the Live team, building and maintaining education software with Laravel, Vue and MySQL."},
+    {"org":"Nationwide Energy Partners","role":"Senior Full-Stack Developer","dates":"2019–2020","details":"Built a React and Laravel customer portal, automated billing and reporting workflows, and supported Docker-based delivery."},
+    {"org":"JPMorgan Chase","role":"Software Engineer","dates":"2019","details":"Built Node.js and React applications supporting financial workflows and internal APIs."},
+    {"org":"Computer 21 · Cypher Academy · Devebeme","role":"Earlier software engineering & instruction","dates":"2015–2019","details":"Built React and Rails applications, integrated third-party APIs, and taught web development."}
+  ]
+}
