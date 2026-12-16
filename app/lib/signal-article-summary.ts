@@ -35,6 +35,7 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'First verify that fresh session C, using the new password and required factors, can read DEMO-17. If that permitted read fails, the control has not passed; old-session failures do not prove reset invalidation.',
       'With the fresh read working, check that old sessions A and B receive a definite authentication denial with no record data, and that the old password cannot create a new session. A timeout is inconclusive.',
       'Check independently issued access tokens separately. Removing a refresh token does not prove an existing access token stopped working.',
+      'Check settings writes in clean, equivalent fixtures too. Fresh session C can change Demo Original to Demo Updated. An old-session attempt to set Demo Unverified is denied, and a fresh read confirms the stored name stayed Demo Original. A blocked legitimate write leaves this check inconclusive. CSRF, validation or role errors alone do not prove session invalidation.',
       'These are expected results for an isolated test, not findings about College Board’s technical cause or proof of complete account recovery.',
     ];
   }

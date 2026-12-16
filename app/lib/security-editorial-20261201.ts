@@ -1,50 +1,51 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'College Board incident statement: updated December 11 at 9:00 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
+  { label: 'College Board incident statement: updated December 15 at 4:00 PM EST', href: 'https://newsroom.collegeboard.org/securityupdate' },
   { label: 'OWASP Forgot Password Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html' },
   { label: 'OWASP Session Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html' },
-  { label: 'CSS Profile service homepage: checked December 14', href: 'https://cssprofile.collegeboard.org/' },
+  { label: 'CSS Profile service homepage: checked December 16', href: 'https://cssprofile.collegeboard.org/' },
+  { label: 'College Board General FAQ: restored accounts and ongoing investigation, checked December 16', href: 'https://newsroom.collegeboard.org/securityupdate/faq/general' },
 ];
 
 export const COLLEGE_BOARD_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-14', sourcesCheckedAt: '2026-12-14',
+  kind: 'news', publishedAt: '2026-12-03', modifiedAt: '2026-12-16', sourcesCheckedAt: '2026-12-16',
   slug: 'college-board-account-access-password-reset-update',
   href: '/news/college-board-account-access-password-reset-update',
-  title: 'College Board restores student account creation; CSS Profile and IDOC remain offline',
+  title: 'College Board restores account settings; CSS Profile and IDOC remain offline',
   label: 'Signal / U.S. incident update',
-  description: 'New accounts can be created again. Remaining professional account functions and financial-aid services have separate restoration targets.',
-  summary: 'College Board says student and professional account creation is restored across its sites as of December 11. Remaining professional account-management functions have a separate restoration target. CSS Profile and Institutional Document Service (IDOC) remain offline; some financial-aid functionality is targeted over several weeks, with timing subject to change.',
+  description: 'Student and professional account functions are available again. Financial-aid applications remain a separate restoration effort.',
+  summary: 'College Board’s December 15 update says all affected student and professional account functions are restored, including professional profile settings and dashboards. CSS Profile and Institutional Document Service (IDOC) remain unavailable. The coming-weeks target concerns certain institutional functions, including viewing submitted applications, rather than a confirmed full reopening.',
   summarySourceIds: [1, 4],
   sections: [
     {
       id: 'availability', title: 'Account creation and application access have different states',
-      paragraphs: ['The December 11, 9:00 PM EST update confirms students, including those registering for upcoming exams, can create accounts again. It targets the following week for remaining professional account-management functions; that is an estimate, not confirmation that they are restored.', 'The CSS Profile homepage still reports it unavailable. Check official institution and College Board instructions; a restoration target is not a guaranteed reopening date.'],
+      paragraphs: ['The December 15, 4:00 PM EST notice says education professionals can view and update profile information and manage access through dashboards for available tools. It reports all account functionality affected by the incident available again to students and professionals.', 'The CSS Profile homepage still reports it unavailable. The notice targets the coming weeks for selected institutional functionality, including access to submitted applications. Check official guidance; a target does not establish that a function is available.'],
       sourceIds: [1, 4],
     },
     {
       id: 'investigation', title: 'Personal-information impact is still under review',
-      paragraphs: ['College Board continues precautionary password resets and its investigation into the nature, scope and personal-information impact of the incident. Its earlier findings described basic account information and some unauthorized reset requests; this update does not supply an affected-user count.'],
-      sourceIds: [1],
+      paragraphs: ['The General FAQ still describes an ongoing investigation into the personal-information impact. Earlier findings included basic account information and some unauthorized reset requests. Restored account functions do not settle who was affected or the full data scope.'],
+      sourceIds: [5],
     },
     {
-      id: 'engineering-check', title: 'Check a working fresh session before judging old sessions',
-      paragraphs: ['Our companion guide uses synthetic account DEMO-USER and private record DEMO-17. After the reset, fresh session C must successfully read the record before failures from old sessions A and B can support the test conclusion. An unavailable feature is not evidence that reset invalidation worked.', 'These are expected outcomes under the fictional recovery policy, not observed College Board results or a claim about the incident’s technical cause.'],
+      id: 'engineering-check', title: 'Check restored settings as well as protected reads',
+      paragraphs: ['Our companion guide uses synthetic account DEMO-USER and private record DEMO-17. It now checks a settings write separately from a protected read: a fresh session can change a synthetic display name, while an old session must be denied and leave the stored value unchanged. An unavailable settings route cannot prove session invalidation.', 'These are expected outcomes under the fictional recovery policy, not observed College Board results or a claim about the incident’s technical cause.'],
       sourceIds: [2, 3],
     },
   ],
-  sourceNote: 'Sources checked December 14. Restoration targets and investigation findings remain separate; no intrusion date is inferred from the statement update.',
+  sourceNote: 'Sources checked December 16. Restoration targets and investigation findings remain separate; no intrusion date is inferred from the statement update.',
   sources,
 };
 
 export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-14',
+  kind: 'guide', publishedAt: '2026-12-03', modifiedAt: '2026-12-16', sourcesCheckedAt: '2026-12-16',
   slug: 'check-old-sessions-after-password-reset',
   href: '/blog/check-old-sessions-after-password-reset',
-  title: 'After a password reset, can an old session still read data?',
+  title: 'After a password reset, can an old session still read or change data?',
   label: 'Application security / Practical guide',
   description: 'Use one synthetic account and two browser sessions to separate password replacement from ending existing access.',
-  summary: 'A successful password reset does not prove that existing sessions have ended. State the recovery policy, complete the reset, and verify that a fresh session can read the protected test record. Then check the old sessions. If the fresh read fails, old-session failures do not establish that reset invalidation worked.',
+  summary: 'A successful password reset does not prove that existing sessions have ended. Verify that a fresh session can read the private test record, then check the old sessions. Test settings changes separately: a permitted fresh-session write must work, while an old-session attempt must be denied and leave stored state unchanged. An unavailable legitimate path leaves that check inconclusive.',
   sections: [
     {
       id: 'policy', title: 'Choose the result before running the check',
@@ -75,6 +76,16 @@ export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
       ],
     },
     {
+      id: 'settings-write', title: 'Test a settings change as its own protected path',
+      paragraphs: [
+        'Extend the fictional account with display name Demo Original. Repeat the original sign-in and reset setup in clean, equivalent fixtures for the permitted case and each old-session case. Let reset completion invalidate A and B; do not manually sign them out to prepare the check.',
+        'In the permitted case, fresh session C changes the display name to Demo Updated through the normal settings route. Require a definite success response and verify the stored value with a fresh read. If this legitimate write is unavailable or fails, the write control has not passed.',
+        'In separate old-session cases starting from Demo Original, A or B submits a change to Demo Unverified through that same route after the reset. Require a definite authentication denial and verify with fresh session C that the stored name is still Demo Original. A rejected read does not prove that a different write endpoint checks session invalidation. These are expected results, not an executed settings test.',
+        'Keep normal request protections in place, including each session’s own CSRF token, which helps prevent another site submitting changes. Do not substitute C’s session-bound token or disable that protection. A CSRF, input-validation or role-permission error alone leaves session invalidation inconclusive; record the actual failure reason.',
+      ],
+      sourceIds: [2, 3],
+    },
+    {
       id: 'failure', title: 'If an old session still works, trace what grants access',
       paragraphs: [
         'For a server-managed session, check that reset completion invalidates the account’s existing session records and that protected requests consult that state. Clearing a cookie in one browser cannot remove another browser’s session at the server.',
@@ -87,7 +98,7 @@ export const SESSION_REVOCATION_GUIDE: SecurityArticleContent = {
       paragraphs: [
         'College Board reports session sign-outs and password resets as protective measures. Its disclosure does not demonstrate the fictional failure above. If an account may be compromised, its owner and response team must also review recovery addresses, enrolled factors and other access; passing this session test does not establish complete recovery.',
       ],
-      sourceIds: [1, 2],
+      sourceIds: [5, 2],
     },
   ],
   sources,

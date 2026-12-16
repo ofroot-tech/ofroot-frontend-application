@@ -19,9 +19,9 @@
     },
     {
       "slug": "check-old-sessions-after-password-reset",
-      "title": "After a password reset, can an old session still read data?",
+      "title": "After a password reset, can an old session still read or change data?",
       "sourcePath": "/blog/check-old-sessions-after-password-reset",
-      "summary": "A successful password reset does not prove that existing sessions have ended. State the recovery policy, complete the reset, and verify that a fresh session can read the protected test record. Then check the old sessions. If the fresh read fails, old-session failures do not establish that reset invalidation worked.",
+      "summary": "A successful password reset does not prove that existing sessions have ended. Verify that a fresh session can read the private test record, then check the old sessions. Test settings changes separately: a permitted fresh-session write must work, while an old-session attempt must be denied and leave stored state unchanged. An unavailable legitimate path leaves that check inconclusive.",
       "publishedAt": "2026-12-03"
     },
     {
