@@ -21,7 +21,7 @@ export function securityArticleMetadata(article: EditorialArticle): Metadata {
   };
 }
 
-export default function SecurityArticle({ article, related: selectedRelated }: { article: EditorialArticle; related?: Pick<SecurityArticleContent, 'title' | 'href'> }) {
+export default function SecurityArticle({ article, related: selectedRelated }: { article: EditorialArticle; related?: Pick<SecurityArticleContent, 'title' | 'href'> | Array<Pick<SecurityArticleContent, 'title' | 'href'>> }) {
   const isDraft = 'preparedAt' in article;
   const isGuide = article.kind === 'guide';
   const related = selectedRelated ?? (isGuide ? SECURITY_NEWS : SECURITY_GUIDE);
@@ -43,7 +43,7 @@ export default function SecurityArticle({ article, related: selectedRelated }: {
       <nav aria-label="In this article"><ul>{article.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul></nav>
       {article.sections.map(section => <section id={section.id} key={section.id} className="scroll-mt-24"><h2>{section.title}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}{section.sourceIds && <p className={styles.note}>{section.sourceIds.map(id => <a key={id} href={article.sources[id - 1].href} target="_blank" rel="noopener noreferrer">[{id}] {article.sources[id - 1].label} ↗ </a>)}</p>}</section>)}
       <section aria-labelledby="sources-heading"><h2 id="sources-heading">Sources and further reading</h2><ol>{article.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ol>{!isGuide && <p className={styles.note}>{article.sourceNote ?? 'This is a dated editorial briefing, not a live alert service. Check the current vendor advisory before acting. The source summaries and OfRoot’s suggested next steps are separate.'}</p>}</section>
-      <section><h2>{isGuide ? 'Follow the security developments behind the work.' : 'Plan the review behind the fix.'}</h2><Link href={related.href} className={styles.link}>{related.title} →</Link></section>
+      <section><h2>{isGuide ? 'Follow the security developments behind the work.' : 'Plan the review behind the fix.'}</h2><>{Array.isArray(related) ? <ul>{related.map(item => <li key={item.href}><Link href={item.href} className={styles.link}>{item.title} →</Link></li>)}</ul> : <Link href={related.href} className={styles.link}>{related.title} →</Link>}</></section>
       {isGuide && !isDraft && <ArticleSignalLink sourcePath={article.href} />}
       <div className={styles.cta}><p>Need a review, a penetration test or help fixing findings?</p><Link className={styles.link} href={SECURITY_SERVICE_PATH}>Explore application security →</Link></div>
     </article>

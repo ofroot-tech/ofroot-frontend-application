@@ -1,4 +1,6 @@
 import { CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
+import { SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
+import { CI_SIGNING_GUIDE } from '@/app/lib/security-editorial-20261217';
 import { WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from '@/app/lib/security-editorial-20261201';
 import { DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
@@ -33,6 +35,13 @@ test('every published recording matches its current transcript and verified asse
 
 test('the publishing list covers published guides and keeps their short versions current', () => {
   const articles = checkedPilot(manifest.articles);
+  const draftGuides = [SUPPORT_RECOVERY_GUIDE, CI_SIGNING_GUIDE];
+  for (const draft of draftGuides) {
+    expect(draft.status).toBe('draft');
+    expect(draft).not.toHaveProperty('publishedAt');
+    expect(draft).not.toHaveProperty('modifiedAt');
+    expect(articles.some(article => article.sourcePath === draft.href)).toBe(false);
+  }
   const guides = [
     { sourcePath:AI_PROCESS_GUIDE.href, title:AI_PROCESS_GUIDE.title, summary:AI_PROCESS_GUIDE.description, publishedAt:AI_PROCESS_GUIDE.publishedAt },
     ...[SECURITY_GUIDE, ACCOUNT_RECOVERY_GUIDE, THIRD_PARTY_SCRIPT_GUIDE, BUILD_SYSTEM_RETIREMENT_GUIDE, SETUP_ROUTE_GUIDE, DOCUMENT_ACCESS_GUIDE, INBOUND_EMAIL_GUIDE, CREDENTIAL_REPLACEMENT_GUIDE, SESSION_REVOCATION_GUIDE, WORKSPACE_INVITATION_GUIDE, AI_REQUEST_BUDGET_GUIDE].map(article => ({ sourcePath:article.href, title:article.title, summary:article.summary, publishedAt:article.publishedAt })),
@@ -42,7 +51,7 @@ test('the publishing list covers published guides and keeps their short versions
     const staticBlogRoutes = readdirSync(path.join(process.cwd(), 'app/blog'), { withFileTypes:true })
       .filter(entry => entry.isDirectory() && !entry.name.startsWith('[') && existsSync(path.join(process.cwd(), 'app/blog', entry.name, 'page.tsx')))
       .map(entry => `/blog/${entry.name}`);
-    expect(staticBlogRoutes.filter(route => !articles.some(article => article.sourcePath === route))).toEqual([]);
+    expect(staticBlogRoutes.filter(route => !draftGuides.some(draft => draft.href === route) && !articles.some(article => article.sourcePath === route))).toEqual([]);
     expect(guides.filter(guide => !articles.some(article => article.sourcePath === guide.sourcePath))).toEqual([]);
   }
   for (const article of articles) {
