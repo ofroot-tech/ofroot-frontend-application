@@ -1,5 +1,6 @@
 import { PIPEDREAM_NEWS, WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { ATHENE_INCIDENT_NEWS, SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
+import { CI_SIGNING_GUIDE, REDIS_DEVELOPMENT_NEWS } from '@/app/lib/security-editorial-20261217';
 import { ACQUIA_RECOVERY_NEWS, CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
 import { COLLEGE_BOARD_NEWS, SESSION_REVOCATION_GUIDE } from '@/app/lib/security-editorial-20261201';
 import { MYCOLORADO_NEWS, DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
@@ -18,13 +19,15 @@ import { CONFIGURED_COMMERCE_NEWS, BUILD_SYSTEM_RETIREMENT_GUIDE } from '@/app/l
 jest.mock('@/components/editorial/Reading.module.css', () => ({}));
 
 it.each([
-  { article: ATHENE_INCIDENT_NEWS, type: 'NewsArticle', related: SUPPORT_RECOVERY_GUIDE, parent: '/news' },
-  { article: SUPPORT_RECOVERY_GUIDE, type: 'BlogPosting', related: ATHENE_INCIDENT_NEWS, parent: '/blog' },
-])('keeps the recovery $type draft unpublished with matching sources and links', ({ article, type, related, parent }) => {
+  { article: ATHENE_INCIDENT_NEWS, type: 'NewsArticle', related: SUPPORT_RECOVERY_GUIDE, parent: '/news', prepared: '2026-12-15' },
+  { article: SUPPORT_RECOVERY_GUIDE, type: 'BlogPosting', related: ATHENE_INCIDENT_NEWS, parent: '/blog', prepared: '2026-12-15' },
+  { article: REDIS_DEVELOPMENT_NEWS, type: 'NewsArticle', related: CI_SIGNING_GUIDE, parent: '/news', prepared: '2026-12-17' },
+  { article: CI_SIGNING_GUIDE, type: 'BlogPosting', related: REDIS_DEVELOPMENT_NEWS, parent: '/blog', prepared: '2026-12-17' },
+])('keeps $article.slug unpublished as $type with matching sources and links', ({ article, type, related, parent, prepared }) => {
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ headline: article.title, url: `https://www.ofroot.technology${article.href}`, dateCreated: '2026-12-15', creativeWorkStatus: 'Draft', inLanguage: 'en-US', author: { name: 'OfRoot Technology' }, publisher: { name: 'OfRoot Technology' } });
+  expect(schema).toMatchObject({ headline: article.title, url: `https://www.ofroot.technology${article.href}`, dateCreated: prepared, creativeWorkStatus: 'Draft', inLanguage: 'en-US', author: { name: 'OfRoot Technology' }, publisher: { name: 'OfRoot Technology' } });
   for (const field of ['datePublished', 'dateModified', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
   expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
   expect(graphs.find(item => item['@type'] === 'BreadcrumbList').itemListElement.map((item: { item: string }) => item.item)).toEqual([`https://www.ofroot.technology${parent}`, `https://www.ofroot.technology${article.href}`]);

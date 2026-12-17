@@ -1,5 +1,6 @@
 import { CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
 import { SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
+import { CI_SIGNING_GUIDE } from '@/app/lib/security-editorial-20261217';
 import { WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from '@/app/lib/security-editorial-20261201';
 import { DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
@@ -34,7 +35,7 @@ test('every published recording matches its current transcript and verified asse
 
 test('the publishing list covers published guides and keeps their short versions current', () => {
   const articles = checkedPilot(manifest.articles);
-  const draftGuides = [SUPPORT_RECOVERY_GUIDE];
+  const draftGuides = [SUPPORT_RECOVERY_GUIDE, CI_SIGNING_GUIDE];
   for (const draft of draftGuides) {
     expect(draft.status).toBe('draft');
     expect(draft).not.toHaveProperty('publishedAt');
