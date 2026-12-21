@@ -8,6 +8,7 @@ import { SECURITY_SERVICE_PATH } from '@/app/lib/application-security-content'
 import { SECURITY_EDITORIAL_GUIDES, SECURITY_EDITORIAL_NEWS } from '@/app/lib/security-editorial'
 import { INBOUND_EMAIL_GUIDE, SIGNAL_NOVEMBER_26 } from '@/app/lib/signal-weekly-20261126'
 import { AI_REQUEST_BUDGET_GUIDE, SIGNAL_DECEMBER_10 } from '@/app/lib/signal-weekly-20261210'
+import { SIGNAL_DECEMBER_17 } from '@/app/lib/signal-weekly-20261217'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = CANONICAL_SITE_URL
@@ -47,7 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/pricing', lastModified: '2026-09-11' },
     { path: '/security', lastModified: '2026-11-18' },
     { path: '/insights', lastModified: '2026-09-09' },
-    { path: '/news', lastModified: SIGNAL_DECEMBER_10.publishedAt },
+    { path: '/news', lastModified: SIGNAL_DECEMBER_17.publishedAt },
+    { path: SIGNAL_DECEMBER_17.href, lastModified: SIGNAL_DECEMBER_17.publishedAt },
     { path: SIGNAL_DECEMBER_10.href, lastModified: SIGNAL_DECEMBER_10.publishedAt },
     { path: SIGNAL_NOVEMBER_26.href, lastModified: SIGNAL_NOVEMBER_26.publishedAt },
     { path: '/news/briefs', lastModified: '2026-11-26' },
@@ -57,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/news/methodology', lastModified: '2026-11-26' },
     { path: '/book', lastModified: '2026-10-14' },
     { path: '/demo/private-ai', lastModified: '2026-07-22' },
-    { path: '/blog', lastModified: AI_REQUEST_BUDGET_GUIDE.publishedAt },
+    { path: '/blog', lastModified: SIGNAL_DECEMBER_17.publishedAt },
     { path: AI_REQUEST_BUDGET_GUIDE.href, lastModified: AI_REQUEST_BUDGET_GUIDE.publishedAt },
     { path: INBOUND_EMAIL_GUIDE.href, lastModified: INBOUND_EMAIL_GUIDE.publishedAt },
     ...[...SECURITY_EDITORIAL_GUIDES, ...SECURITY_EDITORIAL_NEWS].map(article => ({ path: article.href, lastModified: article.modifiedAt ?? article.publishedAt })),
