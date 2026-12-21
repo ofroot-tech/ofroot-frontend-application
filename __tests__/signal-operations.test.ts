@@ -82,6 +82,18 @@ describe('Signal operational figures', () => {
     expect(result.delivery.active).toBeNull();
     expect(JSON.stringify(result)).not.toContain('sensitive connection string');
   });
+  it('distinguishes tracking that is unavailable from a tracked issue with no confirmed signups', async () => {
+    const query = jest.fn(async (sql: string) => {
+      if (sql.includes('AS ready')) return { rows: [{ ready: true }] };
+      if (sql.includes('to_regclass')) return { rows: [{}] };
+      return { rows: [{ issue_date: '2026-12-17', confirmed_count: 2 }] };
+    });
+    jest.mocked(getSubscriptionDatabase).mockReturnValue({ query } as unknown as ReturnType<typeof getSubscriptionDatabase>);
+    expect((await getSignalOperations()).issueSignups).toEqual({ '2026-12-17': 2 });
+    expect(query.mock.calls.some(([sql]) => sql.includes('SELECT issue_date, confirmed_count'))).toBe(true);
+    query.mockRejectedValue(new Error('temporary database failure'));
+    expect((await getSignalOperations()).issueSignups).toBeNull();
+  });
   it('reads aggregate columns only and calculates available budget from recorded attempts', async () => {
     const query = jest.fn(async (sql: string) => {
       if (sql.includes('to_regclass')) return { rows: [{ subscribers: true, issues: true, events: true, briefs: true }] };

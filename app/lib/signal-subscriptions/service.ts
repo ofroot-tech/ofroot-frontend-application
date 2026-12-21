@@ -1,15 +1,17 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { getSignalIssue } from '@/app/lib/signal-issues';
 import { assertSubscriptionConfiguration, escapeEmailHtml, nextSignalSend, SIGNAL_CONSENT_VERSION, SIGNAL_SITE_URL } from './config';
 import { sendSignalEmail, signalEmailFrame } from './email';
 import { consumeSubscriptionRate, ensureSubscriptionSchema, getSubscriptionDatabase, mapSubscriberRow, withSubscriptionTransaction } from './store';
 import { createSubscriptionToken, verifySubscriptionToken } from './tokens';
-import { SubscriptionError, type SignalPreferences, type SignalSubscriber, type SubscriberView } from './types';
+import { SubscriptionError, type SignalSubscriber, type SubscriberView } from './types';
 
 const topicSchema = z.enum(['ai', 'integrations', 'healthcare', 'policy', 'cybersecurity']);
 const preferencesSchema = z.object({ topics: z.array(topicSchema).min(1).max(5).refine(value => new Set(value).size === value.length), content: z.enum(['briefs', 'insights', 'both']), frequency: z.enum(['weekly', 'daily']) });
 const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
 const signupSchema = preferencesSchema.extend({ email: emailSchema, website: z.string().max(200).optional(), consent: z.literal(true) }).strict();
+const pendingPreferencesSchema = preferencesSchema.extend({ issueDate: z.unknown().optional() });
 const updateSchema = preferencesSchema.extend({ paused: z.boolean().optional() }).strict();
 const hashConfirmation = (value: string) => createHash('sha256').update(`signal-confirmation:${value}`).digest('hex');
 const view = (subscriber: SignalSubscriber): SubscriberView => ({ email: subscriber.email, status: subscriber.status, topics: subscriber.topics, content: subscriber.content, frequency: subscriber.frequency, nextSendAt: subscriber.nextSendAt });
@@ -21,7 +23,7 @@ function parseEmail(value: unknown): string {
 
 /** Signup can stage a preference change, but only the mailbox holder can apply
  * it. Active delivery settings remain unchanged while confirmation is pending. */
-export async function beginSubscription(input: unknown, ip: string): Promise<void> {
+export async function beginSubscription(input: unknown, ip: string, issueDate?: string | null): Promise<void> {
   if (input && typeof input === 'object' && typeof (input as Record<string, unknown>).website === 'string' && String((input as Record<string, unknown>).website).trim()) return;
   const parsed = signupSchema.safeParse(input);
   if (!parsed.success) throw new SubscriptionError('Enter a valid email, choose at least one topic, and confirm your subscription consent.', 400);
@@ -30,7 +32,7 @@ export async function beginSubscription(input: unknown, ip: string): Promise<voi
   if (!await consumeSubscriptionRate(email, ip)) return;
   const rawToken = randomBytes(32).toString('base64url');
   const confirmationHash = hashConfirmation(rawToken);
-  const pending = { topics, content, frequency } satisfies SignalPreferences;
+  const pending = { topics, content, frequency, issueDate: getSignalIssue(issueDate)?.date };
   const accepted = await withSubscriptionTransaction(async client => {
     const result = await client.query(`INSERT INTO ofroot_signal_subscribers
       (id,email,status,topics,content,frequency,pending_preferences,confirmation_hash,confirmation_expires_at)
@@ -58,14 +60,23 @@ export async function confirmSubscription(rawToken: string): Promise<{ preferenc
       WHERE confirmation_hash=$1 AND confirmation_expires_at>NOW() FOR UPDATE`, [hashConfirmation(rawToken)]);
     const row = result.rows[0];
     if (!row || row.status === 'suppressed') throw new SubscriptionError('This confirmation link is invalid or expired. Request a new confirmation.', 400);
-    const pending = preferencesSchema.safeParse(row.pending_preferences);
+    const pending = pendingPreferencesSchema.safeParse(row.pending_preferences);
     if (!pending.success) throw new SubscriptionError('This confirmation link is invalid or expired. Request a new confirmation.', 400);
     const nextSend = nextSignalSend(pending.data.frequency);
     const updated = await client.query(`UPDATE ofroot_signal_subscribers SET status='active',topics=$2::jsonb,content=$3,frequency=$4,
       confirmed_at=NOW(),next_send_at=$5,token_version=token_version+1,consent_version=$6,
       pending_preferences=NULL,confirmation_hash=NULL,confirmation_expires_at=NULL,updated_at=NOW()
       WHERE id=$1 RETURNING *`, [row.id, JSON.stringify(pending.data.topics), pending.data.content, pending.data.frequency, nextSend, SIGNAL_CONSENT_VERSION]);
-    return mapSubscriberRow(updated.rows[0]);
+    const confirmed = mapSubscriberRow(updated.rows[0]);
+    const issue = getSignalIssue(pending.data.issueDate);
+    // The locked subscriber row identifies a first confirmation. The count
+    // commits with that confirmation, and concurrent readers share one counter.
+    if (issue && row.confirmed_at === null) {
+      await client.query(`INSERT INTO public.ofroot_signal_issue_signups (issue_date, confirmed_count)
+        VALUES ($1, 1)
+        ON CONFLICT (issue_date) DO UPDATE SET confirmed_count = ofroot_signal_issue_signups.confirmed_count + 1`, [issue.date]);
+    }
+    return confirmed;
   });
   return { preferences: view(subscriber), managementToken: createSubscriptionToken(subscriber, 'manage') };
 }

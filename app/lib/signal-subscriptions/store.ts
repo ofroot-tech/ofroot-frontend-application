@@ -41,6 +41,9 @@ export async function ensureSubscriptionSchema(): Promise<void> {
           ON ofroot_signal_subscribers (next_send_at) WHERE status = 'active'`);
         await client.query(`CREATE UNIQUE INDEX IF NOT EXISTS ofroot_signal_subscribers_confirmation_idx
           ON ofroot_signal_subscribers (confirmation_hash) WHERE confirmation_hash IS NOT NULL`);
+        await client.query(`CREATE TABLE IF NOT EXISTS public.ofroot_signal_issue_signups (
+          issue_date TEXT PRIMARY KEY, confirmed_count INTEGER NOT NULL CHECK (confirmed_count > 0)
+        )`);
         await client.query(`CREATE TABLE IF NOT EXISTS ofroot_signal_subscription_limits (
           bucket TEXT PRIMARY KEY, window_start TIMESTAMPTZ NOT NULL,
           request_count INTEGER NOT NULL, last_request_at TIMESTAMPTZ NOT NULL
