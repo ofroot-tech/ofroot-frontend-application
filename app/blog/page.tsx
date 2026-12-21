@@ -6,7 +6,8 @@ import { AI_PROCESS_GUIDE } from '@/app/lib/ai-process-guide';
 import { insights } from '@/app/lib/insights-content';
 import { SECURITY_EDITORIAL_GUIDES } from '@/app/lib/security-editorial';
 import { INBOUND_EMAIL_GUIDE } from '@/app/lib/signal-weekly-20261126';
-import { AI_REQUEST_BUDGET_GUIDE, SIGNAL_DECEMBER_10 } from '@/app/lib/signal-weekly-20261210';
+import { AI_REQUEST_BUDGET_GUIDE } from '@/app/lib/signal-weekly-20261210';
+import { SIGNAL_DECEMBER_17 } from '@/app/lib/signal-weekly-20261217';
 import styles from '@/components/editorial/Reading.module.css';
 import SubscribeCTA from '@/app/news/subscriptions/SubscribeCTA';
 
@@ -30,7 +31,7 @@ export default async function BlogPage() {
     <section aria-labelledby="more-articles"><div className={styles.heading}><h2 id="more-articles">Explore our guides</h2><Link href="/news" className={styles.link}>What’s changing? Read Signal →</Link></div>
       {entries.map(entry=><article className={styles.row} key={entry.href}><span className={styles.date}>{entry.label}</span><div><h3><Link href={entry.href}>{entry.title}</Link></h3>{entry.description && <p>{entry.description}</p>}<Link className={styles.link} href={entry.href}>Read the article →</Link></div></article>)}
     </section>
-    <p className={styles.note}>Our <Link className={styles.link} href="/about/editorial-standards">editorial standards</Link> explain how we choose sources, review claims and use AI. Signal keeps the source in view; the blog gives an idea more room. <Link className={styles.link} href={SIGNAL_DECEMBER_10.href}>Read the December 10 issue →</Link></p>
+    <p className={styles.note}>Our <Link className={styles.link} href="/about/editorial-standards">editorial standards</Link> explain how we choose sources, review claims and use AI. Signal keeps the source in view; the blog gives an idea more room. <Link className={styles.link} href={SIGNAL_DECEMBER_17.href}>Read the December 17 issue →</Link></p>
     <SubscribeCTA content="both" heading="Follow what is useful to you." description="Choose the categories you care about, then get original articles and source-linked briefs in your inbox."/>
     <div className={styles.cta}><p>Have a workflow that keeps getting in the way?</p><Link href="/book?source=blog-index" className={styles.link}>Discuss your project →</Link></div>
   </div></main>;
