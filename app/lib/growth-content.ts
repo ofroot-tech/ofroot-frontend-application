@@ -95,6 +95,7 @@ export const growthPages: Record<string, GrowthPageContent> = {
       },
     ],
     related: [
+      { label: 'Website accessibility audits and redesign', href: '/services/website-accessibility-redesign' },
       { label: 'Generate Demand', href: '/solutions/generate-demand' },
       { label: 'Scan your website readiness', href: '/services/ai-audit' },
       { label: 'Read AI discoverability insights', href: '/insights' },
