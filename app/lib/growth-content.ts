@@ -125,6 +125,15 @@ export const growthPages: Record<string, GrowthPageContent> = {
         ],
       },
       {
+        title: 'When the tools work but the handoffs don’t',
+        body: 'Start with one recurring problem rather than replacing the whole system.',
+        items: [
+          { title: 'Requests get lost between teams', body: 'Route an intake or job to the right owner, attach the records they need, and make stalled handoffs visible.' },
+          { title: 'Reports disagree with the source', body: 'Compare imports against the source and surface discrepancies for review. Check that a retry won’t create duplicate records.' },
+          { title: 'A prototype works only in the demo', body: 'Review which integrations and data paths are real, which are simulated, and what must be tested before relying on it in production.' },
+        ],
+      },
+      {
         title: 'Designed to stay understandable',
         body: 'An automation is only reliable when operators can see its state, understand its rules, and recover from failure.',
         items: [
@@ -135,6 +144,7 @@ export const growthPages: Record<string, GrowthPageContent> = {
       },
     ],
     related: [
+      { label: 'Website accessibility and redesign', href: '/services/website-accessibility-redesign' },
       { label: 'Convert More Leads', href: '/solutions/convert-more-leads' },
       { label: 'AI Process Audit', href: '/ai-process' },
       { label: 'Find what to automate first', href: '/blog/find-expensive-manual-work-before-automating' },
