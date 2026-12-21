@@ -1,38 +1,38 @@
 import type { SecurityArticleDraft } from './application-security-content';
 
-const incidentSource = { label: 'Redis incident notice: December 16, 18:00 UTC signing update', href: 'https://redis.io/blog/security-incident-redis-development-systems-122026/' };
+const incidentSource = { label: 'Redis incident notice: December 17, 23:26 UTC release-review update', href: 'https://redis.io/blog/security-incident-redis-development-systems-122026/' };
 
 export const REDIS_DEVELOPMENT_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-12-17', sourcesCheckedAt: '2026-12-17',
+  kind: 'news', status: 'draft', preparedAt: '2026-12-17', sourcesCheckedAt: '2026-12-21',
   slug: 'redis-development-incident-package-signing-update',
   href: '/news/redis-development-incident-package-signing-update',
-  title: 'Redis replaces package-signing keys after development-system breach',
+  title: 'Redis completes release review after development-system breach',
   label: 'Signal / Development security update',
-  description: 'The December 16 notice confirms credential exposure. Package-key replacement and release verification have different scopes.',
-  summary: 'Redis says compromised GitHub tokens enabled malicious workflows on December 14, with credential exposure in internal repositories. It also confirms backup access affecting 26 entry-level databases obtained through third-party services. A later update replaces the Open Source package-signing key with separate APT and RPM keys.',
+  description: 'Redis says its software releases were unchanged. Users of packages.redis.io still need the replacement signing keys.',
+  summary: 'Redis’s December 17, 23:26 UTC update says its release review is complete: the attacker did not modify, replace or publish Redis software. This supersedes the earlier pending review of Terraform provider 2.21.0.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'confirmed', title: 'Keep the confirmed impact bounded',
-      paragraphs: ['The investigation traces initial access to a test-results service on December 13. Redis contacted the affected database owners; it does not extend that backup exposure to other tiers. The notice supplies no U.S.-specific victim count.'],
+      id: 'confirmed', title: 'The earlier data exposure remains confirmed',
+      paragraphs: ['Internal credential exposure and backup access affecting 26 entry-level databases remain confirmed. Redis contacted those database owners; the notice gives no U.S.-specific victim count.'],
       sourceIds: [1],
     },
     {
-      id: 'signing-update', title: 'Use the later signing update',
-      paragraphs: ['The December 16, 18:00 UTC update supersedes the earlier rotation-in-progress language. Redis re-signed APT metadata and RPM packages and moved signing to AWS KMS to keep private keys out of GitHub Actions. The linked package instructions identify the old key as compromised and revoked. Users of packages.redis.io should follow the current replacement-key steps and keep signature verification enabled.'],
+      id: 'release-review', title: 'What the completed review found',
+      paragraphs: ['Redis reports matching all 13 provider binaries rebuilt from tagged source to the published files. It also says the malicious public-module workflows never ran because GitHub approval was withheld.'],
+      sourceIds: [1],
+    },
+    {
+      id: 'signing-update', title: 'Replace the old package key before the next update',
+      paragraphs: ['Redis says users need no incident-driven rollback, pin or reinstall. Users of packages.redis.io must remove the old signing key and configure its replacement before installing or updating, keeping signature verification enabled. The linked instructions identify the old key as compromised and revoked. New releases remain paused while build pipelines are restored.'],
       sourceIds: [1, 2, 3],
-    },
-    {
-      id: 'release-review', title: 'Key replacement does not settle every release',
-      paragraphs: ['Redis reports no confirmed package or container tampering in the records reviewed. Verification of Terraform provider 2.21.0 against source and build records remains pending. It says official client libraries were unaffected.'],
-      sourceIds: [1],
     },
     {
       id: 'engineering-question', title: 'Check who can ask the signer to act',
       paragraphs: ['Our guide uses a harmless digest and two synthetic workload identities: an allowed release job and a build job without signing permission. Keeping a private key outside a job does not establish whether that job can request signatures. The example is a proposed check, not a test of Redis.'],
     },
   ],
-  sourceNote: 'Sources checked December 17. The later signing update and the remaining release-review limits both matter.',
+  sourceNote: 'Sources checked December 21. The December 17 release-review conclusion supersedes the pending findings in the original notice.',
   sources: [
     incidentSource,
     { label: 'Redis APT installation and signing-key instructions', href: 'https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/' },
@@ -41,7 +41,7 @@ export const REDIS_DEVELOPMENT_NEWS: SecurityArticleDraft = {
 };
 
 export const CI_SIGNING_GUIDE: SecurityArticleDraft = {
-  kind: 'guide', status: 'draft', preparedAt: '2026-12-17', sourcesCheckedAt: '2026-12-17',
+  kind: 'guide', status: 'draft', preparedAt: '2026-12-17', sourcesCheckedAt: '2026-12-21',
   slug: 'check-ci-signing-permissions', href: '/blog/check-ci-signing-permissions',
   title: 'A signing key is outside CI. Can a build job still use it?',
   label: 'Application security / Practical guide',
@@ -72,6 +72,11 @@ export const CI_SIGNING_GUIDE: SecurityArticleDraft = {
       id: 'identity', title: 'Check what identity the job actually receives',
       paragraphs: ['Naming two workflow jobs Release-R and Build-B does not separate their cloud permissions. If both receive the release role, the supposed build-only test is still using that role. Inspect the provider trust rules and the workflow that obtains credentials. Check whether Build-B can assume Release-R; a direct denial for Build-B does not cover calls it could make as the release identity.', 'GitHub OIDC can supply short-lived cloud access based on validated workflow claims. Review the actual repository, ref or environment rules used by the provider. Do not assume a job label or a short token lifetime prevents the job from being authorized to sign.'],
       sourceIds: [3],
+    },
+    {
+      id: 'consumer-trust', title: 'Record installer trust separately from signing access',
+      paragraphs: ['Redis reports testing supported Linux installs: packages verified with the replacement keys and were refused with the old key. That is evidence about package consumers. It does not answer whether Build-B can request a new signature.', 'Keep separate results in your review: the installer accepts the intended key and rejects the retired one; the build identity is denied signing access; and the authorized release identity can sign. A passing installer check cannot fill an untested signing-permission result. Use the package manager’s current instructions and retain signature verification.'],
+      sourceIds: [1],
     },
     {
       id: 'limits', title: 'A valid signature still needs a trusted release process',
