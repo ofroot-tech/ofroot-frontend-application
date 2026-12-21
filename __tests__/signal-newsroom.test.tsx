@@ -13,6 +13,8 @@ jest.mock('@/app/news/SignalHeader', () => ({ __esModule: true, default: () => <
 jest.mock('@/app/news/subscriptions/SubscribeCTA', () => ({ __esModule: true, default: () => <a href="/news/subscribe">Subscribe</a> }));
 jest.mock('@/components/editorial/SecurityNewsSpotlight', () => ({ __esModule: true, default: () => <section>Application security briefing</section> }));
 
+const latestIssue = { href: '/news/issue/2026-12-17', dateLabel: 'December 17, 2026' };
+
 const snapshot: NewsSnapshot = {
   articles: [
     { id: 'a'.repeat(20), title: 'Source A reports CVE-2026-12345', url: 'https://a.example/item', sourceId: 'a', category: 'cybersecurity', kind: 'reporting', publishedAt: '2026-10-29T12:00:00Z' },
@@ -27,7 +29,7 @@ let root: Root;
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
-  act(() => root.render(<Newsroom initialSnapshot={snapshot} />));
+  act(() => root.render(<Newsroom initialSnapshot={snapshot} latestIssue={latestIssue} />));
 });
 afterEach(() => { act(() => root.unmount()); host.remove(); localStorage.clear(); });
 
@@ -59,7 +61,7 @@ test('only checked summaries appear in the feed and survive a news refresh', asy
   jest.useFakeTimers();
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ ...prepared, checkedAt: '2026-10-29T13:01:00Z' }) });
   try {
-    act(() => root.render(<Newsroom key="prepared" initialSnapshot={prepared} />));
+    act(() => root.render(<Newsroom key="prepared" initialSnapshot={prepared} latestIssue={latestIssue} />));
     const stream = () => host.querySelector('section[aria-labelledby="stream-title"]')!;
     expect(stream().textContent).toContain(summary.text);
     await act(async () => { jest.advanceTimersByTime(60_000); });

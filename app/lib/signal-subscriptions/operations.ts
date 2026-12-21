@@ -1,4 +1,5 @@
 import { getNewsSnapshot } from '@/app/lib/news';
+import { signalIssues } from '@/app/lib/signal-issues';
 import type { NewsSnapshot } from '@/app/lib/news/types';
 import { supportsBrief } from '@/app/lib/signal-briefs/evidence';
 import { briefFingerprint } from '@/app/lib/signal-briefs/compose';
@@ -9,6 +10,7 @@ export type SignalOperations = {
   news: { status: string; checkedAt: string; lastSuccessfulAt: string | null; articles: number; feeds: { id: string; name: string; status: string; checkedAt: string | null; lastSuccessfulAt: string | null }[] };
   delivery: { available: boolean; active: number | null; due: number | null; accepted7d: number | null; empty7d: number | null; uncertain: number | null; preparingExpired: number | null; sendingExpired: number | null; attemptsToday: number | null; remainingToday: number | null; suppressed7d: number | null; message?: string };
   briefs: { available: boolean; ready: number; unsupported: number; unavailable: number; unchecked: number; review: { id: string; title: string; reason: string }[] };
+  issueSignups: Record<string, number> | null;
   limits: { batch: number; daily: number; transactionalDaily: number };
   configured: { database: boolean; provider: boolean; signing: boolean; webhook: boolean; postalAddress: boolean };
 };
@@ -34,6 +36,20 @@ export function summarizeBriefCoverage(snapshot: NewsSnapshot, cached: { article
   return result;
 }
 
+async function readIssueSignups(db: ReturnType<typeof getSubscriptionDatabase>): Promise<SignalOperations['issueSignups']> {
+  try {
+    const schema = await db.query("SELECT to_regclass('public.ofroot_signal_issue_signups') IS NOT NULL AS ready");
+    if (!schema.rows[0]?.ready) return null;
+    const { rows } = await db.query<{ issue_date: string; confirmed_count: number }>(
+      'SELECT issue_date, confirmed_count FROM public.ofroot_signal_issue_signups WHERE issue_date = ANY($1::text[])',
+      [signalIssues.map(issue => issue.date)],
+    );
+    return Object.fromEntries(rows.map(row => [row.issue_date, row.confirmed_count]));
+  } catch {
+    return null;
+  }
+}
+
 export async function getSignalOperations(): Promise<SignalOperations> {
   const snapshot = await getNewsSnapshot();
   const now = new Date();
@@ -44,11 +60,14 @@ export async function getSignalOperations(): Promise<SignalOperations> {
     news: { status: snapshot.status, checkedAt: snapshot.checkedAt, lastSuccessfulAt: snapshot.lastSuccessfulAt, articles: snapshot.articles.length,
       feeds: snapshot.sources.filter(source => source.enabled).map(source => { const health = snapshot.sourceHealth.find(item => item.sourceId === source.id); return { id: source.id, name: source.name, status: health?.status || 'pending', checkedAt: health?.checkedAt || null, lastSuccessfulAt: health?.lastSuccessfulAt || null }; }) },
     delivery: { available: false, active: null, due: null, accepted7d: null, empty7d: null, uncertain: null, preparingExpired: null, sendingExpired: null, attemptsToday: null, remainingToday: null, suppressed7d: null },
-    briefs: { ...summarizeBriefCoverage(snapshot), available: false }, limits,
+    briefs: { ...summarizeBriefCoverage(snapshot), available: false },
+    issueSignups: null,
+    limits,
     configured: { database: !!(process.env.NEWS_DATABASE_URL || process.env.DATABASE_URL || process.env.DIRECT_URL || process.env.POSTGRES_URL), provider: !!process.env.RESEND_API_KEY, signing: secret.length >= 24, webhook: !!process.env.RESEND_WEBHOOK_SECRET?.startsWith('whsec_'), postalAddress: !!process.env.SIGNAL_POSTAL_ADDRESS?.trim() },
   };
   try {
     const db = getSubscriptionDatabase();
+    const issueSignups = readIssueSignups(db);
     // Read only existing schemas. Opening an operations screen does not create
     // subscriber records, bootstrap tables, or trigger an email job.
     const tables = (await db.query(`SELECT to_regclass('public.ofroot_signal_subscribers') IS NOT NULL AS subscribers,
@@ -56,6 +75,7 @@ export async function getSignalOperations(): Promise<SignalOperations> {
       to_regclass('public.ofroot_signal_email_events') IS NOT NULL AS events,
       to_regclass('public.ofroot_signal_briefs') IS NOT NULL AS briefs`)).rows[0];
     const count = (value: unknown) => Number.isFinite(Number(value)) ? Number(value) : 0;
+    result.issueSignups = await issueSignups;
     if (tables?.briefs) {
       const cached = await db.query("SELECT article_id,fingerprint,brief->>'status' AS status,expires_at>NOW() AS current FROM ofroot_signal_briefs WHERE article_id=ANY($1::text[])", [snapshot.articles.map(article => article.id)]);
       result.briefs = summarizeBriefCoverage(snapshot, cached.rows);

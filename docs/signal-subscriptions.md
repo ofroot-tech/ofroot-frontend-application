@@ -8,6 +8,10 @@ Signup and preferences show an illustrative digest layout that responds to topic
 
 Owners and explicitly configured `ADMIN_EMAILS` can open `/dashboard/owner/signal`; the corresponding `/api/admin/signal` endpoint uses the same server-resolved session and allowlist. The desk shows aggregate source health, current-index brief evidence gaps, due-reader counts, provider acceptance, unresolved attempts, and existing sending budgets. No mailbox addresses, subscriber IDs, signing tokens, provider IDs, or secret values are returned. Both routes are private/noindex, and the API uses `private, no-store`. Delivery metrics only read existing tables; the desk performs no email actions. The existing news snapshot service may refresh a stale index as it does on public news pages. Missing metrics are shown as unavailable rather than assumed zero. A provider-accepted issue does not prove inbox delivery, and a source-reference gap does not claim independent editorial review.
 
+Issue performance in the owner desk links each issue to its exact production page in Vercel Analytics. The signup count includes first email confirmations from that issue’s subscribe link after tracking began. The existing subscription schema setup creates the aggregate table, and the confirmation transaction updates it without retaining a subscriber ID in the aggregate. Older confirmations have no issue attribution.
+
+Register a newly published issue in `app/lib/signal-issues.ts`, newest first. The shared issue page adds the subscribe link, and the owner desk includes the issue automatically.
+
 ## Configuration
 
 The app uses the existing Neon Postgres connection (`NEWS_DATABASE_URL`, with `DATABASE_URL`, `DIRECT_URL`, or `POSTGRES_URL` fallback) and Resend sender (`RESEND_API_KEY`, `RESEND_FROM`, `RESEND_FROM_NAME`). `SIGNAL_EMAIL_FROM` can override the formatted sender for this feature. Keep credentials in Vercel Secret variables.

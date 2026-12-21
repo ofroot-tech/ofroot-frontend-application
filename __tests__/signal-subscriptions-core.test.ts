@@ -109,6 +109,32 @@ describe('confirmation and consent', () => {
     query.mockResolvedValueOnce({ rows: [] });
     await expect(confirmSubscription('x'.repeat(43))).rejects.toMatchObject({ status: 400 });
   });
+  it.each([['2026-12-10', '2026-12-10'], ['2026-12-99', undefined], [null, undefined]])(
+    'keeps only published issue attribution in the pending choices for %s', async (issue, expected) => {
+      query.mockResolvedValue({ rows: [{ id: subscriber.id }], rowCount: 1 });
+      await beginSubscription(signup, '203.0.113.12', issue);
+      expect(JSON.parse(query.mock.calls[0][1][5]).issueDate).toBe(expected);
+      expect(query).toHaveBeenCalledTimes(1);
+    },
+  );
+  it.each([
+    ['2026-12-10', null, true],
+    ['2026-12-10', subscriber.confirmedAt, false],
+    ['2026-12-99', null, false],
+    [undefined, null, false],
+  ])('counts issue %s on first confirmation only', async (issueDate, confirmedAt, shouldCount) => {
+    query.mockResolvedValueOnce({ rows: [row({
+      status: confirmedAt ? 'unsubscribed' : 'pending',
+      confirmed_at: confirmedAt,
+      pending_preferences: { topics: ['ai'], content: 'both', frequency: 'weekly', issueDate },
+    })] }).mockResolvedValueOnce({ rows: [row()] });
+    await confirmSubscription('x'.repeat(43));
+    expect(query).toHaveBeenCalledTimes(shouldCount ? 3 : 2);
+    if (shouldCount) {
+      expect(query.mock.calls[2][0]).toContain('ON CONFLICT (issue_date) DO UPDATE');
+      expect(query.mock.calls[2][1]).toEqual([issueDate]);
+    }
+  });
   it('never reactivates a complaint/bounce suppression through confirmation', async () => {
     query.mockResolvedValue({ rows: [row({ status: 'suppressed', pending_preferences: { topics: ['ai'], content: 'both', frequency: 'weekly' } })] });
     await expect(confirmSubscription('x'.repeat(43))).rejects.toMatchObject({ status: 400 });

@@ -92,7 +92,9 @@ export default function SubscriptionClient({ mode }: { mode: Mode }) {
     event.preventDefault(); if (!validateChoices()) return;
     if (!consent) { setError('Confirm that you want Signal emails before subscribing.'); return; }
     await run(async () => {
-      const result = await callSubscription('', { email, topics: selectedTopics, content, frequency, consent, website });
+      const issue = new URLSearchParams(window.location.search).get('issue');
+      const query = issue && issue.length === 10 ? `?${new URLSearchParams({ issue })}` : '';
+      const result = await callSubscription(query, { email, topics: selectedTopics, content, frequency, consent, website });
       setMessage(result.message || 'Check your inbox for your confirmation link.'); setCompleted(true);
     });
   }
