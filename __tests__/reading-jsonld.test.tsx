@@ -2,6 +2,7 @@ import { PIPEDREAM_NEWS, WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-e
 import { ATHENE_INCIDENT_NEWS, SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
 import { CI_SIGNING_GUIDE, REDIS_DEVELOPMENT_NEWS } from '@/app/lib/security-editorial-20261217';
 import { PORTAL_EXPORT_GUIDE, VOYA_PORTAL_NEWS } from '@/app/lib/security-editorial-20261221';
+import { AGENT_SKILLS_NEWS, SKILL_EXECUTION_GUIDE } from '@/app/lib/security-editorial-20261222';
 import { ACQUIA_RECOVERY_NEWS, CREDENTIAL_REPLACEMENT_GUIDE } from '@/app/lib/security-editorial-20261130';
 import { COLLEGE_BOARD_NEWS, SESSION_REVOCATION_GUIDE } from '@/app/lib/security-editorial-20261201';
 import { MYCOLORADO_NEWS, DOCUMENT_ACCESS_GUIDE } from '@/app/lib/security-editorial-20261127';
@@ -26,6 +27,8 @@ it.each([
   { article: CI_SIGNING_GUIDE, type: 'BlogPosting', related: REDIS_DEVELOPMENT_NEWS, parent: '/blog', prepared: '2026-12-17' },
   { article: VOYA_PORTAL_NEWS, type: 'NewsArticle', related: PORTAL_EXPORT_GUIDE, parent: '/news', prepared: '2026-12-21' },
   { article: PORTAL_EXPORT_GUIDE, type: 'BlogPosting', related: VOYA_PORTAL_NEWS, parent: '/blog', prepared: '2026-12-21' },
+  { article: AGENT_SKILLS_NEWS, type: 'NewsArticle', related: SKILL_EXECUTION_GUIDE, parent: '/news', prepared: '2026-12-22' },
+  { article: SKILL_EXECUTION_GUIDE, type: 'BlogPosting', related: AGENT_SKILLS_NEWS, parent: '/blog', prepared: '2026-12-22' },
 ])('keeps $article.slug unpublished as $type with matching sources and links', ({ article, type, related, parent, prepared }) => {
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
