@@ -26,6 +26,8 @@ const groups: NavigationGroup[] = [
       { label: 'Integrations & Tools', href: '/services/automation-systems' },
       { label: 'AI & Deployment', href: '/services/private-company-ai' },
       { label: 'Application Security', href: '/services/application-security' },
+      { label: 'Software Rescue', href: '/services/application-modernization' },
+      { label: 'Website Accessibility & Redesign', href: '/services/website-accessibility-redesign' },
     ],
   },
   {

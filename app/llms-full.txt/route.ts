@@ -23,6 +23,16 @@ export function GET() {
 
 OfRoot provides marketing websites and growth; integrations and internal tools; AI systems and deployment; and application security reviews, specialist-led penetration testing and remediation. Its founder brings 11 years in technology. Home-service companies are one audience alongside founders, service businesses, and operational teams.
 
+## Software rescue and application modernization
+OfRoot can review inherited or unfinished software, unstable integrations, and AI prototypes that are not ready for production. Start with an agreed application and workflow, inventory ownership and dependencies, identify release blockers, define acceptance checks, and scope repair separately. No guarantee that one review establishes the security or readiness of every feature.
+
+Canonical service: ${SITE_URL}/services/application-modernization
+
+## Website accessibility and redesign
+Audit, repair, or rebuild an existing public-facing website with scoped accessibility checks and maintainable handoff. Assess representative pages and tasks rather than claiming the audit certifies the entire site.
+
+Canonical service: ${SITE_URL}/services/website-accessibility-redesign
+
 ## Application security and penetration testing
 OfRoot scopes code, architecture, access-control and dependency reviews for web applications and APIs. Formal penetration tests are coordinated with client-approved security specialists. Tester suitability, availability, confidentiality, data access and written authorization are agreed before commitment. Engineering remediation and retesting can be included in the scope. No certification or guarantee of finding every vulnerability is implied.
 

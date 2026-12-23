@@ -115,6 +115,37 @@ Build or improve your website so people understand your offer, trust your busine
 
 ${link({ label: 'Discuss your website', href: '/services/ai-discoverability' }, '/')}
 
+### Get beyond the unfinished demo.
+
+Take over inherited code, fix unstable integrations, and work toward a release your team can review and maintain.
+
+${link({ label: 'Explore software rescue and application modernization', href: '/services/application-modernization' }, '/')}
+
+### Find and fix security gaps.
+
+Scope a review or specialist penetration test, and get help fixing reported issues.
+
+${link({ label: 'Explore application security and penetration testing', href: '/services/application-security' }, '/')}
+
+### For nonprofits and local governments
+
+${link({ label: 'Website accessibility and redesign', href: '/services/website-accessibility-redesign' }, '/')}
+
+Review current barriers, repair priority tasks, or plan a redesign with a CMS your staff can maintain.
+
+### For home-service companies
+
+${link({ label: 'Home-services automation', href: '/solutions/home-services-automation' }, '/')}
+
+Find where new inquiries and jobs get stuck between the tools you already use.
+
+## See our work in practice
+
+These are owned public examples and a fictional demo, not customer results.
+
+- ${link({ label: 'OfRoot Health public example', href: 'https://ofroot.health/' }, '/')}: The public site shows an example of presenting health information and visit preparation in plain language. The sample is illustrative, not a patient record or a clinical result.
+- ${link({ label: 'Company knowledge assistant fictional demo', href: '/demo/private-ai' }, '/')}: Try a guided interface with fictional data, example answers, source citations and workspace boundaries. It is a simulation, not a live AI or a customer system.
+
 ## Small changes. A clearer way to work.
 
 Illustrative project scopes. A few examples of work we can scope around your business. Each starts with a real task and a result we can check.
@@ -145,7 +176,7 @@ Work directly with Dimitri, a full-stack developer and solutions architect with 
 2. Build: Review the work
 3. Validate: Launch & hand off
 
-${link({ label: 'Explore a home-services workflow', href: '/solutions/home-services-automation' }, '/')}
+${link({ label: 'Explore capability examples', href: '/results' }, '/')}
 
 ## Stay informed. Find something useful.
 

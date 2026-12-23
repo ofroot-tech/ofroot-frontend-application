@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSalesInquiryRecord } from '@/app/lib/supabase-store';
+import { createSalesInquiryRecord, updateSalesInquiryNotifications, type SalesInquiryNotificationAttempt, type SalesInquiryNotifications } from '@/app/lib/supabase-store';
 import { z } from 'zod';
 import { HOUSTON_AC_FIELD_LIMITS as limits, HOUSTON_AC_OFFER as offer, HOUSTON_AC_ROLES as roles } from '@/app/lib/houston-rental-ac';
 
@@ -14,12 +14,38 @@ const houstonReview = z.object({
 
 
 const TO_EMAIL = process.env.CONTACT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'communications@ofroot.technology';
-const RESEND_KEY = process.env.RESEND_API_KEY;
 const FROM_EMAIL = process.env.RESEND_FROM || 'no-reply@ofroot.technology';
 const FROM_NAME = process.env.RESEND_FROM_NAME || 'OfRoot';
 
-// Minimal server-side handler for sales inquiries.
-// In production, forward this to your backend CRM or send an email.
+type EmailRequest = {
+  from: string;
+  to: string[];
+  subject: string;
+  text: string;
+};
+
+async function requestEmail(key: string, email: EmailRequest): Promise<SalesInquiryNotificationAttempt> {
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${key}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(email),
+      signal: AbortSignal.timeout(6_000),
+    });
+    // HTTP success means provider acceptance, not delivery to an inbox.
+    if (response.ok) return { status: 'accepted' };
+    return { status: 'failed', httpStatus: response.status };
+  } catch {
+    // A timeout or lost connection may occur after acceptance; never imply
+    // the email definitively failed or retry it automatically.
+    return { status: 'unconfirmed' };
+  }
+}
+
+// Capture the inquiry before attempting optional email notifications.
 export async function POST(req: Request) {
   try {
     let body = await req.json().catch(() => ({}));
@@ -69,7 +95,9 @@ export async function POST(req: Request) {
     }
 
     const capturedAt = new Date().toISOString();
-    await createSalesInquiryRecord({
+    const resendKey = process.env.RESEND_API_KEY?.trim();
+    const initialStatus = resendKey ? 'pending' : 'unconfigured';
+    const record = await createSalesInquiryRecord({
       name: String(name),
       email: String(email),
       business_name: String(businessName || '').trim() || null,
@@ -78,6 +106,12 @@ export async function POST(req: Request) {
       payload: {
         message: String(message || ''),
         form: payload && typeof payload === 'object' ? payload : {},
+        notifications: {
+          status: 'provider_tracking',
+          founder: { status: initialStatus },
+          acknowledgement: { status: initialStatus },
+          updatedAt: capturedAt,
+        },
         pipeline: {
           stage: 'new',
           nextAction: 'Review inquiry and reply by email',
@@ -87,30 +121,18 @@ export async function POST(req: Request) {
       },
     });
 
-    // Optionally forward via Resend if configured
-    if (RESEND_KEY) {
+    // This row is already durable. Neither notification failure nor a
+    // notification-status write failure should make a visitor resubmit it.
+    if (resendKey) {
       try {
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${RESEND_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
+        const [founder, acknowledgement] = await Promise.all([
+          requestEmail(resendKey, {
             from: `${FROM_NAME} <${FROM_EMAIL}>`,
             to: [TO_EMAIL],
             subject: isHoustonReview ? 'New Houston rental maintenance pilot request' : 'New sales inquiry',
-            text: `Name: ${name}\nEmail: ${email}\nMessage: ${message || '-'}\nTime: ${new Date().toISOString()}`,
+            text: `Name: ${name}\nEmail: ${email}\nMessage: ${message || '-'}\nTime: ${capturedAt}`,
           }),
-        });
-
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${RESEND_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
+          requestEmail(resendKey, {
             from: `${FROM_NAME} <${FROM_EMAIL}>`,
             to: [String(email)],
             subject: isHoustonReview ? 'We received your Houston rental maintenance pilot request' : 'We received your workflow audit request',
@@ -128,10 +150,36 @@ export async function POST(req: Request) {
               '— OfRoot Technology',
             ].join('\n'),
           }),
-        });
-      } catch (e) {
-        console.warn('Failed to send sales email via Resend:', (e as any)?.message || e);
+        ]);
+        const notifications: SalesInquiryNotifications = {
+          status: 'provider_tracking',
+          founder,
+          acknowledgement,
+          updatedAt: new Date().toISOString(),
+        };
+
+        if (founder.status !== 'accepted' || acknowledgement.status !== 'accepted') {
+          console.warn('sales_inquiry_notification_unconfirmed', {
+            inquiryId: record.id, founder, acknowledgement,
+          });
+        }
+        try {
+          const saved = await updateSalesInquiryNotifications(record.id, notifications);
+          if (!saved) throw new Error('Notification metadata was not saved');
+        } catch {
+          // The row remains pending. Preserve safe outcome metadata in the
+          // warning for the owner to reconcile without sending duplicates.
+          console.warn('sales_inquiry_notification_status_write_failed', {
+            inquiryId: record.id, founder, acknowledgement,
+          });
+        }
+      } catch {
+        // Do not log provider responses, recipient addresses, request bodies,
+        // database exceptions or credentials. A pending row remains visible.
+        console.warn('sales_inquiry_notification_attempt_error', { inquiryId: record.id });
       }
+    } else {
+      console.warn('sales_inquiry_notifications_not_configured', { inquiryId: record.id });
     }
 
     return NextResponse.json({ ok: true });

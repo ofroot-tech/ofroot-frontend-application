@@ -100,6 +100,17 @@ export type SalesInquiryRecord = {
   created_at: string;
 };
 
+export type SalesInquiryNotificationAttempt =
+  | { status: 'pending' | 'unconfigured' | 'accepted' | 'unconfirmed' }
+  | { status: 'failed'; httpStatus: number };
+
+export type SalesInquiryNotifications = {
+  status: 'provider_tracking';
+  founder: SalesInquiryNotificationAttempt;
+  acknowledgement: SalesInquiryNotificationAttempt;
+  updatedAt: string;
+};
+
 export type SalesInquiryPipelineUpdate = {
   stage: 'new' | 'contacted' | 'discovery' | 'audit_proposed' | 'audit_won' | 'build_won' | 'retainer_won' | 'lost';
   next_action?: string | null;
@@ -1210,6 +1221,23 @@ export async function createSalesInquiryRecord(input: {
   );
 
   return mapSalesInquiry(result.rows[0]);
+}
+
+// Update only notification metadata. An owner may already be updating the
+// pipeline for this row; preserve that JSONB object and every original field.
+export async function updateSalesInquiryNotifications(id: number, notifications: SalesInquiryNotifications): Promise<boolean> {
+  await ensureSchema();
+  const pool = getPool();
+  const result = await pool.query(
+    `
+      UPDATE ofroot_sales_inquiries
+      SET payload = COALESCE(payload, '{}'::jsonb) || jsonb_build_object('notifications', $2::jsonb)
+      WHERE id = $1
+    `,
+    [id, JSON.stringify(notifications)]
+  );
+
+  return result.rowCount === 1;
 }
 
 export async function listRecentSalesInquiries(params?: { limit?: number }): Promise<SalesInquiryRecord[]> {

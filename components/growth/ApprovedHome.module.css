@@ -67,3 +67,14 @@
 @media(max-width:760px){.heroTiles .featureTile:first-child::before{border-right:1px solid var(--line)}}
 @media(max-width:760px){.heroCta{margin-top:27px;width:100%;min-width:0;max-width:100%}}
 @media(prefers-reduced-motion:reduce){:is(.heroTiles,.heroCta)[data-entry] .barPlane::before{animation:none;transform:scaleX(1);transition:none}:is(.heroTiles,.heroCta)[data-entry] :is(.barArrow,.tileKicker,.barHeading,.tileSub){animation:none;opacity:1}}
+
+/* Buyer-specific paths and inspectable examples use the existing home palette. */
+.buyerPaths{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.buyerCard{display:flex;min-width:0;flex-direction:column;align-items:flex-start;padding:clamp(22px,3.2vw,42px);border:1px solid var(--line);background:#211c2c}
+.buyerCard .sectionLabel{font-size:10px;margin-bottom:14px!important}
+.buyerCard h3{font-size:clamp(22px,2.5vw,31px);font-weight:520;line-height:1.2;letter-spacing:-.035em;max-width:510px}
+.buyerCard h3+p{max-width:480px;margin-top:15px;line-height:1.7;font-size:14px;color:#c0b5cc}
+.buyerCard .buyerLink{margin-top:auto;padding-top:17px;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#dfc7f1;line-height:1.5;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.buyerLink .arrow{width:18px;height:18px}
+.publicExamples{padding-block:70px;border-top:1px solid var(--line);background:#191622}
+@media(max-width:760px){.buyerPaths{grid-template-columns:1fr;gap:12px;margin-top:26px}.buyerCard h3+p{font-size:13px}.publicExamples{padding-block:54px}}
