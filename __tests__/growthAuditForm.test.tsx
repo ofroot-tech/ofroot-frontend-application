@@ -100,6 +100,26 @@ describe('project inquiry form (all requests mocked)', () => {
     expect(events.every(event => event.meta?.focus === 'home-services-automation')).toBe(true);
   });
 
+  it('carries the software-rescue request source and focus to the mocked intake', async () => {
+    act(() => root.unmount());
+    window.history.replaceState({}, '', '/book?focus=software-rescue&source=application-modernization&utm_source=qa');
+    root = createRoot(container);
+    await act(async () => root.render(<GrowthAuditForm />));
+    expect(container.textContent).toContain('Tell us what is unfinished or unreliable.');
+    expect(container.querySelector<HTMLSelectElement>('[name="growthBottleneck"]')!.value).toBe('Software rescue');
+    expect(container.querySelectorAll('[required]')).toHaveLength(4);
+    act(() => container.querySelector('input')!.dispatchEvent(new FocusEvent('focusin', { bubbles: true })));
+    fill();
+    container.querySelector<HTMLSelectElement>('[name="growthBottleneck"]')!.value = 'Software rescue';
+    fetchMock.mockResolvedValueOnce({ ok: true });
+    await submit();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.message).toContain('Software Rescue Review:');
+    expect(body.payload).toMatchObject({ focus: 'software-rescue', ctaSource: 'application-modernization', growthBottleneck: 'Software rescue', utm: { source: 'qa' } });
+    expect(container.querySelector('[role="status"]')?.textContent).toContain('software-review request is in');
+    expect(jest.mocked(track).mock.calls.map(([event]) => event.label)).toEqual(['software_rescue_review', 'software_rescue_review']);
+  });
+
   it('disables the submit button while a request is pending', async () => {
     fill();
     let complete!: (value: { ok: boolean }) => void;

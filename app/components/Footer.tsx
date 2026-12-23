@@ -8,7 +8,7 @@ import styles from './PublicChrome.module.css';
 import Link from 'next/link';
 
 const columns = [
-  { title: 'Services', links: [['Websites & Growth', '/services/ai-discoverability'], ['Integrations & Tools', '/services/automation-systems'], ['AI & Deployment', '/services/private-company-ai'], ['Application Security', '/services/application-security']] },
+  { title: 'Services', links: [['Websites & Growth', '/services/ai-discoverability'], ['Integrations & Tools', '/services/automation-systems'], ['AI & Deployment', '/services/private-company-ai'], ['Application Security', '/services/application-security'], ['Software Rescue', '/services/application-modernization'], ['Website Accessibility & Redesign', '/services/website-accessibility-redesign']] },
   { title: 'Solutions', links: [['Generate Demand', '/solutions/generate-demand'], ['Convert More Leads', '/solutions/convert-more-leads'], ['Unlock Company Knowledge', '/solutions/unlock-company-knowledge']] },
   { title: 'Company', links: [['Website Readiness Scanner', '/services/ai-audit'], ['Business AI Assessment', '/ai-agent-readiness-assessment'], ['Capabilities', '/results'], ['News', '/news'], ['Insights', '/insights'], ['Editorial Standards', '/about/editorial-standards'], ['Discuss your project', '/book'], ['Pricing', '/pricing'], ['Security', '/security']] },
 ];
@@ -21,7 +21,7 @@ export default function Footer() {
       <div className={styles.footerShell}>
         <div className={styles.footerIdentity}><SiteBrand compact /><span className={styles.copyright}>© {new Date().getFullYear()} OfRoot</span></div>
         <span className={styles.footerLine}>Software, automation &amp; practical AI.</span>
-        <div className={styles.footerLinks}><Link href="/book?source=footer">Discuss your project</Link><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></div>
+        <div className={styles.footerLinks}><Link href="/book?source=footer">Discuss your project</Link><a href="mailto:communications@ofroot.technology">communications@ofroot.technology</a><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></div>
       </div>
       <div className={styles.footerSignal}><SignalSurface placement="footer" /></div>
     </HeroShimmer>

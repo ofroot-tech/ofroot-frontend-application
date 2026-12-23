@@ -4,6 +4,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { CANONICAL_SITE_URL } from '@/app/config/site';
 import { AI_PROCESS_GUIDE } from '@/app/lib/ai-process-guide';
 import { insights } from '@/app/lib/insights-content';
+import { firstBuyerInsights } from '@/app/lib/buyer-insights';
 import { SECURITY_EDITORIAL_GUIDES } from '@/app/lib/security-editorial';
 import { INBOUND_EMAIL_GUIDE } from '@/app/lib/signal-weekly-20261126';
 import { AI_REQUEST_BUDGET_GUIDE } from '@/app/lib/signal-weekly-20261210';
@@ -23,7 +24,9 @@ export default async function BlogPage() {
   // Codex publishes the current guides in source; reading does not depend on
   // a separate legacy editor or an unconfigured article API.
   const latestIssue = signalIssues[0];
-  const entries = [{ ...AI_REQUEST_BUDGET_GUIDE, label: 'Workflow automation' }, { ...INBOUND_EMAIL_GUIDE, label: 'Workflow automation' }, ...SECURITY_EDITORIAL_GUIDES.map(article => ({ title: article.title, description: article.description, href: article.href, label: 'Application security' })), ...insights.map(insight => ({ title:insight.title, description:insight.description, href:`/insights/${insight.slug}`, label:insight.category }))];
+  const buyerSlugs = new Set(firstBuyerInsights.map(insight => insight.slug));
+  const toEntry = (insight: (typeof insights)[number]) => ({ title: insight.title, description: insight.description, href: `/insights/${insight.slug}`, label: insight.category });
+  const entries = [...firstBuyerInsights.map(toEntry), { ...AI_REQUEST_BUDGET_GUIDE, label: 'Workflow automation' }, { ...INBOUND_EMAIL_GUIDE, label: 'Workflow automation' }, ...SECURITY_EDITORIAL_GUIDES.map(article => ({ title: article.title, description: article.description, href: article.href, label: 'Application security' })), ...insights.filter(insight => !buyerSlugs.has(insight.slug)).map(toEntry)];
   const schema = { '@context':'https://schema.org', '@type':'CollectionPage', name:title, description, url:`${CANONICAL_SITE_URL}/blog`, mainEntity:{ '@type':'ItemList', itemListElement:[{title:AI_PROCESS_GUIDE.title,href:AI_PROCESS_GUIDE.href},...entries].map((entry,index)=>({ '@type':'ListItem', position:index+1, name:entry.title, url:`${CANONICAL_SITE_URL}${entry.href}` })) } };
   return <main id="main-content" className={styles.page}><JsonLd data={schema}/><div className={styles.shell}>
     <h1>Useful ideas.<br/>A practical next step.</h1>
