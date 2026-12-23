@@ -1,3 +1,4 @@
+import { SCYLLA_CLOUD_NEWS } from '@/app/lib/security-editorial-20261223';
 import { PIPEDREAM_NEWS, WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { ATHENE_INCIDENT_NEWS, SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
 import { CI_SIGNING_GUIDE, REDIS_DEVELOPMENT_NEWS } from '@/app/lib/security-editorial-20261217';
@@ -27,6 +28,7 @@ it.each([
   { article: CI_SIGNING_GUIDE, type: 'BlogPosting', related: REDIS_DEVELOPMENT_NEWS, parent: '/blog', prepared: '2026-12-17' },
   { article: VOYA_PORTAL_NEWS, type: 'NewsArticle', related: PORTAL_EXPORT_GUIDE, parent: '/news', prepared: '2026-12-21' },
   { article: PORTAL_EXPORT_GUIDE, type: 'BlogPosting', related: VOYA_PORTAL_NEWS, parent: '/blog', prepared: '2026-12-21' },
+  { article: SCYLLA_CLOUD_NEWS, type: 'NewsArticle', related: CREDENTIAL_REPLACEMENT_GUIDE, parent: '/news', prepared: '2026-12-23' },
   { article: AGENT_SKILLS_NEWS, type: 'NewsArticle', related: SKILL_EXECUTION_GUIDE, parent: '/news', prepared: '2026-12-22' },
   { article: SKILL_EXECUTION_GUIDE, type: 'BlogPosting', related: AGENT_SKILLS_NEWS, parent: '/blog', prepared: '2026-12-22' },
 ])('keeps $article.slug unpublished as $type with matching sources and links', ({ article, type, related, parent, prepared }) => {
@@ -244,7 +246,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={article.kind === 'news' ? [WORKSPACE_INVITATION_GUIDE, related] : related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-12-14', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).toMatchObject({ datePublished: '2026-11-30', dateModified: '2026-12-23', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('image');
@@ -256,7 +258,7 @@ it.each([
   if (article.kind === 'news') expect(html).toContain('href="' + WORKSPACE_INVITATION_GUIDE.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-12-14' });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: '2026-11-30', modifiedTime: '2026-12-23' });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });

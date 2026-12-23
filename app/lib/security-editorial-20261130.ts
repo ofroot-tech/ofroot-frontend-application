@@ -1,49 +1,43 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Acquia status: December 11 Site Factory rotation notice; December 14 AI restoration update', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
-  { label: 'Acquia customer actions: December 7, 18:20 UTC changelog', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
+  { label: 'Acquia status: December 22 Site Factory rotation completion', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' },
+  { label: 'Acquia customer actions and December 16 changelog', href: 'https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident' },
   { label: 'Acquia Cloud Platform API v2 authentication', href: 'https://docs.acquia.com/acquia-cloud-platform/cloud-platform-api-v2-authentication' },
   { label: 'OWASP Secrets Management Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
 ];
 
 export const ACQUIA_RECOVERY_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-14', sourcesCheckedAt: '2026-12-14',
+  kind: 'news', publishedAt: '2026-11-30', modifiedAt: '2026-12-23', sourcesCheckedAt: '2026-12-23',
   slug: 'acquia-sign-in-restored-code-studio-key-replacement',
   href: '/news/acquia-sign-in-restored-code-studio-key-replacement',
-  title: 'Acquia schedules Site Factory database rotation; check direct consumers',
+  title: 'Acquia says Site Factory database rotation is complete. Check your workers too.',
   label: 'Signal / Incident recovery update',
-  description: 'Site Factory database credentials are due to change during regional maintenance windows. A working pooled connection does not verify a replacement.',
-  summary: 'Acquia’s December 11 notice schedules Site Factory database-credential rotation over several nights, with production windows beginning December 14 at 11 PM local region time. It warns of brief database downtime and tells customers to review custom credential references. The notice does not confirm rotation is complete.',
+  description: 'Acquia reports completion across Site Factory environments. A separate check establishes whether each application and worker uses the replacement credential.',
+  summary: 'Acquia’s December 22 update, posted at 18:16 UTC, says Site Factory database-credential rotation is complete across all environments and no further nightly maintenance windows are needed. This supersedes the earlier extension through December 31. Provider completion does not verify each customer’s custom credential references.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'rotation-window', title: 'Match the notice to the product and environment',
-      paragraphs: ['For Site Factory, the announced nightly window is 11 PM–7 AM local region time: non-production from December 13 at 11 PM through December 17 at 7 AM; production from December 14 at 11 PM through December 18 at 7 AM. Acquia says the work continues until all credentials are rotated.', 'This is a Site Factory notice, separate from the earlier Cloud Platform database notice. Do not treat an announced window as a completed change or apply one product’s schedule to another.'],
-      sourceIds: [1],
+      id: 'completion-scope', title: 'The completion notice covers Site Factory database rotation',
+      paragraphs: ['The notice does not establish completion of every recovery task across Acquia products. The customer-action table still distinguishes credentials stored in configuration, files and scheduled commands. Match the instructions to the product and the process you operate.'],
+      sourceIds: [1, 2],
     },
     {
-      id: 'direct-consumers', title: 'Find the processes that use the database password directly',
-      paragraphs: ['Acquia advises against storing database credentials in environment variables or custom code. Where an application or workflow already references them in custom configuration, review and update those references as required. Brief database-service downtime is possible during rotation.', 'Our guide extends its fictional DEMO-17 example to a web process and a worker. An old pooled connection can keep a worker looking healthy while its next connection fails. Check each actual consumer through a fresh test connection; a passing website request alone does not cover a scheduled job.'],
-      sourceIds: [1, 2, 4],
+      id: 'direct-consumers', title: 'A passing website request can hide a stale worker',
+      paragraphs: ['In our guide’s fictional DEMO-17 example, the web process uses replacement credential B while a worker retains A and an open database connection. Its pooled read may pass even though A can no longer establish a new connection.', 'In an isolated test, check a fresh connection for each actual consumer. After updating the worker’s approved credential source, verify its normal scheduled run too. These are expected checks, not tests of Acquia or a customer environment.'],
     },
     {
-      id: 'host-identity', title: 'A repository host warning needs a different check',
-      paragraphs: ['The December 10 repository notice covers SSH host-key rotation beginning December 9 at 11:00 UTC. Acquia says Git URLs, repository permissions and customer SSH keys are unchanged. This identifies the server; it is separate from replacing a database password.', 'Verify the expected fingerprint for the exact destination through trusted provider or support information before updating only its affected known-host entry, keeping host-key checking enabled. Do not disable host-key checking or delete the whole known-hosts file. Stop if the fingerprint cannot be verified.'],
-      sourceIds: [1, 3],
-    },
-    {
-      id: 'service-status', title: 'Restored AI does not establish database-rotation completion',
-      paragraphs: ['Acquia reported its AI service restored on December 11 and repeated that update December 14 at 15:08 UTC. That service announcement does not confirm that every database rotation, connector or customer recovery action is finished. Follow the current product notice and customer-action list.'],
+      id: 'separate-path', title: 'Log forwarding has its own credential destination',
+      paragraphs: ['Acquia’s December 17 update separately directs customers using independently managed log-forwarding destination credentials to rotate them at the log provider, then update Cloud UI. Credentials already rotated need no repeat action. A database-rotation notice does not verify external log delivery.'],
       sourceIds: [1, 2],
     },
   ],
-  sourceNote: 'Sources checked December 14. Maintenance windows are announced plans, not observed completion. The examples are test designs, not tests of Acquia or a customer environment.',
-  sources: [sources[0], sources[1], { label: 'Acquia SSH and RSA key warnings: fingerprint verification and caution', href: 'https://docs.acquia.com/acquia-cloud-platform/ssh-and-rsa-key-warnings-after-infrastructure-relaunch' }, sources[3]],
+  sourceNote: 'Sources checked December 23. Completion is Acquia’s reported status for Site Factory database rotation. The worker example is an isolated test design, not an observed customer result.',
+  sources: [sources[0], sources[1]],
 };
 
 export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-14', sourcesCheckedAt: '2026-12-14',
+  kind: 'guide', publishedAt: '2026-11-30', modifiedAt: '2026-12-23', sourcesCheckedAt: '2026-12-23',
   slug: 'verify-replacement-api-key-and-revoke-old-key',
   href: '/blog/verify-replacement-api-key-and-revoke-old-key',
   title: 'A new API key works. Does the old one still work too?',
@@ -69,9 +63,10 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
       id: 'issuer', title: 'Remove the access at the service that grants it',
       paragraphs: [
         'Deleting A from your environment settings removes one copy. It does not tell the inventory service to stop accepting A. Revocation belongs at the issuing service. Use that service’s documented removal or revocation process and verify its promised behavior.',
+        'NebuSec’s December 22 Scylla Cloud report describes a second wave using credentials removed from Jenkins but still accepted by their issuers. Deleting the stored copy and revoking its authority were separate actions. The report’s findings are a December 21 snapshot.',
         'The example demonstrates a planned test replacement. In a suspected compromise, the incident response owner may need to revoke access immediately, before every consumer is ready. Do not delay containment simply to follow the example’s order.',
       ],
-      sourceIds: [4],
+      sourceIds: [4, 7],
     },
     {
       id: 'derived-tokens', title: 'An API key and the token it creates are different credentials',
@@ -116,11 +111,11 @@ export const CREDENTIAL_REPLACEMENT_GUIDE: SecurityArticleContent = {
     {
       id: 'context', title: 'Why this check matters during service recovery',
       paragraphs: [
-        'Acquia’s Site Factory notice adds regional rotation windows to the earlier distinction between direct database consumers and provider-managed connections. Its customer-action table also covers scheduled commands. Apply the actual product’s instructions and use a fresh test connection when checking authentication; a passing inventory read does not establish that an unrelated connector or environment is restored.',
+        'Acquia reported Site Factory database rotation complete on December 22 at 18:16 UTC. Its customer-action table still covers direct credential references and scheduled commands. Apply the actual product’s instructions and use a fresh test connection when checking authentication; a passing inventory read does not establish that an unrelated connector or environment is restored.',
         'Before removing an environment, preserve what the supported recreation process requires and use the authorized change process. Then test the actual consumer path again. The inventory example is a separate test design, not a reproduction of Acquia’s incident.',
       ],
       sourceIds: [1, 2],
     },
   ],
-  sources: [...sources, { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' }, { label: 'Pipedream API client scopes and existing-token lifetime', href: 'https://pipedream.com/docs/connect/api-reference/authentication#api-client-scopes' }],
+  sources: [...sources, { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' }, { label: 'Pipedream API client scopes and existing-token lifetime', href: 'https://pipedream.com/docs/connect/api-reference/authentication#api-client-scopes' }, { label: 'NebuSec: Scylla Cloud incident report, December 22; findings as of December 21', href: 'https://nebusec.ai/research/scylladb-security-incident/' }],
 };
