@@ -45,7 +45,7 @@ export default function GrowthPage({ content, kind }: { content: GrowthPageConte
         </div>}
       </section>)}</div>
       <section className={styles.section}>
-        <div className={styles.closing}><div><p className={styles.eyebrow}>Next step</p><h2 className={styles.sectionTitle}>Find the highest-impact gap in your growth system.</h2></div><TrackedLink href={content.primaryCta.href} source={`${content.eyebrow}:final`} className={styles.primary}>{content.primaryCta.label}<ArrowRight aria-hidden="true" /></TrackedLink></div>
+        <div className={styles.closing}><div><p className={styles.eyebrow}>Next step</p><h2 className={styles.sectionTitle}>{content.closingTitle ?? 'Find the highest-impact gap in your growth system.'}</h2></div><TrackedLink href={content.primaryCta.href} source={`${content.eyebrow}:final`} className={styles.primary}>{content.primaryCta.label}<ArrowRight aria-hidden="true" /></TrackedLink></div>
         <div className={styles.footerLinks}>{content.related.map(link => <Link key={link.href} href={link.href}>{link.label} <span aria-hidden="true">→</span></Link>)}</div>
       </section>
     </div>
