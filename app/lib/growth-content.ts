@@ -19,6 +19,7 @@ export type GrowthPageContent = {
   summary: string;
   primaryCta: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
+  closingTitle?: string;
   sections: Array<{
     eyebrow?: string;
     title: string;
@@ -146,9 +147,65 @@ export const growthPages: Record<string, GrowthPageContent> = {
     ],
     related: [
       { label: 'Website accessibility and redesign', href: '/services/website-accessibility-redesign' },
+      { label: 'Software rescue and modernization', href: '/services/application-modernization' },
       { label: 'Convert More Leads', href: '/solutions/convert-more-leads' },
       { label: 'AI Process Audit', href: '/ai-process' },
       { label: 'Find what to automate first', href: '/blog/find-expensive-manual-work-before-automating' },
+    ],
+  },
+  applicationModernization: {
+    path: '/services/application-modernization',
+    eyebrow: 'Software Rescue & Application Modernization',
+    title: 'Get your application working beyond the demo.',
+    description: 'Take over unfinished web applications, improve unstable integrations and modernize inherited software. Start with a focused review, then fix the highest-risk gaps.',
+    summary: 'Keep the parts that work. Establish what the application actually does, what still depends on mock data or manual steps, and what needs to change before people can rely on it.',
+    primaryCta: { label: 'Discuss a software review', href: '/book?focus=software-rescue&source=application-modernization' },
+    secondaryCta: { label: 'See the review scope', href: '#system' },
+    closingTitle: 'Tell us what is unfinished or no longer reliable.',
+    sections: [
+      {
+        eyebrow: 'When it helps', title: 'You have software, but you can’t confidently rely on it.',
+        body: 'You do not need to commission a complete rewrite to get a useful answer. Start with the business task that is failing, the application you have, and the next release you need.',
+        items: [
+          { title: 'An unfinished or inherited application', body: 'A vendor left, documentation is missing, or a prototype is difficult to deploy. Establish ownership, a reproducible build and a supported path to the next release.' },
+          { title: 'Integrations that fail quietly', body: 'Records go missing, reports disagree, or retries duplicate work. Trace the data from source to destination and make errors and recovery visible.' },
+          { title: 'An AI-built demo that is not ready to launch', body: 'Separate simulated features from real connections. Review user permissions, sensitive data handling, output verification, costs and operational limits before relying on the product.' },
+        ],
+      },
+      {
+        eyebrow: 'A practical first engagement', title: 'Start with a bounded software review.',
+        body: 'Agree on one application and its highest-priority workflow, the access and test data needed, and the deliverables before we start. You receive a written assessment and a prioritized repair plan. The first conversation is a fit check; a review may be a separate paid scope, with no payment collected by the request form.',
+        items: [
+          { title: 'Current-state inventory', body: 'Map code, infrastructure, integrations, dependencies, ownership and known failure points. Identify missing access and test coverage.' },
+          { title: 'Risk and release plan', body: 'Separate release blockers from improvements. Recommend repair, targeted replacement or a phased modernization with estimated effort and the assumptions behind it.' },
+          { title: 'Acceptance checks', body: 'Define a small set of observable tests tied to the real workflow, such as successful record creation, cross-role access restrictions, recovery after a failed integration, or deployment rollback.' },
+        ],
+      },
+      {
+        eyebrow: 'Illustrative sequence, not a client engagement', title: 'From investigation to a release you can review.',
+        body: 'An example: a customer-facing workflow works in a demo but does not persist records reliably. We reproduce the issue with safe test data, implement the agreed fix, and verify the record and downstream handoff before a release is approved.',
+        flow: ['Reproduce the problem', 'Agree on the checks', 'Repair in a review environment', 'Verify data and failure cases', 'Plan release and handoff'],
+        items: [
+          { title: 'Repair', body: 'Implement the smallest useful changes to stabilize the workflow, improve performance or update supported dependencies.' },
+          { title: 'Verify', body: 'Run the agreed checks, record what passed and what remains unverified, and review staging behavior with the owner.' },
+          { title: 'Hand over', body: 'Document deployment, data handling, monitoring and recovery. Agree who operates the system and whether additional work or support is needed.' },
+        ],
+      },
+      {
+        title: 'What to know before we begin',
+        body: 'Cost and timing depend on access, code quality, dependencies, security requirements, and the scope of the first release. A review cannot establish that every feature works or that every risk is removed.',
+        items: [
+          { title: 'Will you rewrite everything?', body: 'Not by default. We first look for a narrow repair path that preserves the code and tools worth keeping.' },
+          { title: 'Can you work with existing software and vendors?', body: 'Yes, where the owner can grant appropriate access and we can agree on responsibilities. We document what we can verify and what depends on another provider.' },
+          { title: 'What if we have a deadline?', body: 'Tell us when users need the application, what must work and what can wait. We can propose a phased release only after reviewing the dependencies and required checks.' },
+        ],
+      },
+    ],
+    related: [
+      { label: 'Reporting and integration work', href: '/services/automation-systems' },
+      { label: 'Application security review', href: '/services/application-security' },
+      { label: 'Review capability examples', href: '/results' },
+      { label: 'Engagement options', href: '/pricing' },
     ],
   },
   privateCompanyAi: {
