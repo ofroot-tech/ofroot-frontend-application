@@ -60,10 +60,12 @@ describe('SEO indexing contract', () => {
       'workflow-automation-roi-guide',
       'hubspot-ai-agent-integration-guide',
       'hvac-lead-follow-up-audit-checklist',
+      'nonprofit-municipal-website-redesign-cost',
+      'ai-built-application-production-readiness',
     ];
 
     expect(new Set(slugs).size).toBe(slugs.length);
-    expect(insights).toHaveLength(10);
+    expect(insights).toHaveLength(12);
     for (const slug of newGuides) {
       expect(sitemapUrls.has(`${CANONICAL_SITE_URL}/insights/${slug}`)).toBe(true);
     }

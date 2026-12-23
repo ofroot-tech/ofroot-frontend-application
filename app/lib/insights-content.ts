@@ -1,3 +1,5 @@
+import { firstBuyerInsights } from './buyer-insights';
+
 export type Insight = {
   slug: string; title: string; description: string; category: string; updated: string;
   seoTitle?: string; published?: string; modified?: string; introduction?: string[];
@@ -5,10 +7,12 @@ export type Insight = {
   faq: Array<{ question: string; answer: string }>;
   sources: Array<{ label: string; href: string }>;
   relatedService: { label: string; href: string };
+  contactCta?: { label: string; href: string };
   relatedInsights?: Array<{ label: string; href: string }>;
 };
 
 export const insights: Insight[] = [
+  ...firstBuyerInsights,
   {
     slug: 'is-your-business-ai-agent-ready',
     title: 'Is Your Business AI-Agent Ready? A Practical Readiness Test',
