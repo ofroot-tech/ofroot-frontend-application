@@ -3,14 +3,14 @@ import type { SecurityArticleDraft } from './application-security-content';
 const filing = { label: 'Voya December 21 Form 8-K, Item 8.01', href: 'https://www.sec.gov/Archives/edgar/data/1535929/000153592926000202/voya-20261221.htm' };
 
 export const VOYA_PORTAL_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-12-21', sourcesCheckedAt: '2026-12-21',
+  kind: 'news', status: 'draft', preparedAt: '2026-12-21', sourcesCheckedAt: '2026-12-24',
   slug: 'voya-discloses-advisor-information-portal-incident',
   href: '/news/voya-discloses-advisor-information-portal-incident',
   title: 'Voya discloses advisor information obtained through online portals',
   label: 'Signal / U.S. security disclosure',
   description: 'The December 21 filing reports personal-information exposure despite uninterrupted operations. Detection was October 29.',
-  summary: 'Voya’s December 21 SEC filing says it identified unauthorized access to two portals on October 29. Personal information of a significant number of financial advisors was obtained. The investigation remains incomplete; the filing gives no exact affected-person count.',
-  summarySourceIds: [1],
+  summary: 'Voya’s December 21 SEC filing says it identified unauthorized access to two portals on October 29. Personal information of a significant number of financial advisors was obtained. The filing gives no exact affected-person count. State registers provide resident counts with separate scopes, not a nationwide total.',
+  summarySourceIds: [1, 3, 4],
   sections: [
     {
       id: 'operations', title: 'Available service did not mean private information stayed private',
@@ -23,6 +23,11 @@ export const VOYA_PORTAL_NEWS: SecurityArticleDraft = {
       sourceIds: [1, 2],
     },
     {
+      id: 'state-counts', title: 'State-resident counts are not a nationwide total',
+      paragraphs: ['Massachusetts register row 2026-2321, reported December 22, lists 2,108 affected Massachusetts residents and Social Security number involvement. Texas record BR-0005627, published December 18, lists 6,356 affected Texans and names and Social Security numbers.', 'These are state-resident counts, not a confirmed nationwide or advisor-only total. Keep each population and reporting date attached to its figure; do not add them into an asserted total. Neither register establishes the technical cause or identifies the second portal.'],
+      sourceIds: [3, 4],
+    },
+    {
       id: 'next-check', title: 'Check the notice that applies to you',
       paragraphs: ['Voya says it is directly notifying affected individuals and relevant state authorities and offering credit monitoring and other support. Read your own notice for its scope and instructions; portal membership alone does not establish that your information was involved.'],
       sourceIds: [1, 2],
@@ -32,10 +37,12 @@ export const VOYA_PORTAL_NEWS: SecurityArticleDraft = {
       paragraphs: ['Our companion guide checks whether an export returns a field the requesting user is not allowed to read. It uses synthetic records and a written field policy. This is a separate engineering exercise, not a finding about how Voya was accessed.'],
     },
   ],
-  sourceNote: 'Sources checked December 21. The filing date, October detection and VPro notice’s access window are separate dates. No technical cause is established here.',
+  sourceNote: 'Sources checked December 24. Filing, access, detection and state-reporting dates describe different events. The state counts do not establish a nationwide total or technical cause.',
   sources: [
     filing,
     { label: 'Voya VPro consumer-notice template hosted by South Carolina', href: 'https://consumer.sc.gov/sites/consumer/files/Documents/License%20Lookup/Consumer%20Letter%20-%20Voya%20Financial%20Advisors%2C%20Inc..pdf' },
+    { label: 'Massachusetts 2026 breach register, page 232: Voya row 2026-2321', href: 'https://www.mass.gov/doc/data-breach-report-2026/download#page=232' },
+    { label: 'Texas public breach register: Voya record BR-0005627', href: 'https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage' },
   ],
 };
 
