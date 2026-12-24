@@ -1,49 +1,44 @@
 import type { SecurityArticleContent } from './application-security-content';
 
 const sources = [
-  { label: 'Pipedream incident updates: December 5–8; latest December 8, 04:32 UTC', href: 'https://status.pipedream.com/' },
+  { label: 'Pipedream incident updates: latest December 10, 22:27 UTC', href: 'https://status.pipedream.com/' },
   { label: 'OWASP Authorization Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' },
   { label: 'OWASP Multi-Tenant Security Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html' },
   { label: 'OWASP Insecure Direct Object Reference Prevention Cheat Sheet', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html' },
 ];
 
 export const PIPEDREAM_NEWS: SecurityArticleContent = {
-  kind: 'news', publishedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'news', publishedAt: '2026-12-08', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'pipedream-workspace-invitation-incident-update',
   href: '/news/pipedream-workspace-invitation-incident-update',
-  title: 'Pipedream reports workspace invitation abuse and stolen API keys',
+  title: 'Pipedream Connect returns; Workflows and event recovery remain separate',
   label: 'Signal / Incident update',
-  description: 'Pipedream is reassessing its recovery timeline; returning backend services do not establish webhook delivery or full availability.',
-  summary: 'Pipedream says an attacker joined a limited number of workspaces through an invitation-system flaw on December 3, took some static API keys and made calls to third-party systems. Its December 8 update says the recovery timeline may change. Returning backend services do not establish that Connect, Workflows or webhook delivery are restored.',
-  summarySourceIds: [1],
+  description: 'Connect is available. Client-secret users must rotate credentials, while Workflows and retained trigger events need separate checks.',
+  summary: 'Pipedream confirmed Connect availability on December 10 at 22:27 UTC. Workflows remain disabled, and some integrations still need configuration or remain unavailable. Connect clients using a secret need a newly issued secret; private-key JWT clients are excluded from that rotation step.',
+  summarySourceIds: [1, 2],
   sections: [
     {
-      id: 'sequence', title: 'Two access paths, reported after the incidents',
-      paragraphs: ['The December 5 findings distinguish development-environment access and copied code on December 2 from the invitation flaw on December 3. Further suspicious attempts on December 4 prompted a precautionary shutdown. Pipedream describes a subset of customers and end users, without a public affected count.'],
-      sourceIds: [1],
+      id: 'credentials', title: 'Preventive revocation is separate from confirmed theft',
+      paragraphs: ['Pipedream proactively revoked its Connect client secrets and user API keys, reporting no evidence that those own-service credentials were compromised. The earlier December 3 theft involved static third-party API keys. These are different credential sets.', 'Its restoration guide says revoked credentials return 401. A changed error code does not by itself verify the application’s authentication, permissions or integration availability.'],
+      sourceIds: [1, 2],
     },
     {
-      id: 'recovery', title: 'Backend activity is not full restoration',
-      paragraphs: ['The December 8, 04:32 UTC update reports additional remediation complexity and promises a timing update by noon PST that day. That is a time for an announcement, not a service-restoration deadline. The earlier December 8, 5 PM PST Connect target is subject to confirmation or adjustment.'],
-      sourceIds: [1],
+      id: 'events', title: 'Check which events can actually be recovered',
+      paragraphs: ['The guide says events sent roughly December 4 at 17:03 UTC through December 8 at 16:00 UTC did not reach Pipedream. Webhook-trigger events received since December 8 are not automatically delivered: retrieve them per trigger. Only the last 100 events per trigger are retained, for up to 30 days.', 'Reconcile the documented window and available event IDs with your own source records. Do not assume a complete backlog or automatic replay. Workflows, polling triggers and CLI commands remain unavailable in the restoration guide.'],
+      sourceIds: [2],
     },
     {
-      id: 'webhooks', title: 'Internal trigger activity is not webhook delivery',
-      paragraphs: ['The December 7, 18:20 UTC update says some trigger-related backend services are returning but events are not yet being emitted to subscribed webhooks. It does not establish that customer endpoints received events.'],
-      sourceIds: [1],
-    },
-    {
-      id: 'next-checks', title: 'Separate membership, credentials and service availability',
-      paragraphs: ['Pipedream says it contacted known affected customers and asked vendors to revoke impacted end-user keys. Follow official notices for your account; the disclosure does not establish that every reader or workspace was compromised.', 'For your own application, an invitation creates access. Our companion guide checks its recipient, workspace and role separately, then inspects the resulting membership. That test design is OfRoot’s analysis, not a reconstruction of Pipedream’s undisclosed implementation.'],
-      sourceIds: [1, 2, 3],
+      id: 'permissions', title: 'A replacement credential still needs the right permissions',
+      paragraphs: ['The authentication documentation now supports client and token scopes. Existing clients can retain broad access until narrowed, and previously issued tokens keep their earlier scopes until expiry, for up to one hour after a client-scope change.', 'Our companion key guide checks a permitted read, a forbidden change and the retired credential separately. These are fictional expected outcomes, not tests of Pipedream. The invitation guide covers the earlier workspace-access boundary.'],
+      sourceIds: [3, 4],
     },
   ],
-  sourceNote: 'Sources checked December 8. Incident dates, disclosure updates and recovery estimates are separate. Pipedream supplies the incident findings; the test design is OfRoot’s analysis.',
-  sources,
+  sourceNote: 'Sources checked December 11. Connect availability does not establish full platform recovery or complete event retention. Follow the current app-specific restoration instructions.',
+  sources: [sources[0], { label: 'Pipedream service restoration and retained-event limits', href: 'https://pipedream.com/docs/service-restoration' }, { label: 'Pipedream authentication and API client scopes', href: 'https://pipedream.com/docs/connect/api-reference/authentication#api-client-scopes' }, sources[1]],
 };
 
 export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
-  kind: 'guide', publishedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08',
+  kind: 'guide', publishedAt: '2026-12-08', modifiedAt: '2026-12-11', sourcesCheckedAt: '2026-12-11',
   slug: 'check-workspace-invitation-boundaries',
   href: '/blog/check-workspace-invitation-boundaries',
   title: 'Can an invitation grant access to the wrong workspace?',
@@ -62,6 +57,12 @@ export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
     {
+      id: 'registration-approval', title: 'Check pending registrations as a separate access path',
+      paragraphs: ['Acquia’s December 9 DAM notice requires approval for requests without a registration code and excludes automatic user creation through customer SSO. OfRoot’s test design below treats approval as its own access change.', 'Extend the fictional RED workspace example with separate clean fixtures for each case and its positive control. Sam’s registration request is pending, and neither Sam nor Lee has membership or protected access in RED or BLUE. The test policy requires an authorized RED administrator to approve a RED viewer role.'],
+      points: ['Before approval: a fresh protected read by Sam must be denied. A pending label on the screen is not enough.', 'Without administrator authority: Sam and Lee each try to approve Sam’s request in separate fixtures. Expect a definite denial, the request still pending and no new membership or protected access.', 'Positive control: in a separate fixture, an authorized RED administrator approves the viewer request. Expect exactly one RED viewer membership, the permitted read, no administrator action and no BLUE access.', 'Check automatic SSO provisioning separately against its stated policy. A passing pending-request check does not cover that route.'],
+      sourceIds: [2, 3, 5],
+    },
+    {
       id: 'evidence', title: 'Check the membership, not just the response',
       paragraphs: ['After each attempt, use an authorized roster read and a new request from the test user to compare access with the recorded starting state. An error response is insufficient if the server created membership before returning it. A hidden menu or timeout also leaves the permission decision unproven.', 'Record the app version, synthetic actor, expected workspace and role, invitation state, response and resulting membership. Keep usable invitation tokens, cookies and authorization headers out of reports. If concurrent acceptance matters, verify that two simultaneous requests cannot create extra memberships or broader access.'],
       sourceIds: [2, 3],
@@ -72,5 +73,5 @@ export const WORKSPACE_INVITATION_GUIDE: SecurityArticleContent = {
       sourceIds: [2, 3, 4],
     },
   ],
-  sources,
+  sources: [...sources, { label: 'Acquia DAM registration approval update, December 9, 17:37 UTC', href: 'https://status.acquia.com/incidents/h7p2shzyb9r3' }],
 };

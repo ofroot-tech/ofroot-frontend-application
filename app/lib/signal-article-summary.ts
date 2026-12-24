@@ -24,15 +24,18 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'Lee accepting Sam’s invitation, or Sam changing the workspace to BLUE or the role to administrator, should receive a definite denial without new membership or access under the stated policy.',
       'Test expired, revoked and already accepted invitations separately. Check the roster and a fresh protected request after every attempt; an error response alone does not prove that access stayed unchanged.',
       'These are expected results for an authorized isolated test, not findings about Pipedream’s undisclosed implementation. Keep usable invitation tokens and credentials out of reports.',
+      'For a separate pending-registration fixture, Sam has no RED access before approval. Self-approval is denied and the request stays pending. An authorized RED administrator can create exactly the stated viewer membership, without BLUE access or administrator privileges.',
+      'Use clean fixtures and positive controls for approval checks too. Test automatic SSO provisioning against its own policy; the pending-request result does not cover it.',
     ];
   }
   if (article.sourcePath === SESSION_REVOCATION_GUIDE.href) {
     return [
       'In the fictional example, DEMO-USER has separate browser sessions A and B reading private record DEMO-17. The stated policy automatically ends existing sessions after a completed reset.',
       'Complete the normal reset flow from signed-out profile C. Do not manually sign out A or B; that would hide a missing reset-flow check.',
-      'Repeat the protected read with A and B. Each should receive a definite authentication denial or reauthentication requirement with no record data. A timeout is inconclusive.',
-      'Verify that a fresh sign-in with the new password and required factors succeeds, while the old password cannot create a new session.',
+      'First verify that fresh session C, using the new password and required factors, can read DEMO-17. If that permitted read fails, the control has not passed; old-session failures do not prove reset invalidation.',
+      'With the fresh read working, check that old sessions A and B receive a definite authentication denial with no record data, and that the old password cannot create a new session. A timeout is inconclusive.',
       'Check independently issued access tokens separately. Removing a refresh token does not prove an existing access token stopped working.',
+      'Check settings writes in clean, equivalent fixtures too. Fresh session C can change Demo Original to Demo Updated. An old-session attempt to set Demo Unverified is denied, and a fresh read confirms the stored name stayed Demo Original. A blocked legitimate write leaves this check inconclusive. CSRF, validation or role errors alone do not prove session invalidation.',
       'These are expected results for an isolated test, not findings about College Board’s technical cause or proof of complete account recovery.',
     ];
   }
@@ -42,11 +45,14 @@ export function ofrootArticleTakeaways(article: PilotArticle): string[] {
       'Confirm that the running application actually reads the item with B; a saved settings screen does not prove the process switched keys.',
       'In the extended example, the web process uses B while a worker still loads A from a configuration file. After A is revoked, check the worker’s expected denial, update its approved secret binding, and repeat the worker read with B.',
       'A scheduler command can contain a separate copy of A. Updating the worker file does not replace that copy; check a run started through the actual scheduler after updating its approved binding.',
-      'After revoking A at the issuer, B should still read the item and A should receive a definite authentication denial with no item data.',
+      'Deleting A from CI removes a stored copy; it does not revoke A at the issuer. After issuer revocation, B should still read the item and A should receive a definite authentication denial with no item data.',
       'A timeout is inconclusive. Check again when connectivity returns before recording the old key as denied.',
       'If the provider issues access tokens, check whether the old key can mint a new token and separately verify the behavior of tokens issued earlier.',
       'A direct read with B can pass while a repository event starts no job. Verify a test event produces a matching run and the intended read; check trigger delivery separately from the key.',
-      'Adapting the check to a test database? Use fresh connections with A and B; a pooled query does not prove which credential opens a new connection. Check existing-session behavior separately.',
+      'In the database example, a worker still using A may pass a pooled read. Recycle only its isolated test pool, check the next connection, update the stale binding to B and verify a scheduler-started run. Check already-open sessions separately.',
+      'For log forwarding, track synthetic marker DEMO-17-LOG to the external destination within an agreed window. A downloaded log or saved configuration does not prove arrival; a missing marker leaves delivery unverified.',
+      'The read-only replacement B should read DEMO-17 but be denied a forbidden change. Check the stored item afterward to verify that it stayed unchanged.',
+      'Freshly scoped tokens and older tokens need separate checks. Pipedream documents that earlier tokens keep their previous scopes until expiry, for up to one hour after a client-scope change.',
     ];
   }
   if (article.sourcePath === DOCUMENT_ACCESS_GUIDE.href) {
