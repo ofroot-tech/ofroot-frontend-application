@@ -1,7 +1,7 @@
-import type { SecurityArticleDraft } from './application-security-content';
+import type { SecurityArticleContent } from './application-security-content';
 
-export const SCYLLA_CLOUD_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-12-23', sourcesCheckedAt: '2026-12-23',
+export const SCYLLA_CLOUD_NEWS: SecurityArticleContent = {
+  kind: 'news', publishedAt: '2026-12-23', modifiedAt: '2026-12-23', sourcesCheckedAt: '2026-12-23',
   slug: 'scylla-cloud-report-credential-revocation', href: '/news/scylla-cloud-report-credential-revocation',
   title: 'Scylla Cloud report: deleting stolen CI secrets did not revoke them',
   label: 'Signal / Incident investigation update',

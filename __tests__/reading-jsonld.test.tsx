@@ -28,7 +28,6 @@ it.each([
   { article: CI_SIGNING_GUIDE, type: 'BlogPosting', related: REDIS_DEVELOPMENT_NEWS, parent: '/blog', prepared: '2026-12-17' },
   { article: VOYA_PORTAL_NEWS, type: 'NewsArticle', related: PORTAL_EXPORT_GUIDE, parent: '/news', prepared: '2026-12-21' },
   { article: PORTAL_EXPORT_GUIDE, type: 'BlogPosting', related: VOYA_PORTAL_NEWS, parent: '/blog', prepared: '2026-12-21' },
-  { article: SCYLLA_CLOUD_NEWS, type: 'NewsArticle', related: CREDENTIAL_REPLACEMENT_GUIDE, parent: '/news', prepared: '2026-12-23' },
   { article: AGENT_SKILLS_NEWS, type: 'NewsArticle', related: SKILL_EXECUTION_GUIDE, parent: '/news', prepared: '2026-12-22' },
   { article: SKILL_EXECUTION_GUIDE, type: 'BlogPosting', related: AGENT_SKILLS_NEWS, parent: '/blog', prepared: '2026-12-22' },
 ])('keeps $article.slug unpublished as $type with matching sources and links', ({ article, type, related, parent, prepared }) => {
@@ -48,6 +47,23 @@ it.each([
   expect(metadata.alternates).toEqual({ canonical: article.href });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(false);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(false);
+});
+
+
+test('publishes the reviewed Scylla report with its actual publication date and index entry', () => {
+  const html = renderToStaticMarkup(<SecurityArticle article={SCYLLA_CLOUD_NEWS} related={CREDENTIAL_REPLACEMENT_GUIDE} />);
+  const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
+  const article = graphs.find(item => item['@type'] === 'NewsArticle');
+  expect(article).toMatchObject({ datePublished: '2026-12-23', dateModified: '2026-12-23', headline: SCYLLA_CLOUD_NEWS.title, url: 'https://www.ofroot.technology/news/scylla-cloud-report-credential-revocation', inLanguage: 'en-US', author: { name: 'OfRoot Technology' }, publisher: { name: 'OfRoot Technology' } });
+  for (const field of ['dateCreated', 'creativeWorkStatus', 'image', 'audio']) expect(article).not.toHaveProperty(field);
+  expect(article.citation.map((source: { url: string }) => source.url)).toEqual(SCYLLA_CLOUD_NEWS.sources.map(source => source.href));
+  expect(html).not.toContain('Draft for review');
+  expect(html).toContain('href="/blog/verify-replacement-api-key-and-revoke-old-key"');
+  expect(html).toContain('href="/services/application-security"');
+  expect(securityArticleMetadata(SCYLLA_CLOUD_NEWS).robots).toBeUndefined();
+  expect(securityArticleMetadata(SCYLLA_CLOUD_NEWS).openGraph).toMatchObject({ publishedTime: '2026-12-23', modifiedTime: '2026-12-23' });
+  expect(SECURITY_EDITORIAL_NEWS.some(item => item.href === SCYLLA_CLOUD_NEWS.href)).toBe(true);
+  expect(manifest.articles.some(item => item.sourcePath === SCYLLA_CLOUD_NEWS.href)).toBe(false);
 });
 
 function renderedSchema(data: Parameters<typeof SecurityArticle>[0]['article']) {
