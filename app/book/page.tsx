@@ -15,7 +15,7 @@ export default function BookPage() {
   ];
 
   return (
-    <main id="main-content" className={publicStyles.page}>
+    <main id="main-content" tabIndex={-1} className={publicStyles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className={`${publicStyles.shell} ${styles.bookingShell}`}>
         <nav aria-label="Breadcrumb" className={`${publicStyles.breadcrumb} ${styles.bookingBreadcrumb}`}>
