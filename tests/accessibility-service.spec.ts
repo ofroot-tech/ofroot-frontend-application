@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Run against an isolated Next dev server, not production. Do not submit forms.
+// Run against an isolated Next dev server, not production. Before starting the
+// server, disable all Sentry telemetry (including hard-coded DSNs in test-only
+// config) and use local/mock integration URLs. Do not submit forms.
 const origin = 'http://127.0.0.1:3277';
 const servicePath = '/services/website-accessibility-redesign';
 const inquiryPath = '/book?focus=website-accessibility&source=website-accessibility';
