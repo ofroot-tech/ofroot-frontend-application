@@ -4,6 +4,7 @@ import { deduplicateArticles } from './normalize';
 import { isRelevantArticle } from './editorial';
 import { parseSourceBody, readSourceBody, relevantPolicyTitle, routeTechCrunchCategory } from './ingest';
 import { acquireNewsRefreshLease, hasNewsDatabase, loadStoredNews, releaseNewsRefreshLease, saveStoredNews } from './store';
+import { logNewsStorageFailure } from './diagnostics';
 import type { NewsSnapshot, NewsSourceHealth } from './types';
 
 export { NEWS_CATEGORIES, NEWS_SOURCES };
@@ -76,7 +77,7 @@ async function readSharedSnapshot(force = false): Promise<void> {
     try {
       const stored = await loadStoredNews();
       if (stored && (!current.snapshot || Date.parse(stored.checkedAt) >= Date.parse(current.snapshot.checkedAt))) current.snapshot = publicSnapshot(stored);
-    } catch { /* A refresh reports configured database failures without exposing credentials. */ }
+    } catch (error) { logNewsStorageFailure('snapshot-read', error); }
   })();
   try { await current.sharedRead; } finally { current.sharedRead = undefined; }
 }
@@ -90,7 +91,8 @@ export async function refreshNews(options: { force?: boolean } = {}): Promise<Ne
     let lease: string | null = null;
     if (persistent) {
       try { lease = await acquireNewsRefreshLease(); }
-      catch {
+      catch (error) {
+        logNewsStorageFailure('lease-acquire', error);
         const failed = failedPersistenceSnapshot(current.snapshot);
         current.snapshot = failed;
         return failed;
@@ -132,7 +134,8 @@ export async function refreshNews(options: { force?: boolean } = {}): Promise<Ne
         try {
           const archived = await saveStoredNews(snapshot, newlyFetched);
           if (archived) snapshot = { ...snapshot, articles: archived, storage: 'postgres' };
-        } catch {
+        } catch (error) {
+          logNewsStorageFailure('snapshot-save', error);
           snapshot = { ...snapshot, refreshState: 'failed', storageMessage: 'Persistent storage is unavailable; this instance is serving its memory cache.' };
         }
       }
@@ -140,7 +143,7 @@ export async function refreshNews(options: { force?: boolean } = {}): Promise<Ne
       current.snapshot = snapshot;
       return snapshot;
     } finally {
-      if (lease) await releaseNewsRefreshLease(lease).catch(() => undefined);
+      if (lease) await releaseNewsRefreshLease(lease).catch(error => logNewsStorageFailure('lease-release', error));
     }
   })();
   try { return await current.inflight; } finally { current.inflight = undefined; }
