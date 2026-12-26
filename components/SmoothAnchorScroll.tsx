@@ -29,6 +29,16 @@ export default function SmoothAnchorScroll() {
       const target = document.getElementById(id);
       if (!target) return;
 
+      // Bypass navigation and opt-in focus anchors must transfer keyboard
+      // focus, not just scroll.
+      // Keep the native fragment navigation (including the URL) intact.
+      if ((id === 'main-content' && a.classList.contains('skip-link')) || a.hasAttribute('data-focus-anchor')) {
+        cancelScroll?.();
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        return;
+      }
+
       // Use the nearest .snap-page container if present
       let container: HTMLElement | Window = window;
       let p: HTMLElement | null = target.parentElement;
