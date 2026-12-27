@@ -1,3 +1,4 @@
+import { DELAYED_REQUEST_GUIDE, ORLANDO_RECOVERY_NEWS } from '@/app/lib/security-editorial-20261227';
 import { SCYLLA_CLOUD_NEWS } from '@/app/lib/security-editorial-20261223';
 import { PIPEDREAM_NEWS, WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { ATHENE_INCIDENT_NEWS, SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
@@ -22,6 +23,8 @@ import { CONFIGURED_COMMERCE_NEWS, BUILD_SYSTEM_RETIREMENT_GUIDE } from '@/app/l
 jest.mock('@/components/editorial/Reading.module.css', () => ({}));
 
 it.each([
+  { article: ORLANDO_RECOVERY_NEWS, type: 'NewsArticle', related: DELAYED_REQUEST_GUIDE, parent: '/news', prepared: '2026-12-27' },
+  { article: DELAYED_REQUEST_GUIDE, type: 'BlogPosting', related: ORLANDO_RECOVERY_NEWS, parent: '/blog', prepared: '2026-12-27' },
   { article: ATHENE_INCIDENT_NEWS, type: 'NewsArticle', related: SUPPORT_RECOVERY_GUIDE, parent: '/news', prepared: '2026-12-15' },
   { article: SUPPORT_RECOVERY_GUIDE, type: 'BlogPosting', related: ATHENE_INCIDENT_NEWS, parent: '/blog', prepared: '2026-12-15' },
   { article: REDIS_DEVELOPMENT_NEWS, type: 'NewsArticle', related: CI_SIGNING_GUIDE, parent: '/news', prepared: '2026-12-17' },
