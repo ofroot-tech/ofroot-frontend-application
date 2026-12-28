@@ -1,18 +1,23 @@
 import type { SecurityArticleDraft } from './application-security-content';
 
-const hospitalUpdate = { label: 'Orlando Health cyber-event updates and FAQ, checked December 27', href: 'https://www.orlandohealth.com/updates' };
+const hospitalUpdate = { label: 'Orlando Health cyber-event updates and FAQ, checked December 28', href: 'https://www.orlandohealth.com/updates' };
 const retryReference = { label: 'AWS Builders’ Library: making retries safe with idempotent APIs', href: 'https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/' };
 const retentionReference = { label: 'Stripe API: idempotent requests and retention limits', href: 'https://docs.stripe.com/api/idempotent_requests' };
 
 export const ORLANDO_RECOVERY_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-12-27', sourcesCheckedAt: '2026-12-27',
+  kind: 'news', status: 'draft', preparedAt: '2026-12-27', sourcesCheckedAt: '2026-12-28',
   slug: 'orlando-health-containment-restoration-update', href: '/news/orlando-health-containment-restoration-update',
-  title: 'Orlando Health believes the attack is contained; recovery continues',
+  title: 'Orlando Health outlines an Epic reload and single-site testing',
   label: 'Signal / U.S. incident update',
-  description: 'The December 26 notice separates containment, application recovery and delayed transaction processing.',
-  summary: 'Orlando Health says it believes the cyberattack is contained and is seeking a consultant attestation before planning restoration with application vendors. Its December 26 update also says cafeteria payment devices are sending earlier transactions to banks. This is a partial recovery update, not a declaration that every system is restored.',
+  description: 'The December 27 update sets out the next Epic recovery steps; it does not announce a full return.',
+  summary: 'Orlando Health’s December 27 update expected hospital census reloading into Epic to begin that night, followed by testing at one facility. The notice does not confirm that either step has finished. The earlier containment statement and this recovery plan do not establish that Epic is back online across the network.',
   summarySourceIds: [1],
   sections: [
+    {
+      id: 'planned-steps', title: 'Treat the announced steps as a plan',
+      paragraphs: ['A planned start on December 27 is not evidence that the reload ran. Testing at one facility would not, by itself, establish readiness across the hospital network.'],
+      sourceIds: [1],
+    },
     {
       id: 'availability', title: 'Read each feature’s status separately',
       paragraphs: ['The notice’s MyChart FAQ lists some health-information features as available while scheduling, bill payment and prescription refill requests remain unavailable.'],
@@ -28,12 +33,12 @@ export const ORLANDO_RECOVERY_NEWS: SecurityArticleDraft = {
       paragraphs: ['For teams restoring an application, delayed work raises a separate integrity question: did a request finish even though its caller never received the answer? A timeout does not settle that question.', 'Our companion guide uses a fictional service-desk request to show how a retry can return the original ticket instead of creating a second one. It is general engineering guidance, not a claim that Orlando Health processed duplicates or uses this design.'],
     },
   ],
-  sourceNote: 'Checked December 27. Recovery claims are attributed to Orlando Health, not independently tested by OfRoot.',
+  sourceNote: 'December 27 plan checked December 28. OfRoot has not independently verified its execution or full-system recovery.',
   sources: [hospitalUpdate],
 };
 
 export const DELAYED_REQUEST_GUIDE: SecurityArticleDraft = {
-  kind: 'guide', status: 'draft', preparedAt: '2026-12-27', sourcesCheckedAt: '2026-12-27',
+  kind: 'guide', status: 'draft', preparedAt: '2026-12-27', sourcesCheckedAt: '2026-12-28',
   slug: 'retry-delayed-requests-without-duplicate-records', href: '/blog/retry-delayed-requests-without-duplicate-records',
   title: 'Your request timed out. Did it create the ticket?',
   label: 'Application security / Data integrity',
