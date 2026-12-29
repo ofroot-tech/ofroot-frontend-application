@@ -747,7 +747,7 @@ export const insights: Insight[] = [
   "updated": "December 28, 2026",
   "published": "2026-09-15",
   "modified": "2026-12-28",
-  "description": "A 7:10 p.m.",
+  "description": "A 7:10 p.m. repair inquiry receives a confirmation but has no callback owner. Trace it into the dispatcher’s actual queue.",
   "directAnswer": "A 7:10 p.m. repair inquiry receives a confirmation but has no callback owner. Trace it into the dispatcher’s actual queue. The first repair is a visible owner and next action under approved business hours, with a fallback when assignment fails.",
   "introduction": [],
   "outline": [
