@@ -90,6 +90,48 @@ describe('anchor scroll cleanup', () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
+  it('moves focus to main for skip navigation and retains native fragment behavior', () => {
+    const skip = document.createElement('a');
+    skip.href = '#main-content';
+    skip.className = 'skip-link';
+    document.body.prepend(skip);
+    const main = document.createElement('main');
+    main.id = 'main-content';
+    document.body.append(main);
+    main.scrollIntoView = jest.fn();
+    click(); // existing smooth scroll must be cleaned up before bypassing navigation.
+    skip.focus();
+    const activation = new MouseEvent('click', { bubbles: true, cancelable: true });
+    expect(skip.dispatchEvent(activation)).toBe(true);
+    expect(activation.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(main);
+    expect(main.getAttribute('tabindex')).toBe('-1');
+    expect(main.scrollIntoView).not.toHaveBeenCalled();
+    expect(snap.classList.contains('snap-disabled')).toBe(false);
+    expect(motionListeners.size).toBe(0);
+  });
+
+  it('supports opt-in focus anchors without changing ordinary scroll links', () => {
+    link.setAttribute('data-focus-anchor', '');
+    link.focus();
+    expect(click()).toBe(true);
+    expect(document.activeElement).toBe(target);
+    expect(target.scrollIntoView).not.toHaveBeenCalled();
+    link.removeAttribute('data-focus-anchor');
+    click();
+    expect(target.scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+  });
+
+  it('does not intercept modified skip navigation', () => {
+    link.className = 'skip-link';
+    target.id = 'main-content';
+    link.href = '#main-content';
+    link.focus();
+    click({ ctrlKey: true });
+    expect(document.activeElement).toBe(link);
+    expect(target.hasAttribute('tabindex')).toBe(false);
+  });
+
   it('leaves modified clicks and new-tab links to the browser', () => {
     click({ ctrlKey: true });
     link.target = '_blank';
