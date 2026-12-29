@@ -10,7 +10,7 @@ function safeUrl(value:string, image=false) {
 
 /** Published Markdown is content, not executable HTML. Per-render instances
  * avoid changing other callers' parser state in a shared server process. */
-export async function renderBlogMarkdown(body:string):Promise<string> {
+export function renderBlogMarkdownSync(body:string):string {
   const renderer=new Renderer();
   renderer.html=({text})=>escapeHtml(text);
   renderer.link=function({href,title,tokens}) {
@@ -19,5 +19,9 @@ export async function renderBlogMarkdown(body:string):Promise<string> {
   };
   renderer.image=({href,title,text})=>safeUrl(href,true) ? `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy">` : escapeHtml(text);
   const parser=new Marked({renderer,walkTokens(token){ if(token.type==='heading' && token.depth===1) token.depth=2; }});
-  return await parser.parse(body);
+  return parser.parse(body, { async: false });
+}
+
+export async function renderBlogMarkdown(body:string):Promise<string> {
+  return renderBlogMarkdownSync(body);
 }

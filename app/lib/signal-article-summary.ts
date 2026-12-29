@@ -1,3 +1,4 @@
+import { REVIEWED_SIGNAL_TAKEAWAYS } from './reviewed-signal-takeaways';
 import { DELAYED_REQUEST_GUIDE } from './security-editorial-20261227';
 import { WORKSPACE_INVITATION_GUIDE } from './security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from './security-editorial-20261201';
@@ -17,6 +18,8 @@ import { AI_REQUEST_BUDGET_GUIDE } from './signal-weekly-20261210';
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  const reviewed = REVIEWED_SIGNAL_TAKEAWAYS[article.sourcePath];
+  if (reviewed) return reviewed;
   if (article.sourcePath === DELAYED_REQUEST_GUIDE.href) {
     return [
       'In this fictional test design, REQ-17 creates TICKET-42 but its response is lost. The intended result remains one ticket for the Room 2 repair.',

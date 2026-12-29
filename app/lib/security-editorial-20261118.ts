@@ -43,40 +43,60 @@ export const SMS_PHISHING_NEWS: SecurityArticleContent = {
 };
 
 export const ACCOUNT_RECOVERY_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-19', sourcesCheckedAt: '2026-11-19', kind: 'guide',
-  slug: 'review-account-recovery-and-mfa-changes', href: guidePath,
-  title: 'Review account recovery as carefully as sign-in',
-  label: 'Application security / Practical guide',
-  description: 'A small review plan for password resets, authentication-factor changes and the support processes around them.',
-  summary: 'An account’s protection includes the ways someone can get back in or change its security settings. Map those routes, choose authentication that fits the risk, and test the transitions with synthetic accounts. Keep a clear record of expected behavior, observed results and unresolved questions.',
-  sections: [
+  "publishedAt": "2026-11-19",
+  "sourcesCheckedAt": "2026-11-19",
+  "kind": "guide",
+  "slug": "review-account-recovery-and-mfa-changes",
+  "href": "/blog/review-account-recovery-and-mfa-changes",
+  "title": "Test MFA replacement with and without the existing factor",
+  "label": "Application security / Practical guide",
+  "description": "Use one test account and two browser sessions to check whether a session alone can replace an authentication factor. The legitimate replacement must work with the required proof; the session-only attempt must leave the factor unchanged.",
+  "summary": "Use one test account and two browser sessions to check whether a session alone can replace an authentication factor. The legitimate replacement must work with the required proof; the session-only attempt must leave the factor unchanged. Test lost-factor recovery separately.",
+  "sections": [
     {
-      id: 'context', title: 'Why review this now?',
-      paragraphs: ['Our companion summary covers DOJ’s November 17 sentencing update about intrusions from 2021–2023. The case is context for this guide, not evidence that your application is compromised. The checks below are OfRoot’s engineering recommendations.'],
-      sourceIds: [1],
+      "id": "a-session-should-not-be-enough-to-replace-mfa",
+      "title": "A session should not be enough to replace MFA",
+      "paragraphs": [],
+      "markdown": "Multifactor authentication, or MFA, adds proof beyond a password. Replacing that proof is a sensitive account change: someone holding a session should not automatically gain control of the next sign-in.\n\nOWASP recommends reauthentication with an existing enrolled factor and additional risk checks before an ordinary factor replacement. Lost-factor recovery is a different flow; requiring a factor the person no longer has would make that flow unusable."
     },
     {
-      id: 'map', title: 'Map every way back into an account',
-      paragraphs: ['List password resets, lost-factor recovery, phone-number updates, new-device enrollment and support-assisted recovery. For each route, identify the requesting role, the proof required and the access granted after completion.', 'Include the systems your team depends on, such as the identity provider and support console. An application review should identify who owns those controls before proposing changes.'],
+      "id": "alice-s-session-cannot-replace-alice-s-factor",
+      "title": "Alice’s session cannot replace Alice’s factor",
+      "paragraphs": [],
+      "markdown": "Use a fictional account in an isolated test app. Alice has an enrolled security key. One test browser has her active session but cannot use that key; Alice’s own browser can complete the key challenge. The exercise represents a stolen-session risk without using a real stolen session.\n\nBoth browsers attempt the same MFA-replacement action. These are illustrative expected outcomes, not measured results from a customer system.\n\n- Before: the session-only browser can enroll a replacement factor without proving control of the existing one.\n- Fix: the server requires and validates the existing-factor challenge before completing normal replacement; a client-side prompt alone is insufficient.\n- After: session-only replacement is denied and the enrolled factor stays unchanged. Alice completes the required challenge and can replace it.\n- Separate recovery check: a user who has lost every factor follows the approved recovery process; an unverified request must not silently fall back to the normal replacement endpoint."
     },
     {
-      id: 'authentication', title: 'Choose a phishing-resistant option where it fits',
-      paragraphs: ['NIST explains that manually entered one-time codes are not phishing-resistant. Its guidance describes cryptographic methods that bind authentication to the legitimate verifier. Evaluate an appropriate passkey or security-key implementation for sensitive roles, including the recovery path that supports it.', 'Do not describe a stronger sign-in method as a complete solution. Record fallback behavior, provider dependencies and the cases your team has not tested. NIST assurance-level requirements have their own scope; citing the guidance does not certify your application.'],
-      sourceIds: [2],
+      "id": "check-where-the-same-change-can-happen",
+      "title": "Check where the same change can happen",
+      "paragraphs": [],
+      "markdown": "The account-settings screen may enforce the rule while a mobile API or support console skips it. Follow the factor replacement through each place that can perform it. Also check whether a phone-number update changes the destination for future recovery codes.\n\nFor support-assisted recovery, ask what evidence the operator needs and what happens when that evidence is missing. A recovery exception should not become an undocumented shortcut around the normal proof."
     },
     {
-      id: 'factor-changes', title: 'Protect changes to authentication factors',
-      paragraphs: ['OWASP treats factor replacement as a high-risk action. It recommends reauthentication with an existing enrolled factor and additional risk checks rather than trusting the current session alone.', 'Review how a request reaches support, what evidence an operator checks and who can approve an exception. Agree on an escalation path for cases the normal process cannot safely resolve.'],
-      sourceIds: [3],
+      "id": "a-stronger-sign-in-method-needs-a-usable-recovery-path",
+      "title": "A stronger sign-in method needs a usable recovery path",
+      "paragraphs": [],
+      "markdown": "NIST distinguishes phishing-resistant methods from manually entered one-time codes, which can be relayed to an impostor. Evaluate a suitable passkey or security-key implementation, especially for sensitive roles, alongside its fallback and recovery behavior.\n\nA passkey does not by itself fix a support process that grants replacement access too easily. Test legitimate recovery as well as rejection. Citing NIST guidance is not a claim that the application meets a particular assurance level."
     },
     {
-      id: 'test', title: 'Test one transition with synthetic accounts',
-      paragraphs: ['Choose an authorized test environment and a single change, such as replacing an enrolled factor. Write down what an authorized user should be able to do and what a different user or incomplete request must not be able to do. Exercise both paths and preserve only the evidence needed for review.', 'Check that legitimate recovery still works after a fix. Record the version, owner, rollback approach and any excluded provider behavior. Keep real customer records and live recovery secrets out of test fixtures and shared reports.'],
-    },
-    {
-      id: 'scanner-limits', title: 'Use repository checks for the questions they can answer',
-      paragraphs: ['OfRoot Repository Check can flag selected credential and code patterns in a staged Git snapshot. It does not test phone-number ownership, a support conversation, an identity-provider configuration or the full recovery workflow. Its report is one input to human review.', 'Use an application security engagement when you need help tracing these paths, fixing findings or arranging an authorized penetration test with approved specialists.'],
-    },
+      "id": "what-this-check-proves",
+      "title": "What this check proves",
+      "paragraphs": [],
+      "markdown": "The example answers one question: can the tested session replace its factor without the required proof? It does not test phone-number ownership, every identity-provider setting or a real support conversation. OfRoot Repository Check can flag selected staged-code patterns, but these live decisions need application and process testing.\n\nDOJ’s sentencing update prompted this guide. Neither the case nor this fictional exercise establishes a vulnerability in your application."
+    }
   ],
-  sources,
+  "sources": [
+    {
+      "label": "DOJ sentencing release, November 17, 2026",
+      "href": "https://www.justice.gov/usao-cdca/pr/british-national-sentenced-6-years-federal-prison-hacking-companies-and-stealing-least"
+    },
+    {
+      "label": "NIST SP 800-63B-4, phishing resistance",
+      "href": "https://pages.nist.gov/800-63-4/sp800-63b.html#phishing"
+    },
+    {
+      "label": "OWASP Multifactor Authentication Cheat Sheet, changing factors",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html#changing-mfa-factors"
+    }
+  ],
+  "modifiedAt": "2026-12-28"
 };

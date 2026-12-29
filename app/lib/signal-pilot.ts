@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 export const SIGNAL_PILOT_LIMIT = 30;
 export type PilotArticle = {
-  slug:string; title:string; sourcePath:string; summary:string; publishedAt:string;
+  slug:string; title:string; sourcePath:string; summary:string; publishedAt:string; modifiedAt?:string;
   audio?:{ path:string; transcriptHash:string; sha256:string; durationSeconds:number };
 };
 

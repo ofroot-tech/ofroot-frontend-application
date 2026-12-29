@@ -42,36 +42,54 @@ export const OPTIMIZELY_NEWS: SecurityArticleContent = {
 };
 
 export const THIRD_PARTY_SCRIPT_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-19', sourcesCheckedAt: '2026-11-19', kind: 'guide',
-  slug: 'review-third-party-javascript-on-sensitive-pages', href: guidePath,
-  title: 'Review third-party JavaScript on your sensitive pages',
-  label: 'Application security / Practical guide',
-  description: 'A focused review of browser scripts, supplier permissions and a safe Content Security Policy rollout.',
-  summary: 'Start with one important user journey. Identify the scripts it loads, who can change them and the controls that limit their behavior. Test changes with synthetic data and keep a rollback ready. A passing repository scan cannot answer all of these browser and supplier questions.',
-  sections: [
+  "publishedAt": "2026-11-19",
+  "sourcesCheckedAt": "2026-11-19",
+  "kind": "guide",
+  "slug": "review-third-party-javascript-on-sensitive-pages",
+  "href": "/blog/review-third-party-javascript-on-sensitive-pages",
+  "title": "Test which third-party scripts your sensitive pages allow",
+  "label": "Application security / Practical guide",
+  "description": "On a test checkout, keep the required payment script, remove an unnecessary widget and check whether an unapproved script can still run. The worked example shows what CSP report-only mode tells you, what enforcement changes and where supplier trust remains.",
+  "summary": "On a test checkout, keep the required payment script, remove an unnecessary widget and check whether an unapproved script can still run. The worked example shows what CSP report-only mode tells you, what enforcement changes and where supplier trust remains.",
+  "sections": [
     {
-      id: 'context', title: 'Use the incident as context, not a diagnosis',
-      paragraphs: ['Optimizely’s corrected incident report is context for this guide. It is not evidence that your site is affected. The review below is OfRoot’s engineering advice.'],
-      sourceIds: [1],
+      "id": "start-with-one-page-that-handles-sensitive-actions",
+      "title": "Start with one page that handles sensitive actions",
+      "paragraphs": [],
+      "markdown": "Open a test checkout or account-recovery flow and inspect the scripts the browser actually loads. Include tag managers, widgets and scripts injected by other scripts. The repository alone may not show the final list.\n\nFor each script, ask whether the page needs it and who can publish changes to it. Removing an unnecessary script eliminates that dependency from the page. An allowed supplier remains a source of code your visitors trust."
     },
     {
-      id: 'inventory', title: 'List the code your visitors actually receive',
-      paragraphs: ['Choose an authorized test environment and trace one journey, such as checkout or account recovery. Record each script, its purpose and owner, including code introduced by tag managers and embedded services. Check the browser’s loaded resources as well as the repository.', 'Ask whether each script needs to run on that page. Record who can publish supplier-side changes and whether your team can review that history. OWASP’s guidance treats third-party JavaScript as part of the application’s security risk.'],
-      sourceIds: [2],
+      "id": "a-checkout-needs-payment-code-not-every-widget",
+      "title": "A checkout needs payment code, not every widget",
+      "paragraphs": [],
+      "markdown": "This fictional checkout loads a required payment-provider script and a nonessential analytics widget. Use synthetic orders and the payment provider’s test mode. Add a harmless test script from an unapproved origin that only sets a visible test marker.\n\nThe results below illustrate a CSP rollout. Keep any existing enforced policy while trying a candidate report-only policy. Report-only mode observes violations; it does not prevent the test script from running.\n\n- Before: the unapproved test script runs and its marker appears.\n- Report-only candidate: the test script still runs, but the policy reports the violation. This is observation, not a successful block.\n- Change: remove the unnecessary widget and enforce a tested policy that permits required resources and rejects the test script’s origin.\n- After: the unapproved script is blocked and no marker appears; the approved payment test flow still completes."
     },
     {
-      id: 'policy', title: 'Test a browser policy before enforcing it',
-      paragraphs: ['A Content Security Policy restricts what a page may load or execute. MDN describes a report-only mode that reports policy violations without blocking them. Use it to observe compatibility before deciding what to enforce; report-only mode itself does not prevent execution.', 'Keep any existing enforced policy in place while evaluating a candidate. Test approved scripts and expected rejection cases. Do not treat a broad domain allowlist as proof that code served by an allowed supplier is trustworthy.'],
-      sourceIds: [3],
+      "id": "a-policy-has-limits-even-when-the-test-passes",
+      "title": "A policy has limits even when the test passes",
+      "paragraphs": [],
+      "markdown": "A CSP that permits a payment supplier does not prove every script that supplier serves is safe. Review supplier-side publishing permissions and change history as well as browser restrictions. A broad allowlist can leave more code trusted than the page needs.\n\nExercise the real user steps before enforcing a candidate: embedded fields, authentication redirects and error states can load different resources. If a required step fails, narrow the compatibility issue rather than disabling the whole policy."
     },
     {
-      id: 'evidence', title: 'Keep the test useful and reversible',
-      paragraphs: ['Use synthetic accounts and payment test modes. Confirm the legitimate journey still works, capture only the evidence needed and assign an owner to unresolved findings. Review what policy reports contain before sending them to another service; page addresses can carry private information.', 'Record the tested version, policy, exclusions and rollback. Have a person review the result before changing production. A quiet report can reflect limited test coverage, so write down what you exercised.'],
-    },
-    {
-      id: 'review', title: 'Combine repository checks with application testing',
-      paragraphs: ['OfRoot Repository Check reports selected patterns in staged Git content. It does not inspect a vendor account, monitor a live browser or establish whether an incident occurred.', 'OfRoot can help map these dependencies, fix findings and retest the workflow. Where a penetration test is useful, we arrange the authorized scope with approved security specialists.'],
-    },
+      "id": "keep-policy-reports-from-becoming-a-data-leak",
+      "title": "Keep policy reports from becoming a data leak",
+      "paragraphs": [],
+      "markdown": "Review report contents before sending them to a third-party collector. Page URLs can contain private identifiers or parameters. Use synthetic data for the rollout and inspect both the blocked script and the working checkout, rather than treating an empty report as proof of safety.\n\nOptimizely’s corrected Web Experimentation report is context for this guide, not evidence that your site is affected. A staged repository scan also cannot inspect a vendor account or determine what ran in a visitor’s browser."
+    }
   ],
-  sources,
+  "sources": [
+    {
+      "label": "Optimizely incident report, November 17; corrected November 18, 2026",
+      "href": "https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf"
+    },
+    {
+      "label": "OWASP Third Party JavaScript Management Cheat Sheet",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html"
+    },
+    {
+      "label": "MDN: Content Security Policy",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+    }
+  ],
+  "modifiedAt": "2026-12-28"
 };
