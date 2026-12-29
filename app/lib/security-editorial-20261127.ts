@@ -44,47 +44,64 @@ export const MYCOLORADO_NEWS: SecurityArticleContent = {
 };
 
 export const DOCUMENT_ACCESS_GUIDE: SecurityArticleContent = {
-  publishedAt: '2026-11-28', modifiedAt: '2026-12-08', sourcesCheckedAt: '2026-12-08', kind: 'guide',
-  slug: 'check-document-access-on-every-download', href: guidePath,
-  title: 'Check private document access on every download',
-  label: 'Application security / Practical guide',
-  description: 'A focused review of who can retrieve private files, how sharing works and what happens when permission changes.',
-  summary: 'Choose one private-document workflow and map every way its files can be retrieved. Use synthetic documents and test accounts to check the owner, another user and another tenant. Review direct storage links and sharing lifetimes separately from application sessions, then record both allowed and denied results.',
-  sections: [
+  "publishedAt": "2026-11-28",
+  "modifiedAt": "2026-12-28",
+  "sourcesCheckedAt": "2026-12-08",
+  "kind": "guide",
+  "slug": "check-document-access-on-every-download",
+  "href": "/blog/check-document-access-on-every-download",
+  "title": "Test private file access with two users and one PDF",
+  "label": "Application security / Practical guide",
+  "description": "Alice owns a private PDF. Bob works at the same company but has no permission to read it.",
+  "summary": "Alice owns a private PDF. Bob works at the same company but has no permission to read it. Send the same download request as each user: Alice should receive the PDF, and Bob should receive a denial without private content or metadata. Then check previews and storage-link lifetimes separately.",
+  "sections": [
     {
-      id: 'context', title: 'Start with the file’s intended audience',
-      paragraphs: ['Colorado’s current recovery update distinguishes working Digital ID access from unavailable wallet features. That is a reminder to check each retrieval path separately. The method here is OfRoot’s engineering analysis, not an explanation of that incident’s cause.', 'Choose a document type and define who should read it: its owner, a named collaborator, an approved support role or nobody outside one organization. Write down sharing, expiry and revocation expectations before choosing the storage mechanism. Public assets require a different policy from private uploads.'],
-      sourceIds: [1],
+      "id": "alice-s-pdf-must-stay-private-from-bob",
+      "title": "Alice’s PDF must stay private from Bob",
+      "paragraphs": [],
+      "markdown": "In this fictional test, Alice and Bob are ordinary users in the same company. Alice owns sample.pdf, stored as document doc-123. Sharing is disabled, so only Alice should read it. Both users and the PDF are synthetic; this is not a finding about myColorado or an OfRoot customer.\n\nSend the same GET /api/documents/doc-123/download request once with Alice’s test session and once with Bob’s. The outcomes below illustrate the broken behavior and the intended correction; they are not results from a real system.\n\n- Before: Alice receives 200 and the PDF. Bob also receives 200 and Alice’s PDF.\n- Fix: the server derives identity from the verified session and checks permission for doc-123 before streaming a file or creating a download URL.\n- After: Alice receives 200 and the PDF. Bob receives 403 with no file content, private filename or private metadata.\n- Inspect the response body as well as the status. A 403 that still contains the PDF has not fixed the leak."
     },
     {
-      id: 'paths', title: 'Map all the ways the document can leave storage',
-      paragraphs: ['Include the main download, inline preview, thumbnail, mobile endpoint, export, background job and any direct object-storage URL. Record where each path checks permission and which identity reads the underlying file.', 'OWASP’s upload guidance addresses controlled storage and retrieval. A check on the upload form does not settle access through a second endpoint, a preview service or a bucket URL. Follow the same private-document policy through those paths.'],
-      sourceIds: [3],
+      "id": "check-permission-for-the-document-not-just-the-session",
+      "title": "Check permission for the document, not just the session",
+      "paragraphs": [],
+      "markdown": "“Signed in” and “allowed to read this file” are different decisions. Bob passes the sign-in check but fails the document rule. Looking up doc-123 only among documents the requester may read is one way to enforce that rule. A long, hard-to-guess identifier does not replace the check.\n\nUse your app’s actual sharing policy for the expected result. This example is owner-only; a product with approved collaborators must allow those readers while denying everyone else. If the product has separate organizations, add a cross-organization test too."
     },
     {
-      id: 'test-accounts', title: 'Compare access with synthetic users and documents',
-      paragraphs: ['In an authorized test environment, create synthetic files for two users and, where relevant, two tenants. Confirm each intended reader can retrieve the correct file. Then use the test accounts to check that requests for the other user’s or tenant’s file are denied.', 'Check file content and metadata as well as response codes. A denied download should not still reveal a preview, filename or sensitive description outside the intended policy. OWASP emphasizes object-level permission checks even when identifiers are long or difficult to guess.'],
-      sourceIds: [2],
+      "id": "a-protected-download-does-not-protect-every-preview",
+      "title": "A protected download does not protect every preview",
+      "paragraphs": [],
+      "markdown": "Repeat the relevant permission check for the preview, thumbnail, mobile endpoint and export. They may reach a different handler or storage path. Test whether Bob can obtain file content or private metadata through each applicable route.\n\nOWASP’s upload guidance covers controlled storage and retrieval. A private upload form does not make a public bucket URL private. Keep the synthetic file’s policy consistent wherever it can leave storage."
     },
     {
-      id: 'partial-restoration', title: 'One working feature does not verify private-file access',
-      paragraphs: ['This fictional example uses an isolated test app, users A and B, and one PDF named DEMO-17 owned by A. A restored account card opens for both users. That result checks the card, not the PDF download or preview. The following are expected outcomes, not a test we ran.'],
-      points: ['When the file workflow is enabled, A should retrieve DEMO-17 through each supported download and preview route.', 'B should receive a definite permission denial with no PDF, preview or private metadata. A hidden button or timeout is insufficient evidence.', 'If file retrieval is intentionally still disabled, keep it unavailable for both users and record that state. Do not report the file workflow as restored until allowed and denied reads have been checked.'],
-      sourceIds: [2, 3],
+      "id": "an-s3-presigned-url-is-a-bearer-link",
+      "title": "An S3 presigned URL is a bearer link",
+      "paragraphs": [],
+      "markdown": "AWS describes presigned URLs as bearer tokens: someone who possesses a valid URL can use its granted operation, repeatedly until its applicable expiration. Signing credentials and storage policies can shorten that lifetime. Logging out of your application alone does not cancel an issued URL.\n\nIf the product promises immediate withdrawal of access, choose a delivery path that checks current permission for each new request. For example, an authenticated handler can check access and stream the private file without exposing a reusable storage URL. That can stop future requests after revocation; it cannot erase copies already downloaded."
     },
     {
-      id: 'sharing', title: 'Treat a storage link as its own access decision',
-      paragraphs: ['For S3, AWS describes presigned URLs as bearer tokens: possession can grant the specified access, and a URL can be used repeatedly before its applicable expiration. Its lifetime is also limited by the signing credentials and relevant storage policies.', 'Check who can create a link, which object and operation it allows, where it is exposed and how long it remains usable. Revoking an application session does not by itself establish that an already issued storage URL is invalid. If the product requires immediate withdrawal of access, choose and test a mechanism that enforces that requirement.'],
-      sourceIds: [4],
-    },
-    {
-      id: 'changes', title: 'Retest after permissions or ownership change',
-      paragraphs: ['Change the synthetic user’s role, remove a collaborator or move the test document between permitted scopes. Recheck application endpoints and previously issued links against the documented policy, including any allowed delay before access ends.', 'Keep customer documents, live credentials and production storage out of the experiment. Record unresolved paths with an owner and next action rather than treating a hidden download button as evidence that access has been revoked.'],
-    },
-    {
-      id: 'handoff', title: 'Keep evidence that another engineer can assess',
-      paragraphs: ['Record the environment, document type, test identities, relevant role or tenant, expected access and actual result. Include link-expiry behavior without copying usable signed URLs or secret values into a report.', 'Retest authorized workflows after a fix and keep a rollback plan that preserves the private-file policy. This review addresses one part of application security; it does not certify an application or establish that any particular incident has been fully resolved.'],
-    },
+      "id": "remove-access-then-repeat-the-same-request",
+      "title": "Remove access, then repeat the same request",
+      "paragraphs": [],
+      "markdown": "For an app with sharing, grant Bob access to a synthetic file, confirm the allowed download, then remove the grant. Test the application endpoint and any previously issued link against the lifetime your product promises. A hidden button does not prove either one stopped working.\n\nKeep usable signed URLs and real documents out of shared reports. The useful evidence is which test identity could retrieve which synthetic file before and after the change. Colorado’s incident prompted this guide; its public update does not establish the technical cause."
+    }
   ],
-  sources,
+  "sources": [
+    {
+      "label": "Colorado: myColorado incident update and FAQ",
+      "href": "https://mycolorado.gov/"
+    },
+    {
+      "label": "OWASP Insecure Direct Object Reference Prevention Cheat Sheet",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "label": "OWASP File Upload Cheat Sheet",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+    },
+    {
+      "label": "AWS: Download and upload objects with presigned URLs",
+      "href": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+    }
+  ]
 };

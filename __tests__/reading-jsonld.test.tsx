@@ -1,3 +1,6 @@
+import { MAIL_ASSURE_NEWS, SAAS_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261123';
+import { IVANTI_INTEGRATION_NEWS, APPLICATION_CREDENTIAL_INVENTORY_GUIDE } from '@/app/lib/security-editorial-20261224';
+import { ADMINER_PATCH_NEWS, RUNNING_ADMINER_GUIDE } from '@/app/lib/security-editorial-20261226';
 import { DELAYED_REQUEST_GUIDE, ORLANDO_RECOVERY_NEWS } from '@/app/lib/security-editorial-20261227';
 import { SCYLLA_CLOUD_NEWS } from '@/app/lib/security-editorial-20261223';
 import { PIPEDREAM_NEWS, WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
@@ -23,6 +26,12 @@ import { CONFIGURED_COMMERCE_NEWS, BUILD_SYSTEM_RETIREMENT_GUIDE } from '@/app/l
 jest.mock('@/components/editorial/Reading.module.css', () => ({}));
 
 it.each([
+  { article: MAIL_ASSURE_NEWS, type: 'NewsArticle', related: SAAS_RECOVERY_GUIDE, parent: '/news', prepared: '2026-11-23' },
+  { article: SAAS_RECOVERY_GUIDE, type: 'BlogPosting', related: MAIL_ASSURE_NEWS, parent: '/blog', prepared: '2026-11-23' },
+  { article: IVANTI_INTEGRATION_NEWS, type: 'NewsArticle', related: APPLICATION_CREDENTIAL_INVENTORY_GUIDE, parent: '/news', prepared: '2026-12-24' },
+  { article: APPLICATION_CREDENTIAL_INVENTORY_GUIDE, type: 'BlogPosting', related: IVANTI_INTEGRATION_NEWS, parent: '/blog', prepared: '2026-12-24' },
+  { article: ADMINER_PATCH_NEWS, type: 'NewsArticle', related: RUNNING_ADMINER_GUIDE, parent: '/news', prepared: '2026-12-26' },
+  { article: RUNNING_ADMINER_GUIDE, type: 'BlogPosting', related: ADMINER_PATCH_NEWS, parent: '/blog', prepared: '2026-12-26' },
   { article: ATHENE_INCIDENT_NEWS, type: 'NewsArticle', related: SUPPORT_RECOVERY_GUIDE, parent: '/news', prepared: '2026-12-15' },
   { article: SUPPORT_RECOVERY_GUIDE, type: 'BlogPosting', related: ATHENE_INCIDENT_NEWS, parent: '/blog', prepared: '2026-12-15' },
   { article: REDIS_DEVELOPMENT_NEWS, type: 'NewsArticle', related: CI_SIGNING_GUIDE, parent: '/news', prepared: '2026-12-17' },
@@ -31,22 +40,22 @@ it.each([
   { article: PORTAL_EXPORT_GUIDE, type: 'BlogPosting', related: VOYA_PORTAL_NEWS, parent: '/blog', prepared: '2026-12-21' },
   { article: AGENT_SKILLS_NEWS, type: 'NewsArticle', related: SKILL_EXECUTION_GUIDE, parent: '/news', prepared: '2026-12-22' },
   { article: SKILL_EXECUTION_GUIDE, type: 'BlogPosting', related: AGENT_SKILLS_NEWS, parent: '/blog', prepared: '2026-12-22' },
-])('keeps $article.slug unpublished as $type with matching sources and links', ({ article, type, related, parent, prepared }) => {
+])('publishes $article.slug as $type with matching sources and links', ({ article, type, related, parent }) => {
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ headline: article.title, url: `https://www.ofroot.technology${article.href}`, dateCreated: prepared, creativeWorkStatus: 'Draft', inLanguage: 'en-US', author: { name: 'OfRoot Technology' }, publisher: { name: 'OfRoot Technology' } });
-  for (const field of ['datePublished', 'dateModified', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
+  expect(schema).toMatchObject({ headline: article.title, url: `https://www.ofroot.technology${article.href}`, datePublished: '2026-12-28', dateModified: '2026-12-28', inLanguage: 'en-US', author: { name: 'OfRoot Technology' }, publisher: { name: 'OfRoot Technology' } });
+  for (const field of ['dateCreated', 'creativeWorkStatus', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
   expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
   expect(graphs.find(item => item['@type'] === 'BreadcrumbList').itemListElement.map((item: { item: string }) => item.item)).toEqual([`https://www.ofroot.technology${parent}`, `https://www.ofroot.technology${article.href}`]);
-  expect(html).toContain('Draft for review');
+  expect(html).not.toContain('Draft for review');
   expect(html).toContain(`href="${related.href}"`);
   expect(html).toContain('href="/services/application-security"');
   const metadata = securityArticleMetadata(article);
-  expect(metadata.robots).toEqual({ index: false, follow: false });
-  expect(metadata.openGraph).not.toHaveProperty('publishedTime');
+  expect(metadata.robots).toBeUndefined();
+  expect(metadata.openGraph).toMatchObject({ publishedTime: '2026-12-28' });
   expect(metadata.alternates).toEqual({ canonical: article.href });
-  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(false);
+  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(false);
 });
 
@@ -108,7 +117,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-23', dateModified: '2026-11-23', headline: article.title, url: `https://www.ofroot.technology${article.href}` });
+  expect(schema).toMatchObject({ datePublished: '2026-11-23', dateModified: article.modifiedAt ?? article.publishedAt, headline: article.title, url: `https://www.ofroot.technology${article.href}` });
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('image');
@@ -117,7 +126,7 @@ it.each([
   expect(html).toContain(`href="${related.href}"`);
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.publishedAt });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.modifiedAt ?? article.publishedAt });
 });
 
 it.each([
@@ -129,7 +138,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-19', dateModified: '2026-11-19', url: `https://www.ofroot.technology${article.href}` });
+  expect(schema).toMatchObject({ datePublished: '2026-11-19', dateModified: article.modifiedAt ?? article.publishedAt, url: `https://www.ofroot.technology${article.href}` });
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('image');
@@ -138,7 +147,7 @@ it.each([
   expect(html).toContain(`href="${related.href}"`);
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.publishedAt });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.modifiedAt ?? article.publishedAt });
 });
 
 it.each([
@@ -151,7 +160,7 @@ it.each([
   expect(schema).toMatchObject({
     '@id': `${canonical}#article`, headline: article.title, description: article.description,
     url: canonical, mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-    datePublished: article.publishedAt, dateModified: article.publishedAt,
+    datePublished: article.publishedAt, dateModified: article.modifiedAt ?? article.publishedAt,
     author: { '@type': 'Organization', name: 'OfRoot Technology' },
     publisher: { '@type': 'Organization', name: 'OfRoot Technology' },
     articleSection: section, inLanguage: 'en-US', isAccessibleForFree: true,
@@ -212,7 +221,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-27', dateModified: '2026-11-27', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).toMatchObject({ datePublished: '2026-11-27', dateModified: article.modifiedAt ?? article.publishedAt, headline: article.title, url: 'https://www.ofroot.technology' + article.href });
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('image');
@@ -222,7 +231,7 @@ it.each([
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.publishedAt });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.modifiedAt ?? article.publishedAt });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });
@@ -234,7 +243,7 @@ it.each([
   const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
   const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
   const schema = graphs.find(item => item['@type'] === type);
-  expect(schema).toMatchObject({ datePublished: '2026-11-28', dateModified: '2026-12-08', headline: article.title, url: 'https://www.ofroot.technology' + article.href });
+  expect(schema).toMatchObject({ datePublished: '2026-11-28', dateModified: article.modifiedAt ?? article.publishedAt, headline: article.title, url: 'https://www.ofroot.technology' + article.href });
   expect(schema).not.toHaveProperty('dateCreated');
   expect(schema).not.toHaveProperty('creativeWorkStatus');
   expect(schema).not.toHaveProperty('image');
@@ -242,12 +251,12 @@ it.each([
   expect(html).not.toContain('Draft for review');
   expect(html).toContain('<time dateTime="2026-11-28">November 28, 2026</time>');
   expect(article.sourcesCheckedAt).toBe('2026-12-08');
-  expect(html).toContain('Updated <time dateTime="2026-12-08">December 8, 2026</time>');
+  expect(html).toContain(article.kind === 'guide' ? 'Updated <time dateTime="2026-12-28">December 28, 2026</time>' : 'Updated <time dateTime="2026-12-08">December 8, 2026</time>');
   expect(html).toContain('Sources checked <time dateTime="2026-12-08">December 8, 2026</time>');
   expect(html).toContain('href="' + related.href + '"');
   expect(html).toContain('href="/services/application-security"');
   expect(securityArticleMetadata(article).robots).toBeUndefined();
-  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: '2026-12-08' });
+  expect(securityArticleMetadata(article).openGraph).toMatchObject({ publishedTime: article.publishedAt, modifiedTime: article.modifiedAt ?? article.publishedAt });
   expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
 });

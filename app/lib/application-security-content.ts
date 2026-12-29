@@ -11,7 +11,7 @@ export type SecurityArticleContent = {
   sourceNote?: string;
   summary: string;
   summarySourceIds?: number[];
-  sections: Array<{ id: string; title: string; paragraphs: string[]; points?: string[]; sourceIds?: number[] }>;
+  sections: Array<{ id: string; title: string; paragraphs: string[]; points?: string[]; sourceIds?: number[]; markdown?: string }>;
   sources: Array<{ label: string; href: string }>;
 };
 
@@ -23,60 +23,45 @@ export type SecurityArticleDraft = Omit<SecurityArticleContent, 'publishedAt' | 
 export const SECURITY_SERVICE_PATH = '/services/application-security';
 
 export const SECURITY_GUIDE: SecurityArticleContent = {
-  kind: 'guide',
-  slug: 'application-security-review-and-penetration-testing',
-  href: '/blog/application-security-review-and-penetration-testing',
-  title: 'Application security: from review to penetration test to verified fix',
-  description: 'How to scope a web application or API security engagement, distinguish a review from a penetration test, and turn findings into checked fixes.',
-  label: 'Application security guide',
-  publishedAt: '2026-11-17',
-  summary: 'Start by agreeing which applications, APIs, accounts and environments are in scope. Review how the software handles access, data and dependencies, then use an authorized penetration test to investigate realistic attack paths. Rank findings by evidence and business impact, assign fixes, and retest the affected behavior. A clean report describes the checks performed and their limits; it cannot guarantee that an application has no vulnerabilities.',
-  sections: [
+  "kind": "guide",
+  "slug": "application-security-review-and-penetration-testing",
+  "href": "/blog/application-security-review-and-penetration-testing",
+  "title": "Security review or penetration test? Start with the question",
+  "description": "Alice owns quote Q-17; Bob has no access. Follow that fictional access-control failure from review to authorized testing to a repair that denies Bob while preserving Alice’s read.",
+  "label": "Application security guide",
+  "publishedAt": "2026-11-17",
+  "summary": "Alice owns quote Q-17; Bob has no access. Follow that fictional access-control failure from review to authorized testing to a repair that denies Bob while preserving Alice’s read. A useful finding makes that retest clear.",
+  "sections": [
     {
-      id: 'different-jobs', title: 'A review, a scan and a penetration test do different jobs.',
-      paragraphs: [
-        'A security review examines the application’s design, code and configuration. A vulnerability scan automates checks for known weaknesses. A penetration test uses a defined testing method to investigate whether weaknesses can be combined into an attack against an authorized target. Each contributes evidence, but none replaces the others.',
-        'For example, a dependency scan may identify an outdated package. A code review can establish where it is used. A tester can investigate whether the affected behavior is reachable within the agreed scope. Engineering work then removes the weakness and checks that the fix preserves the application’s intended behavior.',
-      ],
-      points: ['Choose the question before choosing a tool.', 'Record what was tested, what was excluded and what remains uncertain.', 'Include remediation and retesting in the plan.'],
+      "id": "a-quote-that-belongs-to-another-customer",
+      "title": "A quote that belongs to another customer",
+      "paragraphs": [],
+      "markdown": "This fictional example uses a sandbox quote portal. Alice owns quote Q-17; Bob is an ordinary user with no access to it. Both accounts are test accounts, and the quote contains invented data. The rule is simple: Alice can read Q-17; Bob cannot.\n\nA reviewer traces GET /api/quotes/Q-17 and finds a sign-in check without a quote-level permission check. Within written test authorization, a tester requests that same quote as Bob. The results below illustrate the failure and the intended retest; they are not results from an OfRoot engagement.\n\n- Before: Alice receives 200 and her quote; Bob also receives 200 and Alice’s quote.\n- Fix: the server checks whether the signed-in user may read Q-17 before returning its content.\n- After: Alice still receives 200 and her quote. Bob receives 403 with no quote content or private customer details.\n- Scope: obtain written authorization for the read test and the separate approve-quote action; a protected read does not prove approval is protected."
     },
     {
-      id: 'scope', title: 'Agree on permission and boundaries first.',
-      paragraphs: [
-        'Testing starts with written permission from the system owner. List the domains, APIs, environments, user roles, testing window and permitted methods. Confirm any hosting-provider or third-party restrictions before a specialist begins work.',
-        'Use representative test accounts and synthetic data where practical. If production testing is necessary, agree separately on safeguards, monitoring, stop conditions and an escalation contact. Destructive testing, social engineering and work against third-party systems need their own explicit authorization.',
-        'OfRoot coordinates formal penetration testing with client-approved security specialists. The tester, availability, scope, confidentiality and data access are agreed before an engagement is committed. OfRoot owns the engineering follow-through and client communication.',
-      ],
+      "id": "agree-on-what-the-tester-may-do",
+      "title": "Agree on what the tester may do",
+      "paragraphs": [],
+      "markdown": "Written authorization should name the application, environment, test accounts, permitted methods, dates and stop conditions. Use synthetic records where practical. Production testing, destructive actions, social engineering and third-party targets need explicit permission appropriate to their risk.\n\nOfRoot coordinates formal penetration testing with client-approved security specialists. The tester, availability, scope, confidentiality and data access are agreed before an engagement is committed. OfRoot owns the engineering follow-through and client communication."
     },
     {
-      id: 'review', title: 'Review the paths where trust changes.',
-      paragraphs: [
-        'Start where a request crosses a boundary: a visitor signs in, a user accesses a record, an uploaded file reaches a processor, or an integration receives permission to act. The important question is whether the server enforces the intended rule on every path.',
-        'OWASP’s Application Security Verification Standard provides security requirements for web applications and services. Its Web Security Testing Guide provides testing guidance. Select relevant checks and record the standard version rather than presenting a checklist as a certification.',
-      ],
-      points: ['Authentication, sessions and account recovery.', 'Authorization across users, roles and tenant boundaries.', 'Input handling, uploads, APIs, webhooks and business rules.', 'Dependencies, secrets, logging and deployment configuration.', 'For AI features: source permissions, tool access and human approval.'],
-      sourceIds: [1, 2],
-    },
-    {
-      id: 'findings', title: 'Make every finding useful to the people fixing it.',
-      paragraphs: [
-        'A useful finding explains the affected component, the conditions needed, the observed behavior and the potential impact. Include enough evidence to reproduce it safely without circulating customer records or live credentials. Separate a demonstrated issue from a hypothesis that still needs investigation.',
-        'Prioritize with the application’s actual exposure and business use in view. An internet-facing access-control failure may need immediate containment. An unused component may call for a different response. Record the owner and decision for each finding, including any accepted risk.',
-      ],
-    },
-    {
-      id: 'retest', title: 'Verify the fix and keep the evidence.',
-      paragraphs: [
-        'Retest the original failure and the neighboring permission or input rules. Check that the authorized workflow still works. A change to account recovery, for example, should prevent the reported abuse while still allowing the legitimate account owner to recover access.',
-        'The closing report should show which findings were fixed, retested, deferred or left open. Keep deployment and rollback instructions with the engineering handoff. A test is a view of a defined system at a defined time; later releases and newly disclosed vulnerabilities can change the picture.',
-      ],
-      points: ['Record the tested version and environment.', 'Keep evidence of the original issue and the retest.', 'Set an owner for future dependency and security updates.'],
-    },
+      "id": "a-finding-should-make-the-repair-clear",
+      "title": "A finding should make the repair clear",
+      "paragraphs": [],
+      "markdown": "For the quote example, the useful finding contains the affected endpoint, Bob’s test role, the permission rule, a sanitized request and the unexpected response. “Authorization needs improvement” gives the engineer too little to fix. Keep demonstrated access separate from possible consequences that were not tested.\n\nThe repair is complete for this finding when the original denied request fails and the legitimate request still works on the fixed version. A closing report should identify unresolved findings and excluded paths. That evidence answers the scoped question at the time of testing; it does not guarantee that the application has no other vulnerabilities."
+    }
   ],
-  sources: [
-    { label: 'OWASP Application Security Verification Standard 5.0.0', href: 'https://asvs.owasp.org/' },
-    { label: 'OWASP Web Security Testing Guide', href: 'https://owasp.org/projects/web-security-testing-guide' },
+  "sources": [
+    {
+      "label": "OWASP Application Security Verification Standard 5.0.0",
+      "href": "https://asvs.owasp.org/"
+    },
+    {
+      "label": "OWASP Web Security Testing Guide",
+      "href": "https://owasp.org/projects/web-security-testing-guide"
+    }
   ],
+  "modifiedAt": "2026-12-28"
 };
 
 export const SECURITY_NEWS: SecurityArticleContent = {
