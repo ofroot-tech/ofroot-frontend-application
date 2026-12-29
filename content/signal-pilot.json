@@ -4,6 +4,13 @@
   "basis": "Short extracts from already-published OfRoot-owned guides. No external publisher bodies or newly invented claims.",
   "articles": [
     {
+      "slug": "retry-delayed-requests-without-duplicate-records",
+      "title": "Your request timed out. Did it create the ticket?",
+      "sourcePath": "/blog/retry-delayed-requests-without-duplicate-records",
+      "summary": "In a fictional service-desk example, REQ-17 creates TICKET-42 but loses the response. A fresh create request can add a duplicate. Keep the original ID and inputs, recover the receiver’s result within its documented retry window, and check concurrency and permissions separately. These are expected outcomes for a test design, not a test we ran.",
+      "publishedAt": "2026-12-28"
+    },
+    {
       "slug": "nonprofit-municipal-website-redesign-cost",
       "title": "What Does It Cost to Redesign a Nonprofit or Municipal Website?",
       "sourcePath": "/insights/nonprofit-municipal-website-redesign-cost",

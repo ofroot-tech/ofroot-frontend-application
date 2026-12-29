@@ -1,3 +1,4 @@
+import { sendOutboundEmail } from '@/app/lib/outbound-email';
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { fail, ok } from '@/app/lib/response';
@@ -90,7 +91,7 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      const providerRes = await fetch('https://api.resend.com/emails', {
+      const providerRes = await sendOutboundEmail({
         method: 'POST',
         headers: {
           Authorization: `Bearer ${resendApiKey}`,

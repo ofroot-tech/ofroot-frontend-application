@@ -10,6 +10,7 @@ jest.mock('@/app/lib/supabase-store', () => ({
 describe('production inquiry capture preservation', () => {
   const realFetch = global.fetch;
   const originalKey = process.env.RESEND_API_KEY;
+  const originalEmailFlag = process.env.OFROOT_EMAIL_SENDING_ENABLED;
   const fetchMock = jest.fn();
   const capture = jest.mocked(createSalesInquiryRecord);
   const persistStatus = jest.mocked(updateSalesInquiryNotifications);
@@ -19,6 +20,7 @@ describe('production inquiry capture preservation', () => {
     POST(new Request('http://localhost/api/sales-inquiry', { method: 'POST', body: JSON.stringify(body) }));
 
   beforeEach(() => {
+    process.env.OFROOT_EMAIL_SENDING_ENABLED = 'true';
     process.env.RESEND_API_KEY = 'synthetic-test-key';
     capture.mockReset().mockResolvedValue({ id: 1 } as Awaited<ReturnType<typeof createSalesInquiryRecord>>);
     persistStatus.mockReset().mockResolvedValue(true);
@@ -28,10 +30,25 @@ describe('production inquiry capture preservation', () => {
   });
 
   afterEach(() => {
+    if (originalEmailFlag === undefined) delete process.env.OFROOT_EMAIL_SENDING_ENABLED;
+    else process.env.OFROOT_EMAIL_SENDING_ENABLED = originalEmailFlag;
     global.fetch = realFetch;
     if (originalKey === undefined) delete process.env.RESEND_API_KEY;
     else process.env.RESEND_API_KEY = originalKey;
     warnings.mockRestore();
+  });
+
+  it('saves an inquiry while email is off, even when a provider key exists', async () => {
+    delete process.env.OFROOT_EMAIL_SENDING_ENABLED;
+    const response = await inquiry();
+    expect(response.status).toBe(200);
+    expect(capture).toHaveBeenCalledWith(expect.objectContaining({
+      payload: expect.objectContaining({ notifications: expect.objectContaining({
+        founder: { status: 'paused' }, acknowledgement: { status: 'paused' },
+      }) }),
+    }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(persistStatus).not.toHaveBeenCalled();
   });
 
   it('retains form attribution and initializes the owner follow-up pipeline before either email is requested', async () => {

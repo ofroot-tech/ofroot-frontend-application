@@ -16,9 +16,10 @@ const subscriber: SignalSubscriber = { id: '38bcdb81-650f-4f1e-b0bc-5999ef15527a
 const row = (overrides: Record<string, unknown> = {}) => ({ id: subscriber.id, email: subscriber.email, status: subscriber.status, topics: subscriber.topics, content: subscriber.content, frequency: subscriber.frequency, confirmed_at: subscriber.confirmedAt, next_send_at: subscriber.nextSendAt, last_sent_at: null, token_version: subscriber.tokenVersion, ...overrides });
 const signup = { email: ' Reader@Example.COM ', topics: ['ai', 'policy'], content: 'both', frequency: 'weekly', consent: true, website: '' };
 const query = jest.fn();
-const savedEnv = { secret: process.env.SIGNAL_SUBSCRIPTION_SECRET, database: process.env.NEWS_DATABASE_URL, resend: process.env.RESEND_API_KEY, vercel: process.env.VERCEL_URL };
+const savedEnv = { secret: process.env.SIGNAL_SUBSCRIPTION_SECRET, database: process.env.NEWS_DATABASE_URL, resend: process.env.RESEND_API_KEY, vercel: process.env.VERCEL_URL, emailFlag: process.env.OFROOT_EMAIL_SENDING_ENABLED };
 
 beforeEach(() => {
+  process.env.OFROOT_EMAIL_SENDING_ENABLED = 'true';
   jest.clearAllMocks(); jest.useFakeTimers(); jest.setSystemTime(new Date('2026-10-28T12:00:00.000Z'));
   process.env.SIGNAL_SUBSCRIPTION_SECRET = 'test-signal-subscription-secret-with-enough-entropy';
   process.env.NEWS_DATABASE_URL = 'postgresql://unit-test.invalid/signal';
@@ -31,7 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   jest.useRealTimers();
-  for (const [name, value] of Object.entries({ SIGNAL_SUBSCRIPTION_SECRET: savedEnv.secret, NEWS_DATABASE_URL: savedEnv.database, RESEND_API_KEY: savedEnv.resend, VERCEL_URL: savedEnv.vercel })) {
+  for (const [name, value] of Object.entries({ SIGNAL_SUBSCRIPTION_SECRET: savedEnv.secret, NEWS_DATABASE_URL: savedEnv.database, RESEND_API_KEY: savedEnv.resend, VERCEL_URL: savedEnv.vercel, OFROOT_EMAIL_SENDING_ENABLED: savedEnv.emailFlag })) {
     if (value === undefined) delete process.env[name]; else process.env[name] = value;
   }
 });

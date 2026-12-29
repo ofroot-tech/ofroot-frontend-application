@@ -1,3 +1,4 @@
+import { DELAYED_REQUEST_GUIDE, ORLANDO_RECOVERY_NEWS } from '@/app/lib/security-editorial-20261227';
 import { SCYLLA_CLOUD_NEWS } from '@/app/lib/security-editorial-20261223';
 import { PIPEDREAM_NEWS, WORKSPACE_INVITATION_GUIDE } from '@/app/lib/security-editorial-20261207';
 import { ATHENE_INCIDENT_NEWS, SUPPORT_RECOVERY_GUIDE } from '@/app/lib/security-editorial-20261215';
@@ -49,6 +50,25 @@ it.each([
   expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(false);
 });
 
+
+it.each([
+  { article: ORLANDO_RECOVERY_NEWS, type: 'NewsArticle', related: DELAYED_REQUEST_GUIDE, parent: '/news' },
+  { article: DELAYED_REQUEST_GUIDE, type: 'BlogPosting', related: ORLANDO_RECOVERY_NEWS, parent: '/blog' },
+])('publishes $article.slug with the actual release date and discovery entry', ({ article, type, related, parent }) => {
+  const html = renderToStaticMarkup(<SecurityArticle article={article} related={related} />);
+  const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1])).flat();
+  const schema = graphs.find(item => item['@type'] === type);
+  expect(schema).toMatchObject({ datePublished: '2026-12-28', dateModified: '2026-12-28', headline: article.title, url: 'https://www.ofroot.technology' + article.href, inLanguage: 'en-US', author: { name: 'OfRoot Technology' }, publisher: { name: 'OfRoot Technology' } });
+  for (const field of ['dateCreated', 'creativeWorkStatus', 'image', 'audio']) expect(schema).not.toHaveProperty(field);
+  expect(schema.citation.map((source: { url: string }) => source.url)).toEqual(article.sources.map(source => source.href));
+  expect(graphs.find(item => item['@type'] === 'BreadcrumbList').itemListElement.map((item: { item: string }) => item.item)).toEqual(['https://www.ofroot.technology' + parent, 'https://www.ofroot.technology' + article.href]);
+  expect(html).not.toContain('Draft for review');
+  expect(html).toContain('href="' + related.href + '"');
+  expect(html).toContain('href="/services/application-security"');
+  expect(securityArticleMetadata(article).robots).toBeUndefined();
+  expect([...SECURITY_EDITORIAL_NEWS, ...SECURITY_EDITORIAL_GUIDES].some(item => item.href === article.href)).toBe(true);
+  expect(manifest.articles.some(item => item.sourcePath === article.href)).toBe(article.kind === 'guide');
+});
 
 test('publishes the reviewed Scylla report with its actual publication date and index entry', () => {
   const html = renderToStaticMarkup(<SecurityArticle article={SCYLLA_CLOUD_NEWS} related={CREDENTIAL_REPLACEMENT_GUIDE} />);

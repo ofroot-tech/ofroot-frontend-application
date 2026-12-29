@@ -2,7 +2,21 @@ import { sendSignalEmail } from '@/app/lib/signal-subscriptions/email';
 import { isPrivateSignalRoute } from '@/app/lib/signal-subscriptions/privacy';
 
 describe('Signal mail transport and private-route boundaries', () => {
-  afterEach(() => { delete process.env.RESEND_API_KEY; });
+  const originalFlag = process.env.OFROOT_EMAIL_SENDING_ENABLED;
+  beforeEach(() => { process.env.OFROOT_EMAIL_SENDING_ENABLED = 'true'; });
+  afterEach(() => {
+    delete process.env.RESEND_API_KEY;
+    if (originalFlag === undefined) delete process.env.OFROOT_EMAIL_SENDING_ENABLED;
+    else process.env.OFROOT_EMAIL_SENDING_ENABLED = originalFlag;
+  });
+
+  it('blocks provider calls by default even with a configured key', async () => {
+    delete process.env.OFROOT_EMAIL_SENDING_ENABLED;
+    process.env.RESEND_API_KEY = 'synthetic-configured-key';
+    const transport = jest.fn();
+    await expect(sendSignalEmail({ to: 'qa@example.test', subject: 'Synthetic', html: '', text: '', idempotencyKey: 'paused' }, transport)).rejects.toMatchObject({ status: 503 });
+    expect(transport).not.toHaveBeenCalled();
+  });
 
   it('keeps private mailbox links and forms outside telemetry while leaving articles public', () => {
     for (const path of ['/news/subscribe', '/news/confirm#token=private', '/news/preferences?ignored=1', '/news/unsubscribe', '/api/news/subscriptions/unsubscribe?token=private']) {

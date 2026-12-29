@@ -1,3 +1,4 @@
+import { outboundEmailEnabled, sendOutboundEmail } from '@/app/lib/outbound-email';
 import { NextResponse } from 'next/server';
 import { createSalesInquiryRecord, updateSalesInquiryNotifications, type SalesInquiryNotificationAttempt, type SalesInquiryNotifications } from '@/app/lib/supabase-store';
 import { z } from 'zod';
@@ -26,7 +27,7 @@ type EmailRequest = {
 
 async function requestEmail(key: string, email: EmailRequest): Promise<SalesInquiryNotificationAttempt> {
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await sendOutboundEmail({
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${key}`,
@@ -95,8 +96,8 @@ export async function POST(req: Request) {
     }
 
     const capturedAt = new Date().toISOString();
-    const resendKey = process.env.RESEND_API_KEY?.trim();
-    const initialStatus = resendKey ? 'pending' : 'unconfigured';
+    const resendKey = outboundEmailEnabled() ? process.env.RESEND_API_KEY?.trim() : undefined;
+    const initialStatus = !outboundEmailEnabled() ? 'paused' : resendKey ? 'pending' : 'unconfigured';
     const record = await createSalesInquiryRecord({
       name: String(name),
       email: String(email),

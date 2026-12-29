@@ -1,3 +1,4 @@
+import { outboundEmailEnabled } from '@/app/lib/outbound-email';
 import { CANONICAL_SITE_URL } from '@/app/config/site';
 import { SubscriptionError } from './types';
 
@@ -18,6 +19,7 @@ export function signalSender(): string {
   return process.env.SIGNAL_EMAIL_FROM || `${process.env.RESEND_FROM_NAME || 'OfRoot Signal'} <${process.env.RESEND_FROM || 'no-reply@ofroot.technology'}>`;
 }
 export function assertSubscriptionConfiguration(): void {
+  if (!outboundEmailEnabled()) throw new SubscriptionError('Signal email delivery is paused.', 503);
   signalDatabaseUrl(); subscriptionSecret();
   if (!process.env.RESEND_API_KEY) throw new SubscriptionError('Signal subscriptions are temporarily unavailable. Please try again later.', 503);
 }
