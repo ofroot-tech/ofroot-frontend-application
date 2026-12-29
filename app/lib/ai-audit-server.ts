@@ -1,3 +1,4 @@
+import { sendOutboundEmail } from '@/app/lib/outbound-email';
 import { createHmac, timingSafeEqual, createHash } from 'node:crypto';
 import { auditDomain, auditView, type AuditMode, type AuditReport, oraReportSchema } from './ai-audit';
 import { z } from 'zod';
@@ -72,7 +73,7 @@ export function verifyAudit(token: string) {
 export async function deliverFixPlan(name: string, email: string, token: string) {
   const summary = verifyAudit(token);
   if (!process.env.RESEND_API_KEY) throw new AuditError('Fix-plan requests are temporarily unavailable. Please book an OfRoot review.', 503);
-  const response = await fetch('https://api.resend.com/emails', {
+  const response = await sendOutboundEmail({
     method: 'POST', signal: AbortSignal.timeout(10000),
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `ai-audit-${createHash('sha256').update(`${email.toLowerCase()}:${token}`).digest('hex')}` },
     body: JSON.stringify({

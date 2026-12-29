@@ -1,3 +1,4 @@
+import { outboundEmailEnabled, sendOutboundEmail } from '@/app/lib/outbound-email';
 import { escapeEmailHtml, signalSender } from './config';
 import { SubscriptionError } from './types';
 
@@ -6,16 +7,17 @@ export type SignalEmail = { to: string; subject: string; html: string; text: str
 /** All subscription mail uses checked provider receipts. A confirmation is
  * transactional; digest messages also carry RFC 8058 unsubscribe headers. */
 export async function sendSignalEmail(message: SignalEmail, fetcher: typeof fetch = fetch): Promise<{ id: string }> {
+  if (!outboundEmailEnabled()) throw new SubscriptionError('Signal email delivery is paused.', 503);
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new SubscriptionError('Signal subscriptions are temporarily unavailable. Please try again later.', 503);
-  const response = await fetcher('https://api.resend.com/emails', {
+  const response = await sendOutboundEmail({
     method: 'POST', signal: AbortSignal.timeout(10_000),
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': message.idempotencyKey, 'User-Agent': 'OfRootSignal/1.0' },
     body: JSON.stringify({ from: signalSender(), to: [message.to], subject: message.subject, html: message.html, text: message.text,
       ...(message.unsubscribeUrl ? { headers: { 'List-Unsubscribe': `<${message.unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click', 'List-Id': 'Signal digest <signal.ofroot.technology>' } } : {}),
       tags: [{ name: 'product', value: 'signal' }],
     }),
-  });
+  }, fetcher);
   if (!response.ok) throw new SubscriptionError('We could not send that email. Please try again later.', 502);
   const receipt = await response.json();
   if (typeof receipt.id !== 'string' || !receipt.id) throw new SubscriptionError('Email delivery was not confirmed. Please try again later.', 502);

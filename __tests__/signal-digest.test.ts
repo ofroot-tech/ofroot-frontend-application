@@ -23,7 +23,13 @@ const item = (key: string, topic: DigestItem['topic'] = 'ai'): DigestItem => ({ 
 const snapshot = (articles: NewsArticle[]) => ({ articles } as NewsSnapshot);
 const brief = { status: 'ready', summary: { kind: 'overview', label: 'Plain-language summary', text: 'The authors report a result in one lab. They only tested one setup.' }, evidence: { publisher: 'arXiv via DataCite', url: article.url } } as SignalBrief;
 
+const originalEmailFlag = process.env.OFROOT_EMAIL_SENDING_ENABLED;
+afterEach(() => {
+  if (originalEmailFlag === undefined) delete process.env.OFROOT_EMAIL_SENDING_ENABLED;
+  else process.env.OFROOT_EMAIL_SENDING_ENABLED = originalEmailFlag;
+});
 beforeEach(() => {
+  process.env.OFROOT_EMAIL_SENDING_ENABLED = 'true';
   jest.clearAllMocks();
   global.__ofrootDigestSchema = undefined;
   process.env.SIGNAL_SUBSCRIPTION_SECRET = 'unit-test-only-subscription-secret-123456789';

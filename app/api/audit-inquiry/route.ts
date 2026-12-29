@@ -1,3 +1,4 @@
+import { outboundEmailEnabled, sendOutboundEmail } from '@/app/lib/outbound-email';
 import { NextResponse } from 'next/server';
 
 const TO_EMAIL = process.env.CONTACT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'communications@ofroot.technology';
@@ -12,12 +13,15 @@ export async function POST(req: Request) {
     if (!name || !email || !website) {
       return NextResponse.json({ ok: false, error: 'Missing required fields' }, { status: 400 });
     }
+    if (!outboundEmailEnabled()) {
+      return NextResponse.json({ ok: false, error: 'Audit requests are temporarily unavailable. Please contact OfRoot directly.' }, { status: 503 });
+    }
     console.log('[audit-inquiry]', { name, email, website, ads_account, at: new Date().toISOString() });
 
     // Optionally forward via Resend if key is present
     if (RESEND_KEY) {
       try {
-        await fetch('https://api.resend.com/emails', {
+        await sendOutboundEmail({
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${RESEND_KEY}`,

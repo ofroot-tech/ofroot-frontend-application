@@ -1,21 +1,21 @@
-import type { SecurityArticleDraft } from './application-security-content';
+import type { SecurityArticleContent } from './application-security-content';
 
 const hospitalUpdate = { label: 'Orlando Health cyber-event updates and FAQ, checked December 28', href: 'https://www.orlandohealth.com/updates' };
 const retryReference = { label: 'AWS Builders’ Library: making retries safe with idempotent APIs', href: 'https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/' };
 const retentionReference = { label: 'Stripe API: idempotent requests and retention limits', href: 'https://docs.stripe.com/api/idempotent_requests' };
 
-export const ORLANDO_RECOVERY_NEWS: SecurityArticleDraft = {
-  kind: 'news', status: 'draft', preparedAt: '2026-12-27', sourcesCheckedAt: '2026-12-28',
+export const ORLANDO_RECOVERY_NEWS: SecurityArticleContent = {
+  kind: 'news', publishedAt: '2026-12-28', modifiedAt: '2026-12-28', sourcesCheckedAt: '2026-12-28',
   slug: 'orlando-health-containment-restoration-update', href: '/news/orlando-health-containment-restoration-update',
-  title: 'Orlando Health outlines an Epic reload and single-site testing',
+  title: 'Orlando Health reports census reconciliation complete at five hospitals',
   label: 'Signal / U.S. incident update',
-  description: 'The December 27 update sets out the next Epic recovery steps; it does not announce a full return.',
-  summary: 'Orlando Health’s December 27 update expected hospital census reloading into Epic to begin that night, followed by testing at one facility. The notice does not confirm that either step has finished. The earlier containment statement and this recovery plan do not establish that Epic is back online across the network.',
+  description: 'The December 28 update describes progress toward limited Epic operation, with further recovery work remaining.',
+  summary: 'Orlando Health says census reconciliation has begun and is complete at five hospitals. Its December 28 update reports six more progressing and the rest expected to follow. It describes this as a first step toward limited Epic operation, not a full return.',
   summarySourceIds: [1],
   sections: [
     {
-      id: 'planned-steps', title: 'Treat the announced steps as a plan',
-      paragraphs: ['A planned start on December 27 is not evidence that the reload ran. Testing at one facility would not, by itself, establish readiness across the hospital network.'],
+      id: 'planned-steps', title: 'Separate reported progress from the next milestone',
+      paragraphs: ['The earlier reload plan has progressed to reported reconciliation work. The forecast for remaining hospitals is not evidence of completion.'],
       sourceIds: [1],
     },
     {
@@ -33,17 +33,17 @@ export const ORLANDO_RECOVERY_NEWS: SecurityArticleDraft = {
       paragraphs: ['For teams restoring an application, delayed work raises a separate integrity question: did a request finish even though its caller never received the answer? A timeout does not settle that question.', 'Our companion guide uses a fictional service-desk request to show how a retry can return the original ticket instead of creating a second one. It is general engineering guidance, not a claim that Orlando Health processed duplicates or uses this design.'],
     },
   ],
-  sourceNote: 'December 27 plan checked December 28. OfRoot has not independently verified its execution or full-system recovery.',
+  sourceNote: 'December 28 update checked before publication. Hospital reports have not been independently verified by OfRoot.',
   sources: [hospitalUpdate],
 };
 
-export const DELAYED_REQUEST_GUIDE: SecurityArticleDraft = {
-  kind: 'guide', status: 'draft', preparedAt: '2026-12-27', sourcesCheckedAt: '2026-12-28',
+export const DELAYED_REQUEST_GUIDE: SecurityArticleContent = {
+  kind: 'guide', publishedAt: '2026-12-28', modifiedAt: '2026-12-28', sourcesCheckedAt: '2026-12-28',
   slug: 'retry-delayed-requests-without-duplicate-records', href: '/blog/retry-delayed-requests-without-duplicate-records',
   title: 'Your request timed out. Did it create the ticket?',
   label: 'Application security / Data integrity',
   description: 'Use a stable request ID and check the receiving system before repeating work with an unknown result.',
-  summary: 'A service can create a record and lose the response on its way back. If the caller then sends a new request, it may create a duplicate. Keep one identity for the original operation, retain its intended inputs and recover its result. This behavior is called idempotency: repeating the request preserves the intended effect.',
+  summary: 'In a fictional service-desk example, REQ-17 creates TICKET-42 but loses the response. A fresh create request can add a duplicate. Keep the original ID and inputs, recover the receiver’s result within its documented retry window, and check concurrency and permissions separately. These are expected outcomes for a test design, not a test we ran.',
   sections: [
     {
       id: 'example', title: 'One repair request, one ticket',

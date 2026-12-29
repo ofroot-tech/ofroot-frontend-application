@@ -101,7 +101,7 @@ export type SalesInquiryRecord = {
 };
 
 export type SalesInquiryNotificationAttempt =
-  | { status: 'pending' | 'unconfigured' | 'accepted' | 'unconfirmed' }
+  | { status: 'pending' | 'unconfigured' | 'paused' | 'accepted' | 'unconfirmed' }
   | { status: 'failed'; httpStatus: number };
 
 export type SalesInquiryNotifications = {

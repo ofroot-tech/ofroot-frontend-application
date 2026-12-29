@@ -38,7 +38,7 @@ test('every published recording matches its current transcript and verified asse
 
 test('the publishing list covers published guides and keeps their short versions current', () => {
   const articles = checkedPilot(manifest.articles);
-  const draftGuides = [DELAYED_REQUEST_GUIDE, SUPPORT_RECOVERY_GUIDE, CI_SIGNING_GUIDE, PORTAL_EXPORT_GUIDE, SKILL_EXECUTION_GUIDE];
+  const draftGuides = [SUPPORT_RECOVERY_GUIDE, CI_SIGNING_GUIDE, PORTAL_EXPORT_GUIDE, SKILL_EXECUTION_GUIDE];
   for (const draft of draftGuides) {
     expect(draft.status).toBe('draft');
     expect(draft).not.toHaveProperty('publishedAt');
@@ -47,7 +47,7 @@ test('the publishing list covers published guides and keeps their short versions
   }
   const guides = [
     { sourcePath:AI_PROCESS_GUIDE.href, title:AI_PROCESS_GUIDE.title, summary:AI_PROCESS_GUIDE.description, publishedAt:AI_PROCESS_GUIDE.publishedAt },
-    ...[SECURITY_GUIDE, ACCOUNT_RECOVERY_GUIDE, THIRD_PARTY_SCRIPT_GUIDE, BUILD_SYSTEM_RETIREMENT_GUIDE, SETUP_ROUTE_GUIDE, DOCUMENT_ACCESS_GUIDE, INBOUND_EMAIL_GUIDE, CREDENTIAL_REPLACEMENT_GUIDE, SESSION_REVOCATION_GUIDE, WORKSPACE_INVITATION_GUIDE, AI_REQUEST_BUDGET_GUIDE].map(article => ({ sourcePath:article.href, title:article.title, summary:article.summary, publishedAt:article.publishedAt })),
+    ...[DELAYED_REQUEST_GUIDE, SECURITY_GUIDE, ACCOUNT_RECOVERY_GUIDE, THIRD_PARTY_SCRIPT_GUIDE, BUILD_SYSTEM_RETIREMENT_GUIDE, SETUP_ROUTE_GUIDE, DOCUMENT_ACCESS_GUIDE, INBOUND_EMAIL_GUIDE, CREDENTIAL_REPLACEMENT_GUIDE, SESSION_REVOCATION_GUIDE, WORKSPACE_INVITATION_GUIDE, AI_REQUEST_BUDGET_GUIDE].map(article => ({ sourcePath:article.href, title:article.title, summary:article.summary, publishedAt:article.publishedAt })),
     ...insights.map(item => ({ sourcePath:`/insights/${item.slug}`, title:item.title, summary:item.directAnswer, publishedAt:item.published ?? '2026-07-22' })),
   ];
   if (articles.length < 30) {

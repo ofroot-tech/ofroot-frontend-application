@@ -1,3 +1,4 @@
+import { DELAYED_REQUEST_GUIDE } from './security-editorial-20261227';
 import { WORKSPACE_INVITATION_GUIDE } from './security-editorial-20261207';
 import { SESSION_REVOCATION_GUIDE } from './security-editorial-20261201';
 import { CREDENTIAL_REPLACEMENT_GUIDE } from './security-editorial-20261130';
@@ -16,6 +17,17 @@ import { AI_REQUEST_BUDGET_GUIDE } from './signal-weekly-20261210';
 /** Short versions use the published guide itself, never a title-only rewrite.
  * Keep existing narration transcripts stable while adding readable takeaways. */
 export function ofrootArticleTakeaways(article: PilotArticle): string[] {
+  if (article.sourcePath === DELAYED_REQUEST_GUIDE.href) {
+    return [
+      'In this fictional test design, REQ-17 creates TICKET-42 but its response is lost. The intended result remains one ticket for the Room 2 repair.',
+      'Reuse the original request ID, team, retry key and inputs. A fresh key can create a second ticket.',
+      'A local database lock cannot make a separate service part of its transaction. Recover the receiver’s recorded result using its documented duplicate-request contract.',
+      'Use separate clean fixtures for lost responses, concurrent copies and changed Room 3 input. Expect one ticket for a repeated operation and a conflict for changed intent under the example policy.',
+      'Authorize the caller before returning a saved result. Another team presenting the key should receive a definite denial without ticket details.',
+      'Check provider-specific retry windows and error behavior. After a key expires, hold uncertain work for reconciliation instead of silently issuing a new create request.',
+      'These are expected checks, not executed results or claims about the hospital’s systems. A correct retry result does not establish complete incident recovery.',
+    ];
+  }
   if (article.sourcePath === WORKSPACE_INVITATION_GUIDE.href) {
     return [
       'In this fictional example, RED invites Sam as a viewer. Sam and Lee start with no membership or protected access in RED or BLUE.',

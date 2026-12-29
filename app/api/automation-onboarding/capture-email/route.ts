@@ -1,3 +1,4 @@
+import { sendOutboundEmail } from '@/app/lib/outbound-email';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   markAutomationAbandonmentNotified,
@@ -156,7 +157,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const send = async (fromAddress: string, toAddress: string) =>
-      fetch('https://api.resend.com/emails', {
+      sendOutboundEmail({
         method: 'POST',
         headers: {
           Authorization: `Bearer ${RESEND_KEY}`,
