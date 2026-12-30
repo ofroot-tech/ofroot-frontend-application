@@ -156,16 +156,16 @@ export const growthPages: Record<string, GrowthPageContent> = {
   applicationModernization: {
     path: '/services/application-modernization',
     eyebrow: 'Software Rescue & Application Modernization',
-    title: 'Get your application working beyond the demo.',
-    description: 'Take over unfinished web applications, improve unstable integrations and modernize inherited software. Start with a focused review, then fix the highest-risk gaps.',
-    summary: 'Keep the parts that work. Establish what the application actually does, what still depends on mock data or manual steps, and what needs to change before people can rely on it.',
+    title: 'Turn unfinished software into a system you can run.',
+    description: 'Stabilize AI-generated prototypes, repair unreliable integrations and modernize aging applications. Build a tested release and a clear plan for running it.',
+    summary: 'An application can look complete while records fail to save, permissions are missing or nobody owns the deployment. We review the real workflow, keep the parts that work and turn the remaining gaps into a repair plan you can act on.',
     primaryCta: { label: 'Discuss a software review', href: '/book?focus=software-rescue&source=application-modernization' },
     secondaryCta: { label: 'See the review scope', href: '#system' },
     closingTitle: 'Tell us what is unfinished or no longer reliable.',
     sections: [
       {
         eyebrow: 'When it helps', title: 'You have software, but you can’t confidently rely on it.',
-        body: 'You do not need to commission a complete rewrite to get a useful answer. Start with the business task that is failing, the application you have, and the next release you need.',
+        body: 'Start with the task the business needs to complete and the application you already have. A targeted repair, a supported upgrade or a phased replacement may be enough to move it forward.',
         items: [
           { title: 'An unfinished or inherited application', body: 'A vendor left, documentation is missing, or a prototype is difficult to deploy. Establish ownership, a reproducible build and a supported path to the next release.' },
           { title: 'Integrations that fail quietly', body: 'Records go missing, reports disagree, or retries duplicate work. Trace the data from source to destination and make errors and recovery visible.' },
@@ -174,7 +174,7 @@ export const growthPages: Record<string, GrowthPageContent> = {
       },
       {
         eyebrow: 'A practical first engagement', title: 'Start with a bounded software review.',
-        body: 'Agree on one application and its highest-priority workflow, the access and test data needed, and the deliverables before we start. You receive a written assessment and a prioritized repair plan. The first conversation is a fit check; a review may be a separate paid scope, with no payment collected by the request form.',
+        body: 'Choose one application and its highest-priority workflow. You receive a written assessment of what works, what blocks a dependable release and which repairs should come first.',
         items: [
           { title: 'Current-state inventory', body: 'Map code, infrastructure, integrations, dependencies, ownership and known failure points. Identify missing access and test coverage.' },
           { title: 'Risk and release plan', body: 'Separate release blockers from improvements. Recommend repair, targeted replacement or a phased modernization with estimated effort and the assumptions behind it.' },
@@ -192,9 +192,19 @@ export const growthPages: Record<string, GrowthPageContent> = {
         ],
       },
       {
+        title: 'Know who owns the system after launch.',
+        body: 'A release needs an operating plan as well as working code. We can prepare a handoff to your team or continue with an agreed engineering scope.',
+        items: [
+          { title: 'A repeatable release', body: 'Document the build, deployment, configuration and rollback steps so the next change does not depend on one person’s memory.' },
+          { title: 'Visible failures', body: 'Add the agreed monitoring and recovery instructions for failed jobs, missing records and integration errors. Identify who receives each issue and what they should check.' },
+          { title: 'Continued improvement', body: 'Plan dependency updates, fixes and new features against a prioritized backlog, with agreed capacity and checks for each release.' },
+        ],
+      },
+      {
         title: 'What to know before we begin',
         body: 'Cost and timing depend on access, code quality, dependencies, security requirements, and the scope of the first release. A review cannot establish that every feature works or that every risk is removed.',
         items: [
+          { title: 'What happens in the first review?', body: 'The first conversation checks the fit. A technical assessment may be a separate paid engagement; its scope, access, test data, deliverables and cost are agreed before work begins.' },
           { title: 'Will you rewrite everything?', body: 'Not by default. We first look for a narrow repair path that preserves the code and tools worth keeping.' },
           { title: 'Can you work with existing software and vendors?', body: 'Yes, where the owner can grant appropriate access and we can agree on responsibilities. We document what we can verify and what depends on another provider.' },
           { title: 'What if we have a deadline?', body: 'Tell us when users need the application, what must work and what can wait. We can propose a phased release only after reviewing the dependencies and required checks.' },
@@ -202,10 +212,56 @@ export const growthPages: Record<string, GrowthPageContent> = {
       },
     ],
     related: [
+      { label: 'Ongoing engineering partnership', href: '/services/engineering-partnership' },
       { label: 'Reporting and integration work', href: '/services/automation-systems' },
       { label: 'Application security review', href: '/services/application-security' },
       { label: 'Review capability examples', href: '/results' },
       { label: 'Engagement options', href: '/pricing' },
+    ],
+  },
+  engineeringPartnership: {
+    path: '/services/engineering-partnership',
+    eyebrow: 'Engineering Partnership',
+    title: 'A senior engineering partner who stays with the work.',
+    description: 'Founder-led full-stack engineering, technical leadership and ongoing delivery for applications your business relies on.',
+    summary: 'Work directly with Dimitri on a defined application or workstream. Get help connecting systems, delivering features, maintaining software and planning releases, with a clear owner for the engineering work.',
+    primaryCta: { label: 'Discuss an engineering partnership', href: '/book?focus=engineering-partnership&source=engineering-partnership' },
+    secondaryCta: { label: 'For staffing and talent partners', href: '/partners/staffing' },
+    closingTitle: 'What needs steady engineering ownership?',
+    sections: [
+      {
+        title: 'Keep important work moving after the first release.',
+        body: 'Use an ongoing engagement when your backlog, integrations or existing application need consistent attention. Begin with the work you need owned and how progress will be reviewed.',
+        items: [
+          { title: 'Hands-on delivery', body: 'Build and maintain application features, APIs and internal tools. Review working software against agreed acceptance checks.' },
+          { title: 'Technical leadership', body: 'Turn product priorities into an engineering plan. Review architecture, dependencies and tradeoffs before committing to a change.' },
+          { title: 'Maintenance and operations', body: 'Address defects, supported dependency updates and integration failures. Keep deployment, monitoring and recovery instructions current.' },
+        ],
+      },
+      {
+        title: 'Choose how we work together.',
+        body: 'The role and the responsibility should fit the job. Personal embedded delivery and a managed project have different scopes and expectations.',
+        items: [
+          { title: 'Embedded senior engineer', body: 'Dimitri joins your team and personally delivers the agreed development or technical leadership work, using your planning and review process.' },
+          { title: 'Managed workstream', body: 'OfRoot leads a defined project or recurring scope, including planning, implementation and quality review. Dimitri leads the work; any additional contributors are agreed with you in advance.' },
+          { title: 'Staffing or talent partnership', body: 'For client placements and agency delivery, use our dedicated partner page to discuss the role, contracting model and client requirements.' },
+        ],
+      },
+      {
+        title: 'See the progress and the next decision.',
+        body: 'Each engagement starts with priorities, responsibilities and a way to check the work. You should be able to see what shipped, what remains open and what needs your decision.',
+        items: [
+          { title: 'A focused backlog', body: 'Agree on the next useful outcome, the work included and the checks that show it is complete. Review changes in priority together.' },
+          { title: 'Reviewable releases', body: 'Inspect working changes, test results and unresolved issues before the agreed release. Keep a rollback path and handoff notes.' },
+          { title: 'Clear engagement terms', body: 'Confirm capacity, availability, response expectations, exclusions and how additional work is approved. Ongoing support and incident coverage are scoped explicitly.' },
+        ],
+      },
+    ],
+    related: [
+      { label: 'Staffing and talent partnerships', href: '/partners/staffing' },
+      { label: 'Software rescue and modernization', href: '/services/application-modernization' },
+      { label: 'Integrations and internal tools', href: '/services/automation-systems' },
+      { label: 'Application security', href: '/services/application-security' },
     ],
   },
   privateCompanyAi: {

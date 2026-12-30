@@ -33,7 +33,7 @@ describe('public Markdown delivery', () => {
   it('returns the same public headers without a body for HEAD', () => {
     const get = markdownResponse('GET', '/', 'text/markdown');
     const head = markdownResponse('HEAD', '/', 'text/markdown');
-    expect(get?.body).toContain('Less manual work. More time to grow.');
+    expect(get?.body).toContain('From AI prototype to production system.');
     expect(head?.body).toBeNull();
     expect(head?.headers).toEqual(get?.headers);
     expect(get && new Headers(get.headers).get('Vary')).toBe('Accept');
@@ -80,9 +80,9 @@ describe('public Markdown delivery', () => {
     const page = readFileSync(join(process.cwd(), 'app/page.tsx'), 'utf8');
     const hero = readFileSync(join(process.cwd(), 'components/growth/HomeHero.tsx'), 'utf8');
     for (const copy of [
-      'We connect your tools, automate repetitive tasks, and set up AI around the work your team actually does.',
-      'Work directly with Dimitri, a full-stack developer and solutions architect with 11 years in technology. Start with a defined problem, review the work as it develops, and agree on handoff or ongoing support.',
-      'Tell us about your business, where work gets stuck, and the outcome you want. We review your request and reply by email with a recommended next step. We arrange a conversation when there is a useful fit.',
+      'Turn promising ideas, manual workflows and aging software into systems your business can operate. We build practical AI, connect existing tools and provide the engineering needed to test, launch and maintain them.',
+      'Work directly with Dimitri, a full-stack developer and solutions architect with 11 years in technology. Define what needs to work, review the build and verify the release. Choose a documented handoff or an ongoing partnership for maintenance, fixes and new features.',
+      'Tell us about the workflow, prototype or application and the outcome you need. We review your inquiry, clarify the problem and arrange a conversation when there is a useful fit. Scope, cost and any ongoing support are agreed before implementation.',
     ]) {
       expect(page + hero).toContain(copy);
       expect(markdown).toContain(copy);

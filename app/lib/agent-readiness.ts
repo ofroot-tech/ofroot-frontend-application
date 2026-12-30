@@ -80,46 +80,56 @@ function insightMarkdown(content: Insight) {
 // Homepage editorial copy follows app/page.tsx and its HomeHero/HomeReading sections.
 // Service and article documents below use the same content models as their HTML pages.
 function homeMarkdown() {
-  return document('/', 'Less manual work. More time to grow.', `
-Software, automation & practical AI
+  return document('/', 'From AI prototype to production system.', `
+Production AI, integrations & engineering
 
-We connect your tools, automate repetitive tasks, and set up AI around the work your team actually does.
+Turn promising ideas, manual workflows and aging software into systems your business can operate. We build practical AI, connect existing tools and provide the engineering needed to test, launch and maintain them.
 
-${link({ label: 'Discuss your project', href: '/book?source=homepage-hero' }, '/')}
+${link({ label: 'Request a workflow review', href: '/book?focus=automation&source=homepage-hero' }, '/')}
 
-Tell us where work gets stuck. We’ll review it and reply by email with a practical next step.
+${link({ label: 'Discuss your project', href: '/book?source=homepage-project' }, '/')}
 
-One connected system. One accountable partner.
+Start with one workflow, prototype or application. We’ll review the fit and agree on a practical next step.
+
+${link({ label: 'Staffing or talent partner? Discuss an engineering partnership', href: '/partners/staffing' }, '/')}
+
+From the first working version to ongoing improvement. One accountable partner.
 
 For owners and operations teams at growing businesses.
 
-## Fix what slows your business down.
+## AI can generate code. We make it work in the real world.
 
-Start with a task that costs time, creates rework, or holds back growth. We’ll help you choose a useful first fix.
+Your business needs working integrations, dependable data, tested releases and someone accountable for what happens after launch. We connect those pieces around the task you need to get done.
 
-### Stop moving data by hand.
+### AI workflow automation: Put practical AI into daily operations.
 
-Connect your CRM, forms, reporting, and internal tools so your team spends less time copying records and chasing updates.
+Reduce repetitive work with human-reviewed automation built around your operations. Connect approved data and defined actions, with checks for accuracy, operating cost and failures.
 
-${link({ label: 'Discuss integrations and automation', href: '/services/automation-systems' }, '/')}
+${link({ label: 'Explore AI workflow automation', href: '/services/private-company-ai' }, '/')}
 
-### Make AI useful to your team.
+### Integrations & internal tools: Connect the systems your team relies on.
 
-Build AI around a specific task. Get help with setup, software integrations, approved company knowledge, and getting your team started.
+Connect legacy software, APIs, data and dashboards so people can follow the work without copying records between systems.
 
-${link({ label: 'Discuss AI setup and integrations', href: '/services/private-company-ai' }, '/')}
+${link({ label: 'Explore integrations and internal tools', href: '/services/automation-systems' }, '/')}
+
+### Software rescue & modernization: Get beyond the unfinished demo.
+
+Stabilize AI-generated prototypes and inherited applications. Repair unreliable workflows, add meaningful tests and plan improvements around the work your business needs to keep running.
+
+${link({ label: 'Explore software rescue and application modernization', href: '/services/application-modernization' }, '/')}
+
+### Ongoing engineering partnership: Keep improving after launch.
+
+Work directly with a senior engineering partner on maintenance, integrations and feature delivery. Agree on priorities, capacity and responsibility as your software evolves.
+
+${link({ label: 'Explore ongoing engineering partnerships', href: '/services/engineering-partnership' }, '/')}
 
 ### Give customers a clear next step.
 
 Build or improve your website so people understand your offer, trust your business, and know how to get in touch.
 
 ${link({ label: 'Discuss your website', href: '/services/ai-discoverability' }, '/')}
-
-### Get beyond the unfinished demo.
-
-Take over inherited code, fix unstable integrations, and work toward a release your team can review and maintain.
-
-${link({ label: 'Explore software rescue and application modernization', href: '/services/application-modernization' }, '/')}
 
 ### Find and fix security gaps.
 
@@ -168,15 +178,15 @@ Set up AI to search approved documents and support a defined task, with access r
 
 Approved sources → Useful answers → Human review
 
-## One hands-on partner. From first fix onward.
+## One hands-on partner. From prototype onward.
 
-Work directly with Dimitri, a full-stack developer and solutions architect with 11 years in technology. Start with a defined problem, review the work as it develops, and agree on handoff or ongoing support.
+Work directly with Dimitri, a full-stack developer and solutions architect with 11 years in technology. Define what needs to work, review the build and verify the release. Choose a documented handoff or an ongoing partnership for maintenance, fixes and new features.
 
 1. Define: Agree on the scope
-2. Build: Review the work
-3. Validate: Launch & hand off
+2. Build: Test the real workflow
+3. Own: Hand off or keep improving
 
-${link({ label: 'Explore capability examples', href: '/results' }, '/')}
+${link({ label: 'Explore an engineering partnership', href: '/services/engineering-partnership' }, '/')}
 
 ## Stay informed. Find something useful.
 
@@ -224,11 +234,11 @@ ${link({ label: 'Review current engagement options', href: '/pricing' }, '/')}
 
 ### What happens when I get in touch?
 
-Tell us about your business, where work gets stuck, and the outcome you want. We review your request and reply by email with a recommended next step. We arrange a conversation when there is a useful fit.
+Tell us about the workflow, prototype or application and the outcome you need. We review your inquiry, clarify the problem and arrange a conversation when there is a useful fit. Scope, cost and any ongoing support are agreed before implementation.
 
-## Where does the work get stuck?
+## Let’s build something that works.
 
-Share the problem and the outcome you want. We’ll review the fit and recommend a practical next step.
+Less time chasing busywork. More time running the business. Tell us what you need to build, connect or improve.
 
 ${link({ label: 'Discuss your project', href: '/book?source=homepage-final' }, '/')}
 `);
